@@ -31,21 +31,21 @@
       background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-deep) 72%);
       color: var(--text-main);
       font-family: "Noto Sans Myanmar", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(14px, 1vw, 15px);
-      line-height: 1.65;
+      font-size: 13px;
+      line-height: 1.5;
       min-height: 100dvh;
     }
     .app-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      box-shadow: 0 12px 28px -18px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 10px 24px -18px rgba(79, 70, 229, 0.35);
     }
     input, textarea, select {
       background: var(--input-bg) !important;
       color: var(--text-main) !important;
       border: 1px solid var(--card-border) !important;
-      font-size: 14px !important;
-      line-height: 1.55 !important;
+      font-size: 12.5px !important;
+      line-height: 1.45 !important;
     }
     .dock-active {
       background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
@@ -53,250 +53,250 @@
     }
   </style>
 </head>
-<body class="flex min-h-dvh flex-col pb-24">
+<body class="flex min-h-dvh flex-col pb-20">
 
-  <!-- Header -->
+  <!-- Compact Top Bar -->
   <header class="sticky top-0 z-30 border-b border-indigo-400/20 backdrop-blur-md" style="background: var(--header-bg);">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-black text-white">A2</div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 data-i18n="hdrTitle" class="text-base font-black leading-snug">SafeZone Admin 2</h1>
-            <span id="modePill" class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-300">DEMO</span>
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2">
+      <div class="flex min-w-0 items-center gap-2">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-xs font-black text-white">A2</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 data-i18n="hdrTitle" class="truncate text-xs font-black whitespace-nowrap sm:text-sm">SafeZone Admin 2</h1>
+            <span id="modePill" class="shrink-0 rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap text-amber-300">DEMO</span>
           </div>
-          <p data-i18n="hdrSub" class="text-xs leading-relaxed" style="color: var(--text-sub);">Posts, Chat, Account & Ops</p>
+          <p data-i18n="hdrSub" class="hidden truncate text-[10px] sm:block" style="color: var(--text-sub);">Posts, Chat, Account & Ops</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="langBtn" type="button" class="app-card rounded-full px-3.5 py-1.5 text-xs font-black">EN</button>
-        <button id="themeBtn" type="button" class="app-card flex h-9 w-9 items-center justify-center rounded-full" aria-label="Theme">
-          <i id="themeIcon" data-lucide="sun" class="h-4 w-4"></i>
+      <div class="flex shrink-0 items-center gap-1.5">
+        <button id="langBtn" type="button" class="app-card rounded-full px-2.5 py-1 text-[10px] font-black whitespace-nowrap">EN</button>
+        <button id="themeBtn" type="button" class="app-card flex h-7 w-7 items-center justify-center rounded-full" aria-label="Theme">
+          <i id="themeIcon" data-lucide="sun" class="h-3.5 w-3.5"></i>
         </button>
-        <button id="sampleBtn" data-i18n="demoBtn" type="button" class="rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-black text-white">Demo</button>
+        <button id="sampleBtn" data-i18n="demoBtn" type="button" class="rounded-full bg-indigo-600 px-2.5 py-1 text-[10px] font-black whitespace-nowrap text-white">Demo</button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto w-full max-w-5xl flex-1 space-y-5 px-4 pt-5">
+  <main class="mx-auto w-full max-w-5xl flex-1 space-y-3.5 px-3 pt-3.5">
 
     <!-- Customer Count & Status KPIs -->
-    <section class="grid grid-cols-2 gap-3 sm:grid-cols-5">
-      <div class="app-card rounded-2xl p-3.5">
-        <p data-i18n="kpiUsers" class="text-xs font-semibold" style="color: var(--text-sub);">Total Users</p>
-        <p id="kpiTotalUsers" class="mt-1 text-xl font-black text-indigo-400">0</p>
+    <section class="grid grid-cols-3 gap-2 sm:grid-cols-5">
+      <div class="app-card rounded-2xl px-3 py-2">
+        <p data-i18n="kpiUsers" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Total Users</p>
+        <p id="kpiTotalUsers" class="mt-0.5 text-base font-black text-indigo-400">0</p>
       </div>
-      <div class="app-card rounded-2xl p-3.5">
-        <p data-i18n="kpiActive" class="text-xs font-semibold" style="color: var(--text-sub);">Active</p>
-        <p id="kpiActiveUsers" class="mt-1 text-xl font-black text-emerald-400">0</p>
+      <div class="app-card rounded-2xl px-3 py-2">
+        <p data-i18n="kpiActive" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Active</p>
+        <p id="kpiActiveUsers" class="mt-0.5 text-base font-black text-emerald-400">0</p>
       </div>
-      <div class="app-card rounded-2xl p-3.5">
-        <p data-i18n="kpiBanned" class="text-xs font-semibold" style="color: var(--text-sub);">Banned</p>
-        <p id="kpiBannedUsers" class="mt-1 text-xl font-black text-rose-400">0</p>
+      <div class="app-card rounded-2xl px-3 py-2">
+        <p data-i18n="kpiBanned" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Banned</p>
+        <p id="kpiBannedUsers" class="mt-0.5 text-base font-black text-rose-400">0</p>
       </div>
-      <div class="app-card rounded-2xl p-3.5">
-        <p data-i18n="kpiReq" class="text-xs font-semibold" style="color: var(--text-sub);">Acct Reqs</p>
-        <p id="kpiPendingReqs" class="mt-1 text-xl font-black text-amber-400">0</p>
+      <div class="app-card rounded-2xl px-3 py-2">
+        <p data-i18n="kpiReq" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Acct Reqs</p>
+        <p id="kpiPendingReqs" class="mt-0.5 text-base font-black text-amber-400">0</p>
       </div>
-      <div class="app-card col-span-2 rounded-2xl p-3.5 sm:col-span-1">
-        <p data-i18n="kpiServer" class="text-xs font-semibold" style="color: var(--text-sub);">Server</p>
-        <p id="kpiMaint" class="mt-1 text-sm font-black text-emerald-400">OPEN</p>
+      <div class="app-card col-span-2 rounded-2xl px-3 py-2 sm:col-span-1">
+        <p data-i18n="kpiServer" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Server</p>
+        <p id="kpiMaint" class="mt-0.5 text-xs font-black text-emerald-400">OPEN</p>
       </div>
     </section>
 
     <!-- 1. ADMIN CHAT -->
-    <section id="view-chat" class="grid grid-cols-1 gap-4 md:grid-cols-12">
-      <div class="app-card space-y-3 rounded-3xl p-4 md:col-span-4">
-        <input id="threadSearch" data-i18n-ph="searchPh" type="text" class="w-full rounded-2xl px-4 py-2.5 focus:outline-none" />
-        <div id="threadList" class="max-h-80 space-y-2 overflow-y-auto"></div>
+    <section id="view-chat" class="grid grid-cols-1 gap-3 md:grid-cols-12">
+      <div class="app-card space-y-2.5 rounded-2xl p-3 md:col-span-4">
+        <input id="threadSearch" data-i18n-ph="searchPh" type="text" class="w-full rounded-xl px-3 py-2 focus:outline-none" />
+        <div id="threadList" class="max-h-72 space-y-1.5 overflow-y-auto"></div>
       </div>
 
-      <div class="app-card flex min-h-[440px] flex-col rounded-3xl p-4 md:col-span-8">
-        <div class="mb-3 flex items-center justify-between border-b border-indigo-400/15 pb-3">
-          <div>
-            <p id="activeName" class="text-base font-black">Select customer</p>
-            <p id="activeUid" class="font-mono text-xs" style="color: var(--text-sub);"></p>
+      <div class="app-card flex min-h-[380px] flex-col rounded-2xl p-3.5 md:col-span-8">
+        <div class="mb-2.5 flex items-center justify-between border-b border-indigo-400/15 pb-2">
+          <div class="min-w-0">
+            <p id="activeName" class="truncate text-xs font-black sm:text-sm">Select customer</p>
+            <p id="activeUid" class="truncate font-mono text-[10px]" style="color: var(--text-sub);"></p>
           </div>
-          <span data-i18n="liveBadge" class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">LIVE</span>
+          <span data-i18n="liveBadge" class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">LIVE</span>
         </div>
-        <div id="chatBox" class="mb-3 flex-1 space-y-2.5 overflow-y-auto rounded-2xl p-4" style="background: var(--input-bg);"></div>
-        <form id="chatForm" class="flex gap-2.5">
-          <input id="chatInput" data-i18n-ph="chatPh" type="text" class="flex-1 rounded-2xl px-4 py-2.5 focus:outline-none" />
-          <button data-i18n="sendBtn" type="submit" class="rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">Send</button>
+        <div id="chatBox" class="mb-2.5 flex-1 space-y-2 overflow-y-auto rounded-xl p-3" style="background: var(--input-bg);"></div>
+        <form id="chatForm" class="flex gap-2">
+          <input id="chatInput" data-i18n-ph="chatPh" type="text" class="flex-1 rounded-xl px-3 py-2 focus:outline-none" />
+          <button data-i18n="sendBtn" type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Send</button>
         </form>
       </div>
     </section>
 
     <!-- 2. POSTS (Separated: Marquee / Banners / Giveaway Posts / Rules) -->
-    <section id="view-posts" class="hidden space-y-5">
+    <section id="view-posts" class="hidden space-y-3.5">
 
-      <!-- 2A. Marquee (Separate) -->
-      <div class="app-card space-y-3.5 rounded-3xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 data-i18n="marqueeHdr" class="text-base font-black">ပြေးစာတန်း (Marquee)</h2>
-          <button id="toggleMarqueeBtn" type="button" class="rounded-full px-3.5 py-1 text-xs font-bold text-white"></button>
+      <!-- 2A. Marquee -->
+      <div class="app-card space-y-2.5 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-i18n="marqueeHdr" class="text-xs font-black sm:text-sm">ပြေးစာတန်း (Marquee)</h2>
+          <button id="toggleMarqueeBtn" type="button" class="rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white"></button>
         </div>
-        <input id="marqueeText" data-i18n-ph="marqueePh" type="text" class="w-full rounded-2xl px-4 py-2.5" />
-        <button id="saveMarqueeBtn" data-i18n="saveMarqueeBtn" type="button" class="rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">Save Marquee</button>
+        <input id="marqueeText" data-i18n-ph="marqueePh" type="text" class="w-full rounded-xl px-3 py-2" />
+        <button id="saveMarqueeBtn" data-i18n="saveMarqueeBtn" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Save Marquee</button>
       </div>
 
-      <!-- 2B. Banner Slides (Separate) -->
-      <div class="app-card space-y-4 rounded-3xl p-5">
+      <!-- 2B. Banner Slides -->
+      <div class="app-card space-y-3 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-i18n="bannerHdr" class="text-xs font-black sm:text-sm">Banner Slides</h2>
+          <span id="bannerStatusSummary" class="text-[10px] font-semibold" style="color: var(--text-sub);"></span>
+        </div>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <input id="bannerTitle" data-i18n-ph="bannerTitlePh" type="text" class="rounded-xl px-3 py-2" />
+          <input id="bannerImg" data-i18n-ph="bannerImgPh" type="url" class="rounded-xl px-3 py-2" />
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 data-i18n="bannerHdr" class="text-base font-black">Banner Slides</h2>
-          <span id="bannerStatusSummary" class="text-xs font-semibold" style="color: var(--text-sub);"></span>
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <input id="bannerTitle" data-i18n-ph="bannerTitlePh" type="text" class="rounded-2xl px-4 py-2.5" />
-          <input id="bannerImg" data-i18n-ph="bannerImgPh" type="url" class="rounded-2xl px-4 py-2.5" />
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <label class="flex items-center gap-2 text-sm">
+          <label class="flex items-center gap-1.5 text-xs">
             <input id="bannerClean" type="checkbox" /> <span data-i18n="cleanImgLbl">Clean image</span>
           </label>
-          <div class="flex gap-2">
-            <button id="addBannerBtn" data-i18n="addBannerBtn" type="button" class="rounded-2xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white">+ Add Banner</button>
-            <button id="saveBannersBtn" data-i18n="saveBannersBtn" type="button" class="rounded-2xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">Sync Banners</button>
+          <div class="flex gap-1.5">
+            <button id="addBannerBtn" data-i18n="addBannerBtn" type="button" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white">+ Add Banner</button>
+            <button id="saveBannersBtn" data-i18n="saveBannersBtn" type="button" class="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white">Sync Banners</button>
           </div>
         </div>
-        <div id="bannerList" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+        <div id="bannerList" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
       </div>
 
-      <!-- 2C. Giveaway / Multi-Post Cards (Each post has its own image + Run/Pause) -->
-      <div class="app-card space-y-4 rounded-3xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 data-i18n="gwPostsHdr" class="text-base font-black">Giveaway / Promo Posts (တစ်စောင်ချင်း)</h2>
-          <span id="gwLiveSummary" class="text-xs font-semibold" style="color: var(--text-sub);"></span>
+      <!-- 2C. Giveaway / Multi-Post Cards -->
+      <div class="app-card space-y-3 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-i18n="gwPostsHdr" class="text-xs font-black sm:text-sm">Giveaway / Promo Posts</h2>
+          <span id="gwLiveSummary" class="text-[10px] font-semibold" style="color: var(--text-sub);"></span>
         </div>
 
-        <form id="gwPostForm" class="space-y-3 rounded-2xl border border-indigo-400/20 p-4" style="background: var(--input-bg);">
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <input id="gwTitle" data-i18n-ph="gwTitlePh" type="text" required class="rounded-2xl px-4 py-2.5" />
-            <input id="gwImg" data-i18n-ph="gwImgPh" type="url" required class="rounded-2xl px-4 py-2.5" />
+        <form id="gwPostForm" class="space-y-2.5 rounded-xl border border-indigo-400/20 p-3" style="background: var(--input-bg);">
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <input id="gwTitle" data-i18n-ph="gwTitlePh" type="text" required class="rounded-xl px-3 py-2" />
+            <input id="gwImg" data-i18n-ph="gwImgPh" type="url" required class="rounded-xl px-3 py-2" />
           </div>
-          <textarea id="gwDesc" data-i18n-ph="gwDescPh" rows="2" class="w-full rounded-2xl px-4 py-2.5"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <label class="flex items-center gap-2 text-sm font-semibold text-emerald-400">
-              <input id="gwRunNow" type="checkbox" checked /> <span data-i18n="runNowLbl">Customer ဘက်မှာ ချက်ချင်း Run မည်</span>
+          <textarea id="gwDesc" data-i18n-ph="gwDescPh" rows="2" class="w-full rounded-xl px-3 py-2"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+              <input id="gwRunNow" type="checkbox" checked /> <span data-i18n="runNowLbl">Run now</span>
             </label>
-            <button data-i18n="addPostBtn" type="submit" class="rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">+ Post တင်မည်</button>
+            <button data-i18n="addPostBtn" type="submit" class="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">+ Post</button>
           </div>
         </form>
 
-        <div id="gwPostList" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2"></div>
+        <div id="gwPostList" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
       </div>
 
-      <!-- 2D. Store Rules & Info (Title & Description only + Run/Pause) -->
-      <div class="app-card space-y-4 rounded-3xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 data-i18n="rulesHdr" class="text-base font-black">Store Rules & Info</h2>
-          <button id="toggleRulesBtn" type="button" class="rounded-full px-3.5 py-1 text-xs font-bold text-white"></button>
+      <!-- 2D. Store Rules & Info -->
+      <div class="app-card space-y-2.5 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-i18n="rulesHdr" class="text-xs font-black sm:text-sm">Store Rules & Info</h2>
+          <button id="toggleRulesBtn" type="button" class="rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white"></button>
         </div>
-        <input id="rulesTitle" data-i18n-ph="rulesTitlePh" type="text" class="w-full rounded-2xl px-4 py-2.5" />
-        <textarea id="rulesDesc" data-i18n-ph="rulesDescPh" rows="4" class="w-full rounded-2xl px-4 py-2.5"></textarea>
-        <button id="saveRulesBtn" data-i18n="saveRulesBtn" type="button" class="rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">Save Rules</button>
+        <input id="rulesTitle" data-i18n-ph="rulesTitlePh" type="text" class="w-full rounded-xl px-3 py-2" />
+        <textarea id="rulesDesc" data-i18n-ph="rulesDescPh" rows="3" class="w-full rounded-xl px-3 py-2"></textarea>
+        <button id="saveRulesBtn" data-i18n="saveRulesBtn" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Save Rules</button>
       </div>
     </section>
 
     <!-- 3. INBOX & ALERT NOTI -->
-    <section id="view-alerts" class="hidden space-y-5">
-      <div class="app-card space-y-3.5 rounded-3xl p-5">
-        <h2 data-i18n="pushAlertHdr" class="text-base font-black">Inbox & Alert Notification</h2>
-        <form id="alertForm" class="space-y-3">
-          <input id="aTitle" data-i18n-ph="aTitlePh" type="text" required class="w-full rounded-2xl px-4 py-2.5" />
-          <textarea id="aBody" data-i18n-ph="aBodyPh" rows="3" required class="w-full rounded-2xl px-4 py-2.5"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <select id="aType" class="rounded-2xl px-4 py-2.5">
+    <section id="view-alerts" class="hidden space-y-3.5">
+      <div class="app-card space-y-2.5 rounded-2xl p-3.5">
+        <h2 data-i18n="pushAlertHdr" class="text-xs font-black sm:text-sm">Inbox & Alert Notification</h2>
+        <form id="alertForm" class="space-y-2.5">
+          <input id="aTitle" data-i18n-ph="aTitlePh" type="text" required class="w-full rounded-xl px-3 py-2" />
+          <textarea id="aBody" data-i18n-ph="aBodyPh" rows="3" required class="w-full rounded-xl px-3 py-2"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <select id="aType" class="rounded-xl px-3 py-2">
               <option value="info">Info</option>
               <option value="warning">Warning</option>
               <option value="promo">Promo</option>
             </select>
-            <button data-i18n="sendAlertBtn" type="submit" class="rounded-2xl bg-violet-600 px-5 py-2.5 text-sm font-bold text-white">Send Alert</button>
+            <button data-i18n="sendAlertBtn" type="submit" class="rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white">Send Alert</button>
           </div>
         </form>
       </div>
-      <div class="app-card space-y-3 rounded-3xl p-5">
-        <h3 data-i18n="sentAlertsHdr" class="text-base font-black">Sent Alerts</h3>
-        <div id="alertList" class="space-y-2.5"></div>
+      <div class="app-card space-y-2 rounded-2xl p-3.5">
+        <h3 data-i18n="sentAlertsHdr" class="text-xs font-black sm:text-sm">Sent Alerts</h3>
+        <div id="alertList" class="space-y-2"></div>
       </div>
     </section>
 
     <!-- 4. ACCOUNT REQUESTS & USER BAN -->
-    <section id="view-accounts" class="hidden space-y-5">
-      <div class="app-card space-y-3.5 rounded-3xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 data-i18n="acctReqHdr" class="text-base font-black">Account Requests</h2>
-          <select id="reqFilter" class="rounded-xl px-3 py-1.5 text-xs">
+    <section id="view-accounts" class="hidden space-y-3.5">
+      <div class="app-card space-y-2.5 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-i18n="acctReqHdr" class="text-xs font-black sm:text-sm">Account Requests</h2>
+          <select id="reqFilter" class="rounded-lg px-2.5 py-1 text-[11px]">
             <option value="all">All</option>
             <option value="pending">Pending</option>
             <option value="done">Done</option>
           </select>
         </div>
-        <div id="reqList" class="space-y-2.5"></div>
+        <div id="reqList" class="space-y-2"></div>
       </div>
 
-      <div class="app-card space-y-3.5 rounded-3xl p-5">
+      <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <div class="flex items-center justify-between">
-          <h2 data-i18n="usersHdr" class="text-base font-black">User Ban Control</h2>
-          <span data-i18n="usersSub" class="text-xs" style="color: var(--text-sub);">Wallet untouched</span>
+          <h2 data-i18n="usersHdr" class="text-xs font-black sm:text-sm">User Ban Control</h2>
+          <span data-i18n="usersSub" class="text-[10px]" style="color: var(--text-sub);">Wallet untouched</span>
         </div>
-        <input id="userSearch" data-i18n-ph="userSearchPh" type="text" class="w-full rounded-2xl px-4 py-2.5" />
-        <div id="userList" class="space-y-2.5"></div>
+        <input id="userSearch" data-i18n-ph="userSearchPh" type="text" class="w-full rounded-xl px-3 py-2" />
+        <div id="userList" class="space-y-2"></div>
       </div>
     </section>
 
     <!-- 5. SERVER MAINTENANCE & OUT OF STOCK -->
-    <section id="view-ops" class="hidden space-y-5">
-      <div class="app-card space-y-3.5 rounded-3xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 data-i18n="maintHdr" class="text-base font-black">Server Maintenance</h2>
-          <label class="flex items-center gap-2 text-sm font-bold text-amber-400">
+    <section id="view-ops" class="hidden space-y-3.5">
+      <div class="app-card space-y-2.5 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-i18n="maintHdr" class="text-xs font-black sm:text-sm">Server Maintenance</h2>
+          <label class="flex items-center gap-1.5 text-xs font-bold text-amber-400">
             <input id="mActive" type="checkbox" /> <span data-i18n="mActiveLbl">Stop Sales</span>
           </label>
         </div>
-        <input id="mMsg" data-i18n-ph="mMsgPh" type="text" class="w-full rounded-2xl px-4 py-2.5" />
-        <button id="saveMaintBtn" data-i18n="saveMaintBtn" type="button" class="rounded-2xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white">Save Maintenance</button>
+        <input id="mMsg" data-i18n-ph="mMsgPh" type="text" class="w-full rounded-xl px-3 py-2" />
+        <button id="saveMaintBtn" data-i18n="saveMaintBtn" type="button" class="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white">Save Maintenance</button>
       </div>
 
-      <div class="app-card space-y-3.5 rounded-3xl p-5">
-        <h2 data-i18n="oosHdr" class="text-base font-black">Package Out of Stock</h2>
-        <div class="flex flex-col gap-2.5 sm:flex-row">
-          <select id="oosGame" class="rounded-2xl px-4 py-2.5 sm:w-36">
+      <div class="app-card space-y-2.5 rounded-2xl p-3.5">
+        <h2 data-i18n="oosHdr" class="text-xs font-black sm:text-sm">Package Out of Stock</h2>
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <select id="oosGame" class="rounded-xl px-3 py-2 sm:w-32">
             <option value="MLBB">MLBB</option>
             <option value="PUBG">PUBG</option>
             <option value="FF">Free Fire</option>
           </select>
-          <input id="oosPkgInput" data-i18n-ph="oosPkgPh" type="text" class="flex-1 rounded-2xl px-4 py-2.5" />
-          <button id="addOosBtn" data-i18n="addOosBtn" type="button" class="rounded-2xl bg-rose-600 px-5 py-2.5 text-sm font-bold text-white">Mark Out</button>
+          <input id="oosPkgInput" data-i18n-ph="oosPkgPh" type="text" class="flex-1 rounded-xl px-3 py-2" />
+          <button id="addOosBtn" data-i18n="addOosBtn" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white">Mark Out</button>
         </div>
-        <div id="oosList" class="space-y-2.5"></div>
+        <div id="oosList" class="space-y-2"></div>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Dock -->
-  <nav class="fixed inset-x-0 bottom-3 z-30 px-3">
-    <div class="app-card mx-auto grid max-w-xl grid-cols-5 gap-1 rounded-full p-1.5 backdrop-blur-md">
-      <button type="button" data-nav="chat" class="dock-btn dock-active flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-xs font-bold">
-        <i data-lucide="message-circle" class="h-4 w-4"></i><span data-i18n="navChat">Chat</span>
+  <!-- Compact Bottom Dock -->
+  <nav class="fixed inset-x-0 bottom-2.5 z-30 px-3">
+    <div class="app-card mx-auto grid max-w-xl grid-cols-5 gap-1 rounded-full p-1 backdrop-blur-md">
+      <button type="button" data-nav="chat" class="dock-btn dock-active flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-bold">
+        <i data-lucide="message-circle" class="h-3.5 w-3.5"></i><span data-i18n="navChat">Chat</span>
       </button>
-      <button type="button" data-nav="posts" class="dock-btn flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-xs font-semibold">
-        <i data-lucide="megaphone" class="h-4 w-4"></i><span data-i18n="navPosts">Posts</span>
+      <button type="button" data-nav="posts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
+        <i data-lucide="megaphone" class="h-3.5 w-3.5"></i><span data-i18n="navPosts">Posts</span>
       </button>
-      <button type="button" data-nav="alerts" class="dock-btn flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-xs font-semibold">
-        <i data-lucide="bell" class="h-4 w-4"></i><span data-i18n="navAlerts">Alerts</span>
+      <button type="button" data-nav="alerts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
+        <i data-lucide="bell" class="h-3.5 w-3.5"></i><span data-i18n="navAlerts">Alerts</span>
       </button>
-      <button type="button" data-nav="accounts" class="dock-btn flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-xs font-semibold">
-        <i data-lucide="user-cog" class="h-4 w-4"></i><span data-i18n="navAccounts">Accts</span>
+      <button type="button" data-nav="accounts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
+        <i data-lucide="user-cog" class="h-3.5 w-3.5"></i><span data-i18n="navAccounts">Accts</span>
       </button>
-      <button type="button" data-nav="ops" class="dock-btn flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-xs font-semibold">
-        <i data-lucide="shield-alert" class="h-4 w-4"></i><span data-i18n="navOps">Ops</span>
+      <button type="button" data-nav="ops" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
+        <i data-lucide="shield-alert" class="h-3.5 w-3.5"></i><span data-i18n="navOps">Ops</span>
       </button>
     </div>
   </nav>
 
-  <div id="toast" class="fixed right-4 top-20 z-50 hidden rounded-2xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-xl"></div>
+  <div id="toast" class="fixed right-3 top-14 z-50 hidden rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -348,13 +348,13 @@
         bannerImgPh: "Banner ပုံ URL",
         cleanImgLbl: "ပုံသီးသန့်",
         addBannerBtn: "+ Banner ထည့်",
-        saveBannersBtn: "Banner Sync လုပ်မည်",
-        gwPostsHdr: "Giveaway / Promo Posts (ပုံနဲ့တစ်စောင်ချင်း)",
+        saveBannersBtn: "Banner Sync",
+        gwPostsHdr: "Giveaway / Promo Posts",
         gwTitlePh: "Post ခေါင်းစဉ်",
         gwImgPh: "Post ပုံ URL",
         gwDescPh: "အသေးစိတ်...",
-        runNowLbl: "Customer ဘက်မှာ ချက်ချင်း Run မည်",
-        addPostBtn: "+ Post တင်မည်",
+        runNowLbl: "ချက်ချင်း Run မည်",
+        addPostBtn: "+ Post",
         rulesHdr: "Store Rules & Info",
         rulesTitlePh: "Title",
         rulesDescPh: "Description",
@@ -364,7 +364,7 @@
         aBodyPh: "Alert စာသား...",
         sendAlertBtn: "Alert ပို့မည်",
         sentAlertsHdr: "ပို့ပြီးသား Alerts",
-        acctReqHdr: "Account တောင်းဆိုမှုများ (Name / Gmail / PW / Forgot PW)",
+        acctReqHdr: "Account တောင်းဆိုမှုများ",
         usersHdr: "User Ban ထိန်းချုပ်မှု",
         usersSub: "Wallet မထိပါ",
         userSearchPh: "နာမည် / Gmail ရှာရန်...",
@@ -376,10 +376,10 @@
         oosPkgPh: "Package နာမည်",
         addOosBtn: "Out လုပ်မည်",
         restockBtn: "ပြန်ဖွင့်",
-        liveTag: "Customer မှာ Live",
-        pausedTag: "ခဏရပ်ထား",
-        runBtn: "Run မည်",
-        pauseBtn: "ရပ်ထားမည်",
+        liveTag: "Live",
+        pausedTag: "Paused",
+        runBtn: "Run",
+        pauseBtn: "Pause",
         approveBtn: "Approve",
         rejectBtn: "Reject",
         banBtn: "Ban",
@@ -419,12 +419,12 @@
         cleanImgLbl: "Clean image",
         addBannerBtn: "+ Add Banner",
         saveBannersBtn: "Sync Banners",
-        gwPostsHdr: "Giveaway / Promo Posts (One by one with image)",
+        gwPostsHdr: "Giveaway / Promo Posts",
         gwTitlePh: "Post title",
         gwImgPh: "Post image URL",
         gwDescPh: "Description...",
-        runNowLbl: "Run on customer side now",
-        addPostBtn: "+ Add Post",
+        runNowLbl: "Run now",
+        addPostBtn: "+ Post",
         rulesHdr: "Store Rules & Info",
         rulesTitlePh: "Title",
         rulesDescPh: "Description",
@@ -434,7 +434,7 @@
         aBodyPh: "Alert body...",
         sendAlertBtn: "Send Alert",
         sentAlertsHdr: "Sent Alerts",
-        acctReqHdr: "Account Requests (Name / Gmail / PW / Forgot PW)",
+        acctReqHdr: "Account Requests",
         usersHdr: "User Ban Control",
         usersSub: "Wallet untouched",
         userSearchPh: "Search name / Gmail...",
@@ -446,7 +446,7 @@
         oosPkgPh: "Package name",
         addOosBtn: "Mark Out",
         restockBtn: "Restock",
-        liveTag: "Live on Customer",
+        liveTag: "Live",
         pausedTag: "Paused",
         runBtn: "Run",
         pauseBtn: "Pause",
@@ -486,7 +486,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+      toast._t = setTimeout(() => el.classList.add("hidden"), 2000);
     }
 
     function applyLang() {
@@ -508,91 +508,84 @@
       $("kpiBannedUsers").textContent = String(banned);
       $("kpiPendingReqs").textContent = String(pending);
       $("kpiMaint").textContent = state.maintenance.active ? t("serverPaused") : t("serverOpen");
-      $("kpiMaint").className = `mt-1 text-sm font-black ${state.maintenance.active ? "text-amber-400" : "text-emerald-400"}`;
+      $("kpiMaint").className = `mt-0.5 text-xs font-black ${state.maintenance.active ? "text-amber-400" : "text-emerald-400"}`;
     }
 
     function renderToggleButtons() {
       const mBtn = $("toggleMarqueeBtn");
       mBtn.textContent = state.marquee.active ? t("liveTag") : t("pausedTag");
-      mBtn.className = `rounded-full px-3.5 py-1 text-xs font-bold text-white ${state.marquee.active ? "bg-emerald-600" : "bg-slate-600"}`;
+      mBtn.className = `rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white ${state.marquee.active ? "bg-emerald-600" : "bg-slate-600"}`;
 
       const rBtn = $("toggleRulesBtn");
       rBtn.textContent = state.rules.active ? t("liveTag") : t("pausedTag");
-      rBtn.className = `rounded-full px-3.5 py-1 text-xs font-bold text-white ${state.rules.active ? "bg-emerald-600" : "bg-slate-600"}`;
+      rBtn.className = `rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white ${state.rules.active ? "bg-emerald-600" : "bg-slate-600"}`;
     }
 
     function renderBanners() {
       const liveCount = state.banners.filter((b) => b.active !== false).length;
-      $("bannerStatusSummary").textContent = `${liveCount} / ${state.banners.length} ${t("liveTag")}`;
+      $("bannerStatusSummary").textContent = `${liveCount}/${state.banners.length} ${t("liveTag")}`;
       $("bannerList").innerHTML = state.banners.map((b, i) => {
         const active = b.active !== false;
         return `
-          <div class="overflow-hidden rounded-2xl border border-indigo-400/20" style="background: var(--input-bg);">
+          <div class="overflow-hidden rounded-xl border border-indigo-400/20" style="background: var(--input-bg);">
             <img src="${b.imageUrl}" alt="banner" class="aspect-video w-full object-cover" />
-            <div class="flex items-center justify-between gap-2 p-3">
+            <div class="flex items-center justify-between gap-2 p-2.5">
               <div class="min-w-0">
-                <p class="truncate text-sm font-bold">${b.title || `Banner #${i + 1}`}</p>
-                <span class="text-xs font-semibold ${active ? "text-emerald-400" : "text-slate-400"}">${active ? t("liveTag") : t("pausedTag")}</span>
+                <p class="truncate text-xs font-bold">${b.title || `Banner #${i + 1}`}</p>
+                <span class="text-[10px] font-semibold ${active ? "text-emerald-400" : "text-slate-400"}">${active ? t("liveTag") : t("pausedTag")}</span>
               </div>
-              <div class="flex gap-1.5">
-                <button type="button" data-b-toggle="${i}" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white">${active ? t("pauseBtn") : t("runBtn")}</button>
-                <button type="button" data-b-del="${i}" class="rounded-xl bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white">×</button>
+              <div class="flex gap-1">
+                <button type="button" data-b-toggle="${i}" class="rounded-lg bg-indigo-600 px-2.5 py-1 text-[10px] font-bold text-white">${active ? t("pauseBtn") : t("runBtn")}</button>
+                <button type="button" data-b-del="${i}" class="rounded-lg bg-rose-600 px-2 py-1 text-[10px] font-bold text-white">×</button>
               </div>
             </div>
           </div>
         `;
       }).join("");
-      $("bannerList").querySelectorAll("[data-b-toggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const i = Number(btn.dataset.bToggle);
-          state.banners[i].active = state.banners[i].active === false ? true : false;
-          renderBanners();
-        });
-      });
-      $("bannerList").querySelectorAll("[data-b-del]").forEach((btn) => {
-        btn.addEventListener("click", () => { state.banners.splice(Number(btn.dataset.bDel), 1); renderBanners(); });
-      });
+      $("bannerList").querySelectorAll("[data-b-toggle]").forEach((btn) => btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.bToggle);
+        state.banners[i].active = state.banners[i].active === false ? true : false;
+        renderBanners();
+      }));
+      $("bannerList").querySelectorAll("[data-b-del]").forEach((btn) => btn.addEventListener("click", () => {
+        state.banners.splice(Number(btn.dataset.bDel), 1);
+        renderBanners();
+      }));
     }
 
     function renderGwPosts() {
       const liveCount = state.giveawayPosts.filter((p) => p.active !== false).length;
-      $("gwLiveSummary").textContent = `${liveCount} / ${state.giveawayPosts.length} ${t("liveTag")}`;
+      $("gwLiveSummary").textContent = `${liveCount}/${state.giveawayPosts.length} ${t("liveTag")}`;
       $("gwPostList").innerHTML = state.giveawayPosts.map((p, i) => {
         const active = p.active !== false;
         return `
-          <div class="overflow-hidden rounded-2xl border border-indigo-400/20" style="background: var(--input-bg);">
+          <div class="overflow-hidden rounded-xl border border-indigo-400/20" style="background: var(--input-bg);">
             <img src="${p.imageUrl}" alt="post" class="aspect-video w-full object-cover" />
-            <div class="space-y-2 p-3.5">
+            <div class="space-y-1.5 p-2.5">
               <div class="flex items-start justify-between gap-2">
-                <p class="font-bold">${p.title}</p>
-                <span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${active ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-600/40 text-slate-300"}">${active ? t("liveTag") : t("pausedTag")}</span>
+                <p class="text-xs font-bold">${p.title}</p>
+                <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${active ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-600/40 text-slate-300"}">${active ? t("liveTag") : t("pausedTag")}</span>
               </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-sub);">${p.description || ""}</p>
-              <div class="flex gap-2 pt-1">
-                <button type="button" data-p-toggle="${i}" class="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white">${active ? t("pauseBtn") : t("runBtn")}</button>
-                <button type="button" data-p-del="${i}" class="rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-bold text-white">×</button>
+              <p class="text-[11px]" style="color: var(--text-sub);">${p.description || ""}</p>
+              <div class="flex gap-1.5 pt-0.5">
+                <button type="button" data-p-toggle="${i}" class="rounded-lg bg-indigo-600 px-3 py-1 text-[10px] font-bold text-white">${active ? t("pauseBtn") : t("runBtn")}</button>
+                <button type="button" data-p-del="${i}" class="rounded-lg bg-rose-600 px-2.5 py-1 text-[10px] font-bold text-white">×</button>
               </div>
             </div>
           </div>
         `;
       }).join("");
-      $("gwPostList").querySelectorAll("[data-p-toggle]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const i = Number(btn.dataset.pToggle);
-          state.giveawayPosts[i].active = state.giveawayPosts[i].active === false ? true : false;
-          if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
-          renderGwPosts();
-          toast(t("toastSaved"));
-        });
-      });
-      $("gwPostList").querySelectorAll("[data-p-del]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          state.giveawayPosts.splice(Number(btn.dataset.pDel), 1);
-          if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
-          renderGwPosts();
-          toast(t("toastSaved"));
-        });
-      });
+      $("gwPostList").querySelectorAll("[data-p-toggle]").forEach((btn) => btn.addEventListener("click", async () => {
+        const i = Number(btn.dataset.pToggle);
+        state.giveawayPosts[i].active = state.giveawayPosts[i].active === false ? true : false;
+        if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
+        renderGwPosts(); toast(t("toastSaved"));
+      }));
+      $("gwPostList").querySelectorAll("[data-p-del]").forEach((btn) => btn.addEventListener("click", async () => {
+        state.giveawayPosts.splice(Number(btn.dataset.pDel), 1);
+        if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
+        renderGwPosts(); toast(t("toastSaved"));
+      }));
     }
 
     function renderThreads() {
@@ -602,9 +595,9 @@
       Object.entries(state.users).forEach(([uid, u]) => { if (!map.has(uid)) map.set(uid, u.displayName || u.email || uid); });
       const list = [...map.entries()].filter(([uid, name]) => !q || name.toLowerCase().includes(q) || uid.toLowerCase().includes(q));
       $("threadList").innerHTML = list.map(([uid, name]) => `
-        <button type="button" data-uid="${uid}" class="th-btn w-full rounded-2xl px-3.5 py-2.5 text-left ${uid === state.selectedUid ? "bg-indigo-600 font-bold text-white" : "hover:bg-indigo-500/10"}">
-          <p class="truncate text-sm">${name}</p>
-          <p class="truncate font-mono text-xs opacity-70">${uid}</p>
+        <button type="button" data-uid="${uid}" class="th-btn w-full rounded-xl px-3 py-2 text-left ${uid === state.selectedUid ? "bg-indigo-600 font-bold text-white" : "hover:bg-indigo-500/10"}">
+          <p class="truncate text-xs">${name}</p>
+          <p class="truncate font-mono text-[10px] opacity-70">${uid}</p>
         </button>
       `).join("");
       document.querySelectorAll(".th-btn").forEach((b) => b.addEventListener("click", () => { state.selectedUid = b.dataset.uid; renderThreads(); renderChat(); }));
@@ -617,7 +610,7 @@
       const msgs = state.chats.filter((m) => m.userUid === state.selectedUid).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
       $("chatBox").innerHTML = msgs.map((m) => `
         <div class="flex ${m.sender === "admin" ? "justify-end" : "justify-start"}">
-          <div class="max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${m.sender === "admin" ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div>
+          <div class="max-w-[80%] rounded-xl px-3 py-2 text-xs ${m.sender === "admin" ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div>
         </div>
       `).join("");
       $("chatBox").scrollTop = $("chatBox").scrollHeight;
@@ -625,12 +618,12 @@
 
     function renderAlerts() {
       $("alertList").innerHTML = state.alerts.map((a) => `
-        <div class="rounded-2xl border border-indigo-400/15 p-3.5" style="background: var(--input-bg);">
+        <div class="rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
           <div class="flex items-center justify-between gap-2">
-            <p class="font-bold">${a.title}</p>
-            <span class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-xs uppercase text-indigo-300">${a.type || "info"}</span>
+            <p class="text-xs font-bold">${a.title}</p>
+            <span class="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] uppercase text-indigo-300">${a.type || "info"}</span>
           </div>
-          <p class="mt-1 text-sm opacity-85">${a.body}</p>
+          <p class="mt-1 text-xs opacity-85">${a.body}</p>
         </div>
       `).join("");
     }
@@ -641,16 +634,16 @@
       $("reqList").innerHTML = list.map((r) => {
         const st = r.status || "pending";
         return `
-          <div class="space-y-2 rounded-2xl border border-indigo-400/15 p-3.5" style="background: var(--input-bg);">
+          <div class="space-y-1.5 rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
             <div class="flex items-center justify-between gap-2">
-              <p class="font-bold">${r.userName || r.uid} • <span class="text-indigo-300">${r.type}</span></p>
-              <span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs uppercase text-amber-300">${st}</span>
+              <p class="text-xs font-bold">${r.userName || r.uid} • <span class="text-indigo-300">${r.type}</span></p>
+              <span class="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] uppercase text-amber-300">${st}</span>
             </div>
-            <p class="text-sm opacity-85">${r.detail || ""}</p>
+            <p class="text-xs opacity-85">${r.detail || ""}</p>
             ${st === "pending" ? `
-              <div class="flex gap-2">
-                <button type="button" data-req="${r.id}" data-st="approved" class="rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white">${t("approveBtn")}</button>
-                <button type="button" data-req="${r.id}" data-st="rejected" class="rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white">${t("rejectBtn")}</button>
+              <div class="flex gap-1.5">
+                <button type="button" data-req="${r.id}" data-st="approved" class="rounded-lg bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">${t("approveBtn")}</button>
+                <button type="button" data-req="${r.id}" data-st="rejected" class="rounded-lg bg-rose-600 px-3 py-1 text-[10px] font-bold text-white">${t("rejectBtn")}</button>
               </div>
             ` : ""}
           </div>
@@ -670,12 +663,12 @@
       $("userList").innerHTML = list.map(([uid, u]) => {
         const banned = u.status === "banned";
         return `
-          <div class="flex items-center justify-between gap-3 rounded-2xl border border-indigo-400/15 p-3.5" style="background: var(--input-bg);">
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
             <div class="min-w-0">
-              <p class="truncate font-bold">${u.displayName || uid}</p>
-              <p class="truncate text-xs opacity-75">${u.email || uid}</p>
+              <p class="truncate text-xs font-bold">${u.displayName || uid}</p>
+              <p class="truncate text-[10px] opacity-75">${u.email || uid}</p>
             </div>
-            <button type="button" data-uid="${uid}" class="ban-btn shrink-0 rounded-full px-4 py-1.5 text-xs font-bold text-white ${banned ? "bg-emerald-600" : "bg-rose-600"}">${banned ? t("unbanBtn") : t("banBtn")}</button>
+            <button type="button" data-uid="${uid}" class="ban-btn shrink-0 rounded-full px-3.5 py-1 text-[10px] font-bold text-white ${banned ? "bg-emerald-600" : "bg-rose-600"}">${banned ? t("unbanBtn") : t("banBtn")}</button>
           </div>
         `;
       }).join("");
@@ -690,9 +683,9 @@
 
     function renderOos() {
       $("oosList").innerHTML = state.outOfStock.map((item, i) => `
-        <div class="flex items-center justify-between gap-2 rounded-2xl border border-rose-400/25 p-3" style="background: var(--input-bg);">
-          <p class="text-sm font-semibold"><span class="text-rose-400">${item.game}</span> — ${item.packageName}</p>
-          <button type="button" data-oos="${i}" class="rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white">${t("restockBtn")}</button>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-rose-400/25 p-2.5" style="background: var(--input-bg);">
+          <p class="text-xs font-semibold"><span class="text-rose-400">${item.game}</span> — ${item.packageName}</p>
+          <button type="button" data-oos="${i}" class="rounded-lg bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">${t("restockBtn")}</button>
         </div>
       `).join("");
       $("oosList").querySelectorAll("[data-oos]").forEach((b) => b.addEventListener("click", async () => {
@@ -818,7 +811,7 @@
     $("reqFilter").addEventListener("change", renderRequests);
 
     if (db) {
-      $("modePill").className = "rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300";
+      $("modePill").className = "shrink-0 rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap text-emerald-300";
       onValue(ref(db, "users"), (s) => { state.users = s.val() || {}; renderKPIs(); renderUsers(); renderThreads(); });
       onValue(ref(db, "chats"), (s) => { const a = []; s.forEach((c) => a.push({ id: c.key, ...c.val() })); state.chats = a; renderThreads(); renderChat(); });
       onValue(ref(db, "alerts"), (s) => { const a = []; s.forEach((c) => a.push({ id: c.key, ...c.val() })); state.alerts = a.reverse(); renderAlerts(); });
