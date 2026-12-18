@@ -55,7 +55,6 @@
 </head>
 <body class="flex min-h-dvh flex-col pb-20">
 
-  <!-- Compact Top Bar -->
   <header class="sticky top-0 z-30 border-b border-indigo-400/20 backdrop-blur-md" style="background: var(--header-bg);">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2">
       <div class="flex min-w-0 items-center gap-2">
@@ -80,36 +79,15 @@
   </header>
 
   <main class="mx-auto w-full max-w-5xl flex-1 space-y-3.5 px-3 pt-3.5">
-
-    <!-- Customer Count & Ops KPIs -->
     <section class="grid grid-cols-3 gap-2 sm:grid-cols-6">
-      <div class="app-card rounded-2xl px-3 py-2">
-        <p data-i18n="kpiUsers" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Total Users</p>
-        <p id="kpiTotalUsers" class="mt-0.5 text-base font-black text-indigo-400">0</p>
-      </div>
-      <div class="app-card rounded-2xl px-3 py-2">
-        <p data-i18n="kpiActive" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Active</p>
-        <p id="kpiActiveUsers" class="mt-0.5 text-base font-black text-emerald-400">0</p>
-      </div>
-      <div class="app-card rounded-2xl px-3 py-2">
-        <p data-i18n="kpiBanned" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Banned</p>
-        <p id="kpiBannedUsers" class="mt-0.5 text-base font-black text-rose-400">0</p>
-      </div>
-      <div class="app-card rounded-2xl px-3 py-2">
-        <p data-i18n="kpiReq" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Acct Reqs</p>
-        <p id="kpiPendingReqs" class="mt-0.5 text-base font-black text-amber-400">0</p>
-      </div>
-      <div class="app-card rounded-2xl px-3 py-2">
-        <p data-i18n="kpiUnread" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Unread</p>
-        <p id="kpiUnreadChats" class="mt-0.5 text-base font-black text-cyan-400">0</p>
-      </div>
-      <div class="app-card rounded-2xl px-3 py-2">
-        <p data-i18n="kpiServer" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Server</p>
-        <p id="kpiMaint" class="mt-0.5 text-xs font-black text-emerald-400">OPEN</p>
-      </div>
+      <div class="app-card rounded-2xl px-3 py-2"><p data-i18n="kpiUsers" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Total Users</p><p id="kpiTotalUsers" class="mt-0.5 text-base font-black text-indigo-400">0</p></div>
+      <div class="app-card rounded-2xl px-3 py-2"><p data-i18n="kpiActive" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Active</p><p id="kpiActiveUsers" class="mt-0.5 text-base font-black text-emerald-400">0</p></div>
+      <div class="app-card rounded-2xl px-3 py-2"><p data-i18n="kpiBanned" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Banned</p><p id="kpiBannedUsers" class="mt-0.5 text-base font-black text-rose-400">0</p></div>
+      <div class="app-card rounded-2xl px-3 py-2"><p data-i18n="kpiReq" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Acct Reqs</p><p id="kpiPendingReqs" class="mt-0.5 text-base font-black text-amber-400">0</p></div>
+      <div class="app-card rounded-2xl px-3 py-2"><p data-i18n="kpiUnread" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Unread</p><p id="kpiUnreadChats" class="mt-0.5 text-base font-black text-cyan-400">0</p></div>
+      <div class="app-card rounded-2xl px-3 py-2"><p data-i18n="kpiServer" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Server</p><p id="kpiMaint" class="mt-0.5 text-xs font-black text-emerald-400">OPEN</p></div>
     </section>
 
-    <!-- 1. ADMIN CHAT -->
     <section id="view-chat" class="grid grid-cols-1 gap-3 md:grid-cols-12">
       <div class="app-card space-y-2 rounded-2xl p-3 md:col-span-4">
         <input id="threadSearch" data-i18n-ph="searchPh" type="text" class="w-full rounded-xl px-3 py-2 focus:outline-none" />
@@ -138,7 +116,6 @@
       </div>
     </section>
 
-    <!-- 2. POSTS -->
     <section id="view-posts" class="hidden space-y-3.5">
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2">
@@ -159,9 +136,7 @@
           <input id="bannerImg" data-i18n-ph="bannerImgPh" type="url" class="rounded-xl px-3 py-2" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="flex items-center gap-1.5 text-xs">
-            <input id="bannerClean" type="checkbox" /> <span data-i18n="cleanImgLbl">Clean image</span>
-          </label>
+          <label class="flex items-center gap-1.5 text-xs"><input id="bannerClean" type="checkbox" /> <span data-i18n="cleanImgLbl">Clean image</span></label>
           <div class="flex gap-1.5">
             <button id="addBannerBtn" data-i18n="addBannerBtn" type="button" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white">+ Add Banner</button>
             <button id="saveBannersBtn" data-i18n="saveBannersBtn" type="button" class="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white">Sync Banners</button>
@@ -183,12 +158,8 @@
           <textarea id="gwDesc" data-i18n-ph="gwDescPh" rows="2" class="w-full rounded-xl px-3 py-2"></textarea>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3 text-xs">
-              <label class="flex items-center gap-1.5 font-semibold text-emerald-400">
-                <input id="gwRunNow" type="checkbox" checked /> <span data-i18n="runNowLbl">Run now</span>
-              </label>
-              <label class="flex items-center gap-1.5 font-semibold text-amber-300">
-                <input id="gwPinNow" type="checkbox" /> <span data-i18n="pinLbl">Pin</span>
-              </label>
+              <label class="flex items-center gap-1.5 font-semibold text-emerald-400"><input id="gwRunNow" type="checkbox" checked /> <span data-i18n="runNowLbl">Run now</span></label>
+              <label class="flex items-center gap-1.5 font-semibold text-amber-300"><input id="gwPinNow" type="checkbox" /> <span data-i18n="pinLbl">Pin</span></label>
             </div>
             <button data-i18n="addPostBtn" type="submit" class="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">+ Post</button>
           </div>
@@ -207,7 +178,6 @@
       </div>
     </section>
 
-    <!-- 3. INBOX & ALERT NOTI -->
     <section id="view-alerts" class="hidden space-y-3.5">
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <h2 data-i18n="pushAlertHdr" class="text-xs font-black sm:text-sm">Inbox & Alert Notification</h2>
@@ -215,53 +185,35 @@
           <input id="aTitle" data-i18n-ph="aTitlePh" type="text" required class="w-full rounded-xl px-3 py-2" />
           <textarea id="aBody" data-i18n-ph="aBodyPh" rows="3" required class="w-full rounded-xl px-3 py-2"></textarea>
           <div class="flex items-center justify-between gap-2">
-            <select id="aType" class="rounded-xl px-3 py-2">
-              <option value="info">Info</option>
-              <option value="warning">Warning</option>
-              <option value="promo">Promo</option>
-            </select>
+            <select id="aType" class="rounded-xl px-3 py-2"><option value="info">Info</option><option value="warning">Warning</option><option value="promo">Promo</option></select>
             <button data-i18n="sendAlertBtn" type="submit" class="rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white">Send Alert</button>
           </div>
         </form>
       </div>
-      <div class="app-card space-y-2 rounded-2xl p-3.5">
-        <h3 data-i18n="sentAlertsHdr" class="text-xs font-black sm:text-sm">Sent Alerts</h3>
-        <div id="alertList" class="space-y-2"></div>
-      </div>
+      <div class="app-card space-y-2 rounded-2xl p-3.5"><h3 data-i18n="sentAlertsHdr" class="text-xs font-black sm:text-sm">Sent Alerts</h3><div id="alertList" class="space-y-2"></div></div>
     </section>
 
-    <!-- 4. ACCOUNT REQUESTS & USER BAN -->
     <section id="view-accounts" class="hidden space-y-3.5">
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2">
           <h2 data-i18n="acctReqHdr" class="text-xs font-black sm:text-sm">Account Requests</h2>
-          <select id="reqFilter" class="rounded-lg px-2.5 py-1 text-[11px]">
-            <option value="all">All</option>
-            <option value="pending">Pending</option>
-            <option value="done">Done</option>
-          </select>
+          <select id="reqFilter" class="rounded-lg px-2.5 py-1 text-[11px]"><option value="all">All</option><option value="pending">Pending</option><option value="done">Done</option></select>
         </div>
         <div id="reqList" class="space-y-2"></div>
       </div>
 
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
-        <div class="flex items-center justify-between">
-          <h2 data-i18n="usersHdr" class="text-xs font-black sm:text-sm">User Ban Control</h2>
-          <span data-i18n="usersSub" class="text-[10px]" style="color: var(--text-sub);">Wallet untouched</span>
-        </div>
+        <div class="flex items-center justify-between"><h2 data-i18n="usersHdr" class="text-xs font-black sm:text-sm">User Ban Control</h2><span data-i18n="usersSub" class="text-[10px]" style="color: var(--text-sub);">Wallet untouched</span></div>
         <input id="userSearch" data-i18n-ph="userSearchPh" type="text" class="w-full rounded-xl px-3 py-2" />
         <div id="userList" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- 5. SERVER MAINTENANCE & OUT OF STOCK -->
     <section id="view-ops" class="hidden space-y-3.5">
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2">
           <h2 data-i18n="maintHdr" class="text-xs font-black sm:text-sm">Server Maintenance</h2>
-          <label class="flex items-center gap-1.5 text-xs font-bold text-amber-400">
-            <input id="mActive" type="checkbox" /> <span data-i18n="mActiveLbl">Stop Sales</span>
-          </label>
+          <label class="flex items-center gap-1.5 text-xs font-bold text-amber-400"><input id="mActive" type="checkbox" /> <span data-i18n="mActiveLbl">Stop Sales</span></label>
         </div>
         <div class="flex flex-wrap gap-1.5" id="maintPresets"></div>
         <input id="mMsg" data-i18n-ph="mMsgPh" type="text" class="w-full rounded-xl px-3 py-2" />
@@ -271,11 +223,7 @@
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <h2 data-i18n="oosHdr" class="text-xs font-black sm:text-sm">Package Out of Stock</h2>
         <div class="flex flex-col gap-2 sm:flex-row">
-          <select id="oosGame" class="rounded-xl px-3 py-2 sm:w-32">
-            <option value="MLBB">MLBB</option>
-            <option value="PUBG">PUBG</option>
-            <option value="FF">Free Fire</option>
-          </select>
+          <select id="oosGame" class="rounded-xl px-3 py-2 sm:w-32"><option value="MLBB">MLBB</option><option value="PUBG">PUBG</option><option value="FF">Free Fire</option></select>
           <input id="oosPkgInput" data-i18n-ph="oosPkgPh" type="text" class="flex-1 rounded-xl px-3 py-2" />
           <button id="addOosBtn" data-i18n="addOosBtn" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white">Mark Out</button>
         </div>
@@ -284,24 +232,13 @@
     </section>
   </main>
 
-  <!-- Compact Bottom Dock -->
   <nav class="fixed inset-x-0 bottom-2.5 z-30 px-3">
     <div class="app-card mx-auto grid max-w-xl grid-cols-5 gap-1 rounded-full p-1 backdrop-blur-md">
-      <button type="button" data-nav="chat" class="dock-btn dock-active flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-bold">
-        <i data-lucide="message-circle" class="h-3.5 w-3.5"></i><span data-i18n="navChat">Chat</span>
-      </button>
-      <button type="button" data-nav="posts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
-        <i data-lucide="megaphone" class="h-3.5 w-3.5"></i><span data-i18n="navPosts">Posts</span>
-      </button>
-      <button type="button" data-nav="alerts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
-        <i data-lucide="bell" class="h-3.5 w-3.5"></i><span data-i18n="navAlerts">Alerts</span>
-      </button>
-      <button type="button" data-nav="accounts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
-        <i data-lucide="user-cog" class="h-3.5 w-3.5"></i><span data-i18n="navAccounts">Accts</span>
-      </button>
-      <button type="button" data-nav="ops" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold">
-        <i data-lucide="shield-alert" class="h-3.5 w-3.5"></i><span data-i18n="navOps">Ops</span>
-      </button>
+      <button type="button" data-nav="chat" class="dock-btn dock-active flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-bold"><i data-lucide="message-circle" class="h-3.5 w-3.5"></i><span data-i18n="navChat">Chat</span></button>
+      <button type="button" data-nav="posts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold"><i data-lucide="megaphone" class="h-3.5 w-3.5"></i><span data-i18n="navPosts">Posts</span></button>
+      <button type="button" data-nav="alerts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold"><i data-lucide="bell" class="h-3.5 w-3.5"></i><span data-i18n="navAlerts">Alerts</span></button>
+      <button type="button" data-nav="accounts" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold"><i data-lucide="user-cog" class="h-3.5 w-3.5"></i><span data-i18n="navAccounts">Accts</span></button>
+      <button type="button" data-nav="ops" class="dock-btn flex flex-col items-center justify-center rounded-full py-1.5 text-[10px] font-semibold"><i data-lucide="shield-alert" class="h-3.5 w-3.5"></i><span data-i18n="navOps">Ops</span></button>
     </div>
   </nav>
 
@@ -331,16 +268,8 @@
     const $ = (id) => document.getElementById(id);
 
     const MAINT_PRESETS = {
-      my: [
-        "ခေတ္တပြင်ဆင်နေပါသည် (၃၀ မိနစ်)",
-        "ဆာဗာထိန်းသိမ်းနေပါသည်",
-        "Game Server Offline ဖြစ်နေပါသည်"
-      ],
-      en: [
-        "Under maintenance (~30 mins)",
-        "Server upgrade in progress",
-        "Game server temporarily offline"
-      ]
+      my: ["ခေတ္တပြင်ဆင်နေပါသည် (၃၀ မိနစ်)", "ဆာဗာထိန်းသိမ်းနေပါသည်", "Game Server Offline ဖြစ်နေပါသည်"],
+      en: ["Under maintenance (~30 mins)", "Server upgrade in progress", "Game server temporarily offline"]
     };
 
     const I18N = {
@@ -388,29 +317,14 @@
 
     const state = {
       lang: localStorage.getItem("sz_a2_lang") === "en" ? "en" : "my",
-      selectedUid: "demo-uid-001",
-      chatFilter: "all",
-      users: {},
-      chats: [],
-      alerts: [],
-      accountRequests: [],
-      outOfStock: [],
-      marquee: { active: true, text: "" },
-      banners: [],
-      giveawayPosts: [],
-      rules: { active: true, title: "", description: "" },
+      selectedUid: "demo-uid-001", chatFilter: "all", users: {}, chats: [], alerts: [],
+      accountRequests: [], outOfStock: [], marquee: { active: true, text: "" },
+      banners: [], giveawayPosts: [], rules: { active: true, title: "", description: "" },
       maintenance: { active: false, message: "" }
     };
 
     const t = (k) => I18N[state.lang][k] ?? I18N.my[k] ?? k;
-
-    function toast(msg) {
-      const el = $("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.add("hidden"), 2000);
-    }
+    function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.remove("hidden"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add("hidden"), 2000); }
 
     function getUnreadUids() {
       const byUid = new Map();
@@ -429,18 +343,13 @@
       $("modePill").textContent = db ? t("modeLive") : t("modeDemo");
       document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
-      renderMaintPresets();
-      renderAll();
+      renderMaintPresets(); renderAll();
     }
 
     function renderMaintPresets() {
       const presets = MAINT_PRESETS[state.lang] || MAINT_PRESETS.my;
-      $("maintPresets").innerHTML = presets.map((txt) => `
-        <button type="button" data-preset="${txt}" class="rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold text-amber-200">${txt}</button>
-      `).join("");
-      $("maintPresets").querySelectorAll("[data-preset]").forEach((btn) => {
-        btn.addEventListener("click", () => { $("mMsg").value = btn.dataset.preset; });
-      });
+      $("maintPresets").innerHTML = presets.map((txt) => `<button type="button" data-preset="${txt}" class="rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold text-amber-200">${txt}</button>`).join("");
+      $("maintPresets").querySelectorAll("[data-preset]").forEach((btn) => btn.addEventListener("click", () => { $("mMsg").value = btn.dataset.preset; }));
     }
 
     function renderKPIs() {
@@ -476,26 +385,16 @@
           <div class="overflow-hidden rounded-xl border border-indigo-400/20" style="background: var(--input-bg);">
             <img src="${b.imageUrl}" alt="banner" class="aspect-video w-full object-cover" />
             <div class="flex items-center justify-between gap-2 p-2.5">
-              <div class="min-w-0">
-                <p class="truncate text-xs font-bold">${b.title || `Banner #${i + 1}`}</p>
-                <span class="text-[10px] font-semibold ${active ? "text-emerald-400" : "text-slate-400"}">${active ? t("liveTag") : t("pausedTag")}</span>
-              </div>
+              <div class="min-w-0"><p class="truncate text-xs font-bold">${b.title || `Banner #${i + 1}`}</p><span class="text-[10px] font-semibold ${active ? "text-emerald-400" : "text-slate-400"}">${active ? t("liveTag") : t("pausedTag")}</span></div>
               <div class="flex gap-1">
                 <button type="button" data-b-toggle="${i}" class="rounded-lg bg-indigo-600 px-2.5 py-1 text-[10px] font-bold text-white">${active ? t("pauseBtn") : t("runBtn")}</button>
                 <button type="button" data-b-del="${i}" class="rounded-lg bg-rose-600 px-2 py-1 text-[10px] font-bold text-white">×</button>
               </div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
-      $("bannerList").querySelectorAll("[data-b-toggle]").forEach((btn) => btn.addEventListener("click", () => {
-        const i = Number(btn.dataset.bToggle);
-        state.banners[i].active = state.banners[i].active === false ? true : false;
-        renderBanners();
-      }));
-      $("bannerList").querySelectorAll("[data-b-del]").forEach((btn) => btn.addEventListener("click", () => {
-        state.banners.splice(Number(btn.dataset.bDel), 1); renderBanners();
-      }));
+      $("bannerList").querySelectorAll("[data-b-toggle]").forEach((btn) => btn.addEventListener("click", () => { const i = Number(btn.dataset.bToggle); state.banners[i].active = state.banners[i].active === false ? true : false; renderBanners(); }));
+      $("bannerList").querySelectorAll("[data-b-del]").forEach((btn) => btn.addEventListener("click", () => { state.banners.splice(Number(btn.dataset.bDel), 1); renderBanners(); }));
     }
 
     function renderGwPosts() {
@@ -510,10 +409,7 @@
           <div class="overflow-hidden rounded-xl border ${pinned ? "border-amber-400/50" : "border-indigo-400/20"}" style="background: var(--input-bg);">
             <img src="${p.imageUrl}" alt="post" class="aspect-video w-full object-cover" />
             <div class="space-y-1.5 p-2.5">
-              <div class="flex items-start justify-between gap-2">
-                <p class="text-xs font-bold">${pinned ? "📌 " : ""}${p.title}</p>
-                <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${active ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-600/40 text-slate-300"}">${active ? t("liveTag") : t("pausedTag")}</span>
-              </div>
+              <div class="flex items-start justify-between gap-2"><p class="text-xs font-bold">${pinned ? "📌 " : ""}${p.title}</p><span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${active ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-600/40 text-slate-300"}">${active ? t("liveTag") : t("pausedTag")}</span></div>
               <p class="text-[11px]" style="color: var(--text-sub);">${p.description || ""}</p>
               <div class="flex flex-wrap gap-1.5 pt-0.5">
                 <button type="button" data-p-pin="${realIdx}" class="rounded-lg bg-amber-600 px-2.5 py-1 text-[10px] font-bold text-white">${pinned ? t("unpinBtn") : t("pinBtn")}</button>
@@ -521,26 +417,11 @@
                 <button type="button" data-p-del="${realIdx}" class="rounded-lg bg-rose-600 px-2 py-1 text-[10px] font-bold text-white">×</button>
               </div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
-      $("gwPostList").querySelectorAll("[data-p-pin]").forEach((btn) => btn.addEventListener("click", async () => {
-        const i = Number(btn.dataset.pPin);
-        state.giveawayPosts[i].pinned = !state.giveawayPosts[i].pinned;
-        if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
-        renderGwPosts(); toast(t("toastSaved"));
-      }));
-      $("gwPostList").querySelectorAll("[data-p-toggle]").forEach((btn) => btn.addEventListener("click", async () => {
-        const i = Number(btn.dataset.pToggle);
-        state.giveawayPosts[i].active = state.giveawayPosts[i].active === false ? true : false;
-        if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
-        renderGwPosts(); toast(t("toastSaved"));
-      }));
-      $("gwPostList").querySelectorAll("[data-p-del]").forEach((btn) => btn.addEventListener("click", async () => {
-        state.giveawayPosts.splice(Number(btn.dataset.pDel), 1);
-        if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
-        renderGwPosts(); toast(t("toastSaved"));
-      }));
+      $("gwPostList").querySelectorAll("[data-p-pin]").forEach((btn) => btn.addEventListener("click", async () => { const i = Number(btn.dataset.pPin); state.giveawayPosts[i].pinned = !state.giveawayPosts[i].pinned; if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts); renderGwPosts(); toast(t("toastSaved")); }));
+      $("gwPostList").querySelectorAll("[data-p-toggle]").forEach((btn) => btn.addEventListener("click", async () => { const i = Number(btn.dataset.pToggle); state.giveawayPosts[i].active = state.giveawayPosts[i].active === false ? true : false; if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts); renderGwPosts(); toast(t("toastSaved")); }));
+      $("gwPostList").querySelectorAll("[data-p-del]").forEach((btn) => btn.addEventListener("click", async () => { state.giveawayPosts.splice(Number(btn.dataset.pDel), 1); if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts); renderGwPosts(); toast(t("toastSaved")); }));
     }
 
     function renderThreads() {
@@ -549,22 +430,8 @@
       const map = new Map();
       state.chats.forEach((m) => { if (m.userUid && !map.has(m.userUid)) map.set(m.userUid, state.users[m.userUid]?.displayName || m.customerName || m.userUid); });
       Object.entries(state.users).forEach(([uid, u]) => { if (!map.has(uid)) map.set(uid, u.displayName || u.email || uid); });
-      const list = [...map.entries()].filter(([uid, name]) => {
-        if (state.chatFilter === "unread" && !unreadSet.has(uid)) return false;
-        return !q || name.toLowerCase().includes(q) || uid.toLowerCase().includes(q);
-      });
-      $("threadList").innerHTML = list.map(([uid, name]) => {
-        const isUnread = unreadSet.has(uid);
-        return `
-          <button type="button" data-uid="${uid}" class="th-btn flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left ${uid === state.selectedUid ? "bg-indigo-600 font-bold text-white" : "hover:bg-indigo-500/10"}">
-            <div class="min-w-0">
-              <p class="truncate text-xs">${name}</p>
-              <p class="truncate font-mono text-[10px] opacity-70">${uid}</p>
-            </div>
-            ${isUnread ? `<span class="h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-400"></span>` : ""}
-          </button>
-        `;
-      }).join("");
+      const list = [...map.entries()].filter(([uid, name]) => (state.chatFilter !== "unread" || unreadSet.has(uid)) && (!q || name.toLowerCase().includes(q) || uid.toLowerCase().includes(q)));
+      $("threadList").innerHTML = list.map(([uid, name]) => `<button type="button" data-uid="${uid}" class="th-btn flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left ${uid === state.selectedUid ? "bg-indigo-600 font-bold text-white" : "hover:bg-indigo-500/10"}"><div class="min-w-0"><p class="truncate text-xs">${name}</p><p class="truncate font-mono text-[10px] opacity-70">${uid}</p></div>${unreadSet.has(uid) ? `<span class="h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-400"></span>` : ""}</button>`).join("");
       document.querySelectorAll(".th-btn").forEach((b) => b.addEventListener("click", () => { state.selectedUid = b.dataset.uid; renderThreads(); renderChat(); }));
     }
 
@@ -573,57 +440,23 @@
       $("activeName").textContent = u.displayName || state.selectedUid || "";
       $("activeUid").textContent = state.selectedUid || "";
       const msgs = state.chats.filter((m) => m.userUid === state.selectedUid).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      $("chatBox").innerHTML = msgs.map((m) => `
-        <div class="flex ${m.sender === "admin" ? "justify-end" : "justify-start"}">
-          <div class="max-w-[80%] rounded-xl px-3 py-2 text-xs ${m.sender === "admin" ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div>
-        </div>
-      `).join("");
+      $("chatBox").innerHTML = msgs.map((m) => `<div class="flex ${m.sender === "admin" ? "justify-end" : "justify-start"}"><div class="max-w-[80%] rounded-xl px-3 py-2 text-xs ${m.sender === "admin" ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div></div>`).join("");
       $("chatBox").scrollTop = $("chatBox").scrollHeight;
     }
 
-    function renderAlerts() {
-      $("alertList").innerHTML = state.alerts.map((a) => `
-        <div class="rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-bold">${a.title}</p>
-            <span class="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] uppercase text-indigo-300">${a.type || "info"}</span>
-          </div>
-          <p class="mt-1 text-xs opacity-85">${a.body}</p>
-        </div>
-      `).join("");
-    }
+    function renderAlerts() { $("alertList").innerHTML = state.alerts.map((a) => `<div class="rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);"><div class="flex items-center justify-between gap-2"><p class="text-xs font-bold">${a.title}</p><span class="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] uppercase text-indigo-300">${a.type || "info"}</span></div><p class="mt-1 text-xs opacity-85">${a.body}</p></div>`).join(""); }
 
     function renderRequests() {
       const f = $("reqFilter").value;
       const list = state.accountRequests.filter((r) => f === "all" || (f === "pending" ? (r.status || "pending") === "pending" : (r.status || "pending") !== "pending"));
       $("reqList").innerHTML = list.map((r) => {
         const st = r.status || "pending";
-        return `
-          <div class="space-y-1.5 rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs font-bold">${r.userName || r.uid} • <span class="text-indigo-300">${r.type}</span></p>
-              <span class="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] uppercase text-amber-300">${st}</span>
-            </div>
-            <p class="text-xs opacity-85">${r.detail || ""}</p>
-            ${st === "pending" ? `
-              <input data-req-note="${r.id}" type="text" value="${r.adminNote || ""}" placeholder="${t("reqNotePh")}" class="w-full rounded-lg px-2.5 py-1.5 text-xs" />
-              <div class="flex gap-1.5">
-                <button type="button" data-req="${r.id}" data-st="approved" class="rounded-lg bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">${t("approveBtn")}</button>
-                <button type="button" data-req="${r.id}" data-st="rejected" class="rounded-lg bg-rose-600 px-3 py-1 text-[10px] font-bold text-white">${t("rejectBtn")}</button>
-              </div>
-            ` : (r.adminNote ? `<p class="text-[11px] text-rose-300">Note: ${r.adminNote}</p>` : "")}
-          </div>
-        `;
+        return `<div class="space-y-1.5 rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);"><div class="flex items-center justify-between gap-2"><p class="text-xs font-bold">${r.userName || r.uid} • <span class="text-indigo-300">${r.type}</span></p><span class="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] uppercase text-amber-300">${st}</span></div><p class="text-xs opacity-85">${r.detail || ""}</p>${st === "pending" ? `<input data-req-note="${r.id}" type="text" value="${r.adminNote || ""}" placeholder="${t("reqNotePh")}" class="w-full rounded-lg px-2.5 py-1.5 text-xs" /><div class="flex gap-1.5"><button type="button" data-req="${r.id}" data-st="approved" class="rounded-lg bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">${t("approveBtn")}</button><button type="button" data-req="${r.id}" data-st="rejected" class="rounded-lg bg-rose-600 px-3 py-1 text-[10px] font-bold text-white">${t("rejectBtn")}</button></div>` : (r.adminNote ? `<p class="text-[11px] text-rose-300">Note: ${r.adminNote}</p>` : "")}</div>`;
       }).join("");
       $("reqList").querySelectorAll("[data-req]").forEach((b) => b.addEventListener("click", async () => {
-        const id = b.dataset.req, st = b.dataset.st;
-        const noteInput = document.querySelector(`[data-req-note="${id}"]`);
-        const adminNote = (noteInput?.value || "").trim();
+        const id = b.dataset.req, st = b.dataset.st, adminNote = (document.querySelector(`[data-req-note="${id}"]`)?.value || "").trim();
         if (db) await update(ref(db, `accountRequests/${id}`), { status: st, adminNote, updatedAt: Date.now() });
-        else {
-          const item = state.accountRequests.find((x) => x.id === id);
-          if (item) { item.status = st; item.adminNote = adminNote; }
-        }
+        else { const item = state.accountRequests.find((x) => x.id === id); if (item) { item.status = st; item.adminNote = adminNote; } }
         renderRequests(); renderKPIs(); toast(t("toastSaved"));
       }));
     }
@@ -631,162 +464,53 @@
     function renderUsers() {
       const q = ($("userSearch").value || "").trim().toLowerCase();
       const list = Object.entries(state.users).filter(([uid, u]) => !q || uid.toLowerCase().includes(q) || (u.displayName || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q));
-      $("userList").innerHTML = list.map(([uid, u]) => {
-        const banned = u.status === "banned";
-        return `
-          <div class="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
-            <div class="min-w-0">
-              <p class="truncate text-xs font-bold">${u.displayName || uid}</p>
-              <p class="truncate text-[10px] opacity-75">${u.email || uid}</p>
-            </div>
-            <button type="button" data-uid="${uid}" class="ban-btn shrink-0 rounded-full px-3.5 py-1 text-[10px] font-bold text-white ${banned ? "bg-emerald-600" : "bg-rose-600"}">${banned ? t("unbanBtn") : t("banBtn")}</button>
-          </div>
-        `;
-      }).join("");
-      $("userList").querySelectorAll(".ban-btn").forEach((b) => b.addEventListener("click", async () => {
-        const uid = b.dataset.uid;
-        const next = state.users[uid]?.status === "banned" ? "active" : "banned";
-        if (db) await update(ref(db, `users/${uid}`), { status: next });
-        else state.users[uid].status = next;
-        renderUsers(); renderKPIs(); toast(t("toastSaved"));
-      }));
+      $("userList").innerHTML = list.map(([uid, u]) => { const banned = u.status === "banned"; return `<div class="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/15 p-3" style="background: var(--input-bg);"><div class="min-w-0"><p class="truncate text-xs font-bold">${u.displayName || uid}</p><p class="truncate text-[10px] opacity-75">${u.email || uid}</p></div><button type="button" data-uid="${uid}" class="ban-btn shrink-0 rounded-full px-3.5 py-1 text-[10px] font-bold text-white ${banned ? "bg-emerald-600" : "bg-rose-600"}">${banned ? t("unbanBtn") : t("banBtn")}</button></div>`; }).join("");
+      $("userList").querySelectorAll(".ban-btn").forEach((b) => b.addEventListener("click", async () => { const uid = b.dataset.uid, next = state.users[uid]?.status === "banned" ? "active" : "banned"; if (db) await update(ref(db, `users/${uid}`), { status: next }); else state.users[uid].status = next; renderUsers(); renderKPIs(); toast(t("toastSaved")); }));
     }
 
     function renderOos() {
-      $("oosList").innerHTML = state.outOfStock.map((item, i) => `
-        <div class="flex items-center justify-between gap-2 rounded-xl border border-rose-400/25 p-2.5" style="background: var(--input-bg);">
-          <p class="text-xs font-semibold"><span class="text-rose-400">${item.game}</span> — ${item.packageName}</p>
-          <button type="button" data-oos="${i}" class="rounded-lg bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">${t("restockBtn")}</button>
-        </div>
-      `).join("");
-      $("oosList").querySelectorAll("[data-oos]").forEach((b) => b.addEventListener("click", async () => {
-        state.outOfStock.splice(Number(b.dataset.oos), 1);
-        if (db) await set(ref(db, "config/outOfStock"), state.outOfStock);
-        renderOos(); toast(t("toastSaved"));
-      }));
+      $("oosList").innerHTML = state.outOfStock.map((item, i) => `<div class="flex items-center justify-between gap-2 rounded-xl border border-rose-400/25 p-2.5" style="background: var(--input-bg);"><p class="text-xs font-semibold"><span class="text-rose-400">${item.game}</span> — ${item.packageName}</p><button type="button" data-oos="${i}" class="rounded-lg bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">${t("restockBtn")}</button></div>`).join("");
+      $("oosList").querySelectorAll("[data-oos]").forEach((b) => b.addEventListener("click", async () => { state.outOfStock.splice(Number(b.dataset.oos), 1); if (db) await set(ref(db, "config/outOfStock"), state.outOfStock); renderOos(); toast(t("toastSaved")); }));
     }
 
-    function renderAll() {
-      renderKPIs(); renderToggleButtons(); renderBanners(); renderGwPosts();
-      renderThreads(); renderChat(); renderAlerts(); renderRequests(); renderUsers(); renderOos();
-    }
+    function renderAll() { renderKPIs(); renderToggleButtons(); renderBanners(); renderGwPosts(); renderThreads(); renderChat(); renderAlerts(); renderRequests(); renderUsers(); renderOos(); }
 
     function loadSample() {
-      state.users = {
-        "demo-uid-001": { displayName: "TharGyi", email: "demo.gamer@gmail.com", status: "active" },
-        "uid-002": { displayName: "AyeChan", email: "ayechan@gmail.com", status: "active" },
-        "uid-003": { displayName: "KoMin", email: "komin@gmail.com", status: "banned" }
-      };
-      state.chats = [
-        { id: "1", userUid: "demo-uid-001", customerName: "TharGyi", sender: "user", text: "Password ပြောင်းချင်လို့ပါ", createdAt: Date.now() - 60000 },
-        { id: "2", userUid: "uid-002", customerName: "AyeChan", sender: "user", text: "Gmail ပြောင်းလို့ရလား?", createdAt: Date.now() - 30000 }
-      ];
+      state.users = { "demo-uid-001": { displayName: "TharGyi", email: "demo.gamer@gmail.com", status: "active" }, "uid-002": { displayName: "AyeChan", email: "ayechan@gmail.com", status: "active" }, "uid-003": { displayName: "KoMin", email: "komin@gmail.com", status: "banned" } };
+      state.chats = [{ id: "1", userUid: "demo-uid-001", customerName: "TharGyi", sender: "user", text: "Password ပြောင်းချင်လို့ပါ", createdAt: Date.now() - 60000 }, { id: "2", userUid: "uid-002", customerName: "AyeChan", sender: "user", text: "Gmail ပြောင်းလို့ရလား?", createdAt: Date.now() - 30000 }];
       state.marquee = { active: true, text: "SafeZone 24/7 Top-Up • Instant Delivery" };
       state.banners = [{ title: "MLBB Event", imageUrl: "https://placehold.co/800x360/1e1b4b/e0e7ff?text=Banner+1", active: true }];
-      state.giveawayPosts = [
-        { title: "Weekly Pass Giveaway", imageUrl: "https://placehold.co/800x420/312e81/ffffff?text=Giveaway+1", description: "Comment UID to join", active: true, pinned: true },
-        { title: "Double Bonus Event", imageUrl: "https://placehold.co/800x420/1e1b4b/ffffff?text=Promo+2", description: "Limited slots", active: false, pinned: false }
-      ];
+      state.giveawayPosts = [{ title: "Weekly Pass Giveaway", imageUrl: "https://placehold.co/800x420/312e81/ffffff?text=Giveaway+1", description: "Comment UID to join", active: true, pinned: true }];
       state.rules = { active: true, title: "Store Rules", description: "Check ID & Server before ordering." };
       state.accountRequests = [{ id: "r1", uid: "demo-uid-001", userName: "TharGyi", type: "Forgot Password", detail: "Reset link requested", status: "pending", adminNote: "" }];
       state.alerts = [{ id: "a1", type: "info", title: "Notice", body: "All systems normal." }];
       state.outOfStock = [{ game: "MLBB", packageName: "514 Diamonds" }];
-      $("marqueeText").value = state.marquee.text;
-      $("rulesTitle").value = state.rules.title;
-      $("rulesDesc").value = state.rules.description;
-      renderAll();
-      toast(t("toastDemo"));
+      $("marqueeText").value = state.marquee.text; $("rulesTitle").value = state.rules.title; $("rulesDesc").value = state.rules.description;
+      renderAll(); toast(t("toastDemo"));
     }
 
-    document.querySelectorAll(".dock-btn").forEach((btn) => btn.addEventListener("click", () => {
-      const nav = btn.dataset.nav;
-      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("dock-active", b.dataset.nav === nav));
-      ["chat", "posts", "alerts", "accounts", "ops"].forEach((v) => $(`view-${v}`).classList.toggle("hidden", v !== nav));
-    }));
-
-    $("chatFilterAll").addEventListener("click", () => {
-      state.chatFilter = "all";
-      $("chatFilterAll").className = "flex-1 rounded-lg bg-indigo-600 py-1 text-[10px] font-bold text-white";
-      $("chatFilterUnread").className = "flex-1 rounded-lg border border-indigo-400/20 py-1 text-[10px] font-bold";
-      renderThreads();
-    });
-    $("chatFilterUnread").addEventListener("click", () => {
-      state.chatFilter = "unread";
-      $("chatFilterUnread").className = "flex-1 rounded-lg bg-indigo-600 py-1 text-[10px] font-bold text-white";
-      $("chatFilterAll").className = "flex-1 rounded-lg border border-indigo-400/20 py-1 text-[10px] font-bold";
-      renderThreads();
-    });
-
+    document.querySelectorAll(".dock-btn").forEach((btn) => btn.addEventListener("click", () => { const nav = btn.dataset.nav; document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("dock-active", b.dataset.nav === nav)); ["chat", "posts", "alerts", "accounts", "ops"].forEach((v) => $(`view-${v}`).classList.toggle("hidden", v !== nav)); }));
+    $("chatFilterAll").addEventListener("click", () => { state.chatFilter = "all"; $("chatFilterAll").className = "flex-1 rounded-lg bg-indigo-600 py-1 text-[10px] font-bold text-white"; $("chatFilterUnread").className = "flex-1 rounded-lg border border-indigo-400/20 py-1 text-[10px] font-bold"; renderThreads(); });
+    $("chatFilterUnread").addEventListener("click", () => { state.chatFilter = "unread"; $("chatFilterUnread").className = "flex-1 rounded-lg bg-indigo-600 py-1 text-[10px] font-bold text-white"; $("chatFilterAll").className = "flex-1 rounded-lg border border-indigo-400/20 py-1 text-[10px] font-bold"; renderThreads(); });
     $("toggleMarqueeBtn").addEventListener("click", () => { state.marquee.active = !state.marquee.active; renderToggleButtons(); });
-    $("saveMarqueeBtn").addEventListener("click", async () => { state.marquee.text = $("marqueeText").value.trim(); if (db) await set(ref(db, "config/marquee"), state.marquee); toast(t("toastSaved")); });
-
-    $("addBannerBtn").addEventListener("click", () => {
-      const imageUrl = $("bannerImg").value.trim();
-      if (!imageUrl) return;
-      state.banners.push({ title: $("bannerTitle").value.trim(), imageUrl, cleanImage: $("bannerClean").checked, active: true });
-      $("bannerTitle").value = ""; $("bannerImg").value = ""; renderBanners();
+    $("saveMarqueeBtn").addEventListener("click", async () => {
+      state.marquee.text = $("marqueeText").value.trim();
+      if (db) await update(ref(db, "config"), { marquee: state.marquee, noticeText: state.marquee.active ? state.marquee.text : "" });
+      toast(t("toastSaved"));
     });
+    $("addBannerBtn").addEventListener("click", () => { const imageUrl = $("bannerImg").value.trim(); if (!imageUrl) return; state.banners.push({ title: $("bannerTitle").value.trim(), imageUrl, cleanImage: $("bannerClean").checked, active: true }); $("bannerTitle").value = ""; $("bannerImg").value = ""; renderBanners(); });
     $("saveBannersBtn").addEventListener("click", async () => { if (db) await set(ref(db, "banners"), state.banners); toast(t("toastSaved")); });
-
-    $("gwPostForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      state.giveawayPosts.unshift({
-        title: $("gwTitle").value.trim(), imageUrl: $("gwImg").value.trim(), description: $("gwDesc").value.trim(),
-        active: $("gwRunNow").checked, pinned: $("gwPinNow").checked, createdAt: Date.now()
-      });
-      if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
-      e.target.reset(); $("gwRunNow").checked = true; renderGwPosts(); toast(t("toastSaved"));
-    });
-
+    $("gwPostForm").addEventListener("submit", async (e) => { e.preventDefault(); state.giveawayPosts.unshift({ title: $("gwTitle").value.trim(), imageUrl: $("gwImg").value.trim(), description: $("gwDesc").value.trim(), active: $("gwRunNow").checked, pinned: $("gwPinNow").checked, createdAt: Date.now() }); if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts); e.target.reset(); $("gwRunNow").checked = true; renderGwPosts(); toast(t("toastSaved")); });
     $("toggleRulesBtn").addEventListener("click", () => { state.rules.active = !state.rules.active; renderToggleButtons(); });
-    $("saveRulesBtn").addEventListener("click", async () => {
-      state.rules.title = $("rulesTitle").value.trim(); state.rules.description = $("rulesDesc").value.trim();
-      if (db) await set(ref(db, "config/rules"), state.rules); toast(t("toastSaved"));
-    });
-
-    $("chatForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = $("chatInput").value.trim();
-      if (!text || !state.selectedUid) return;
-      const msg = { userUid: state.selectedUid, sender: "admin", text, createdAt: Date.now() };
-      if (db) await set(push(ref(db, "chats")), msg);
-      else { state.chats.push({ id: String(Date.now()), ...msg }); renderChat(); renderKPIs(); renderThreads(); }
-      $("chatInput").value = "";
-    });
-
-    $("alertForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const item = { title: $("aTitle").value.trim(), body: $("aBody").value.trim(), type: $("aType").value, createdAt: Date.now() };
-      if (db) await set(push(ref(db, "alerts")), item);
-      else { state.alerts.unshift({ id: String(Date.now()), ...item }); renderAlerts(); }
-      e.target.reset(); toast(t("toastSaved"));
-    });
-
-    $("saveMaintBtn").addEventListener("click", async () => {
-      state.maintenance = { active: $("mActive").checked, message: $("mMsg").value.trim() };
-      if (db) await set(ref(db, "config/maintenance"), state.maintenance);
-      renderKPIs(); toast(t("toastSaved"));
-    });
-
-    $("addOosBtn").addEventListener("click", async () => {
-      const packageName = $("oosPkgInput").value.trim();
-      if (!packageName) return;
-      state.outOfStock.push({ game: $("oosGame").value, packageName });
-      $("oosPkgInput").value = "";
-      if (db) await set(ref(db, "config/outOfStock"), state.outOfStock);
-      renderOos(); toast(t("toastSaved"));
-    });
-
-    $("themeBtn").addEventListener("click", () => {
-      const isLight = document.documentElement.classList.toggle("light");
-      $("themeIcon").setAttribute("data-lucide", isLight ? "moon" : "sun");
-      lucide.createIcons();
-    });
+    $("saveRulesBtn").addEventListener("click", async () => { state.rules.title = $("rulesTitle").value.trim(); state.rules.description = $("rulesDesc").value.trim(); if (db) await set(ref(db, "config/rules"), state.rules); toast(t("toastSaved")); });
+    $("chatForm").addEventListener("submit", async (e) => { e.preventDefault(); const text = $("chatInput").value.trim(); if (!text || !state.selectedUid) return; const msg = { userUid: state.selectedUid, sender: "admin", text, createdAt: Date.now() }; if (db) await set(push(ref(db, "chats")), msg); else { state.chats.push({ id: String(Date.now()), ...msg }); renderChat(); renderKPIs(); renderThreads(); } $("chatInput").value = ""; });
+    $("alertForm").addEventListener("submit", async (e) => { e.preventDefault(); const item = { title: $("aTitle").value.trim(), body: $("aBody").value.trim(), type: $("aType").value, createdAt: Date.now() }; if (db) await set(push(ref(db, "alerts")), item); else { state.alerts.unshift({ id: String(Date.now()), ...item }); renderAlerts(); } e.target.reset(); toast(t("toastSaved")); });
+    $("saveMaintBtn").addEventListener("click", async () => { state.maintenance = { active: $("mActive").checked, message: $("mMsg").value.trim() }; if (db) await set(ref(db, "config/maintenance"), state.maintenance); renderKPIs(); toast(t("toastSaved")); });
+    $("addOosBtn").addEventListener("click", async () => { const packageName = $("oosPkgInput").value.trim(); if (!packageName) return; state.outOfStock.push({ game: $("oosGame").value, packageName }); $("oosPkgInput").value = ""; if (db) await set(ref(db, "config/outOfStock"), state.outOfStock); renderOos(); toast(t("toastSaved")); });
+    $("themeBtn").addEventListener("click", () => { const isLight = document.documentElement.classList.toggle("light"); $("themeIcon").setAttribute("data-lucide", isLight ? "moon" : "sun"); lucide.createIcons(); });
     $("langBtn").addEventListener("click", () => { state.lang = state.lang === "my" ? "en" : "my"; applyLang(); });
     $("sampleBtn").addEventListener("click", loadSample);
-    $("threadSearch").addEventListener("input", renderThreads);
-    $("userSearch").addEventListener("input", renderUsers);
-    $("reqFilter").addEventListener("change", renderRequests);
+    $("threadSearch").addEventListener("input", renderThreads); $("userSearch").addEventListener("input", renderUsers); $("reqFilter").addEventListener("change", renderRequests);
 
     if (db) {
       $("modePill").className = "shrink-0 rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap text-emerald-300";
@@ -804,13 +528,9 @@
         state.outOfStock = Array.isArray(c.outOfStock) ? c.outOfStock : [];
         renderAll();
       });
-    } else {
-      loadSample();
-    }
+    } else { loadSample(); }
 
-    renderMaintPresets();
-    applyLang();
-    lucide.createIcons();
+    renderMaintPresets(); applyLang(); lucide.createIcons();
   </script>
 </body>
 </html>
