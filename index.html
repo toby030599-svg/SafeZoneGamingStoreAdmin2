@@ -83,19 +83,19 @@
     <!-- Compact KPI Strip -->
     <section class="grid grid-cols-4 gap-2">
       <div class="app-card rounded-2xl p-2.5 text-center">
-        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Threads</p>
+        <p id="kpiThreadsLbl" class="text-[10px] font-bold" style="color: var(--text-sub);">Threads</p>
         <p id="kpiThreads" class="mt-0.5 text-base font-black text-indigo-400">0</p>
       </div>
       <div class="app-card rounded-2xl p-2.5 text-center">
-        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Alerts</p>
+        <p id="kpiAlertsLbl" class="text-[10px] font-bold" style="color: var(--text-sub);">Alerts</p>
         <p id="kpiAlerts" class="mt-0.5 text-base font-black text-violet-400">0</p>
       </div>
       <div class="app-card rounded-2xl p-2.5 text-center">
-        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Server</p>
+        <p id="kpiServerLbl" class="text-[10px] font-bold" style="color: var(--text-sub);">Server</p>
         <p id="kpiMaint" class="mt-0.5 text-xs font-black text-emerald-400">OK</p>
       </div>
       <div class="app-card rounded-2xl p-2.5 text-center">
-        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Banned</p>
+        <p id="kpiBannedLbl" class="text-[10px] font-bold" style="color: var(--text-sub);">Banned</p>
         <p id="kpiBanned" class="mt-0.5 text-base font-black text-rose-400">0</p>
       </div>
     </section>
@@ -104,7 +104,7 @@
     <section id="view-chat" class="grid grid-cols-1 gap-3 md:grid-cols-12">
       <div class="app-card space-y-2.5 rounded-3xl p-3 md:col-span-4">
         <div class="relative">
-          <input id="threadSearch" type="text" placeholder="Search customer..." class="w-full rounded-2xl px-3.5 py-2 text-xs focus:outline-none" />
+          <input id="threadSearch" type="text" placeholder="Customer ရှာရန်..." class="w-full rounded-2xl px-3.5 py-2 text-xs focus:outline-none" />
         </div>
         <div id="threadList" class="max-h-72 space-y-1.5 overflow-y-auto md:max-h-[430px]"></div>
       </div>
@@ -115,74 +115,104 @@
             <p id="activeName" class="text-sm font-black">Select customer</p>
             <p id="activeUid" class="font-mono text-[10px]" style="color: var(--text-sub);"></p>
           </div>
-          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-400">LIVE</span>
+          <span id="liveBadge" class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-400">LIVE</span>
         </div>
 
         <div id="chatBox" class="mb-3 flex-1 space-y-2 overflow-y-auto rounded-2xl p-3 text-xs" style="background: var(--input-bg);"></div>
 
         <form id="chatForm" class="flex gap-2">
-          <input id="chatInput" type="text" placeholder="Write reply..." class="flex-1 rounded-2xl px-3.5 py-2.5 text-xs focus:outline-none" />
-          <button type="submit" class="rounded-2xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white">Send</button>
+          <input id="chatInput" type="text" placeholder="စာပြန်ပို့ရန်..." class="flex-1 rounded-2xl px-3.5 py-2.5 text-xs focus:outline-none" />
+          <button id="chatSendBtn" type="submit" class="rounded-2xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white">Send</button>
         </form>
       </div>
     </section>
 
-    <!-- VIEW 2: STOREFRONT & MEDIA -->
+    <!-- VIEW 2: STOREFRONT & MULTI-IMAGE MEDIA -->
     <section id="view-store" class="app-card hidden space-y-4 rounded-3xl p-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-black">Storefront & Media</h2>
+        <h2 id="storeTitle" class="text-sm font-black">Storefront & Media</h2>
         <button id="saveStoreBtn" type="button" class="rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-black text-white">Save</button>
       </div>
 
       <div>
-        <label class="mb-1 block text-[11px] font-bold" style="color: var(--text-sub);">Marquee Notice</label>
+        <label id="noticeLbl" class="mb-1 block text-[11px] font-bold" style="color: var(--text-sub);">Marquee Notice</label>
         <input id="fNotice" type="text" class="w-full rounded-2xl px-3.5 py-2.5 text-xs" />
       </div>
 
       <div id="mediaGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+
+      <!-- MULTI-IMAGE GALLERY BUILDER -->
+      <div class="space-y-2.5 rounded-2xl border border-indigo-400/20 p-3" style="background: var(--input-bg);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p id="galleryTitle" class="text-xs font-black text-indigo-300">Store Multi-Image Gallery</p>
+            <p id="gallerySub" class="text-[10px]" style="color: var(--text-sub);">ပုံတွေ အများကြီး ဆက်တိုက် ခွဲထည့်ရန်</p>
+          </div>
+          <span id="galleryCount" class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-black text-indigo-300">0</span>
+        </div>
+
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <input id="galleryLabelInput" type="text" placeholder="Label (e.g. MLBB Promo)" class="rounded-xl px-3 py-2 text-xs sm:w-44" />
+          <input id="galleryUrlInput" type="url" placeholder="https://image-url..." class="flex-1 rounded-xl px-3 py-2 text-xs" />
+          <button id="addGalleryBtn" type="button" class="shrink-0 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-black text-white">+ Add Image</button>
+        </div>
+
+        <div id="galleryList" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
+      </div>
     </section>
 
-    <!-- VIEW 3: BANNER & ALERTS -->
+    <!-- VIEW 3: MULTI-BANNER & ALERTS -->
     <section id="view-alerts" class="hidden space-y-4">
       <div class="app-card space-y-3 rounded-3xl p-4">
-        <h2 class="text-sm font-black">Banner & Maintenance</h2>
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="bannerTitleHdr" class="text-sm font-black">Banner Slides & Maintenance</h2>
+          <span id="bannerCountBadge" class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-black text-indigo-300">0</span>
+        </div>
+
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <input id="bTitle" type="text" placeholder="Banner title" class="rounded-2xl px-3.5 py-2 text-xs" />
           <input id="bSub" type="text" placeholder="Banner subtitle" class="rounded-2xl px-3.5 py-2 text-xs" />
           <input id="bImg" type="url" placeholder="Banner image URL" class="rounded-2xl px-3.5 py-2 text-xs sm:col-span-2" />
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <label class="flex items-center gap-2 font-semibold">
-            <input id="bClean" type="checkbox" /> Clean image
+            <input id="bClean" type="checkbox" /> <span id="bCleanLbl">Clean image</span>
           </label>
-          <label class="flex items-center gap-2 font-bold text-amber-400">
-            <input id="mActive" type="checkbox" /> Maintenance ON
-          </label>
+          <button id="addBannerSlideBtn" type="button" class="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-black text-white">+ Add Banner</button>
         </div>
-        <input id="mMsg" type="text" placeholder="Maintenance note..." class="w-full rounded-2xl px-3.5 py-2 text-xs" />
-        <button id="saveBannerBtn" type="button" class="w-full rounded-2xl bg-indigo-600 py-2.5 text-xs font-black text-white">
-          Publish Banner & Status
-        </button>
+
+        <div id="bannerSlidesList" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
+
+        <div class="space-y-2 border-t border-indigo-400/20 pt-3 text-xs">
+          <label class="flex items-center gap-2 font-bold text-amber-400">
+            <input id="mActive" type="checkbox" /> <span id="mActiveLbl">Maintenance ON</span>
+          </label>
+          <input id="mMsg" type="text" placeholder="Maintenance note..." class="w-full rounded-2xl px-3.5 py-2 text-xs" />
+          <button id="saveBannerBtn" type="button" class="w-full rounded-2xl bg-indigo-600 py-2.5 text-xs font-black text-white">
+            Publish Banners & Status
+          </button>
+        </div>
       </div>
 
       <div class="app-card space-y-3 rounded-3xl p-4">
-        <h2 class="text-sm font-black">Push Inbox Alert</h2>
+        <h2 id="pushAlertHdr" class="text-sm font-black">Push Inbox Alert</h2>
         <form id="alertForm" class="space-y-2.5">
           <input id="aTitle" type="text" required placeholder="Alert title" class="w-full rounded-2xl px-3.5 py-2 text-xs" />
           <textarea id="aBody" rows="2" required placeholder="Alert body..." class="w-full rounded-2xl px-3.5 py-2 text-xs"></textarea>
-          <button type="submit" class="w-full rounded-2xl bg-violet-600 py-2.5 text-xs font-black text-white">Send Alert</button>
+          <button id="sendAlertBtn" type="submit" class="w-full rounded-2xl bg-violet-600 py-2.5 text-xs font-black text-white">Send Alert</button>
         </form>
         <div id="alertList" class="space-y-2 pt-1 text-xs"></div>
       </div>
     </section>
 
-    <!-- VIEW 4: GIVEAWAY & USERS -->
+    <!-- VIEW 4: GIVEAWAY (MULTI-IMAGE) & USERS -->
     <section id="view-users" class="hidden space-y-4">
       <div class="app-card space-y-3 rounded-3xl p-4 text-xs">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black">Giveaway Event</h2>
+          <h2 id="gwHdr" class="text-sm font-black">Giveaway Event</h2>
           <label class="flex items-center gap-1.5 font-bold text-indigo-400">
-            <input id="gEnabled" type="checkbox" /> Active
+            <input id="gEnabled" type="checkbox" /> <span id="gwActiveLbl">Active</span>
           </label>
         </div>
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -190,13 +220,24 @@
           <input id="gPrize" type="text" placeholder="Prize" class="rounded-2xl px-3.5 py-2" />
         </div>
         <textarea id="gDetails" rows="2" placeholder="Event details..." class="w-full rounded-2xl px-3.5 py-2"></textarea>
+
+        <!-- Multi-image input for Giveaway -->
+        <div class="space-y-2 rounded-2xl border border-indigo-400/20 p-3" style="background: var(--input-bg);">
+          <p id="gwImgsLbl" class="text-[11px] font-bold text-indigo-300">Giveaway Images (Multi)</p>
+          <div class="flex gap-2">
+            <input id="gImgInput" type="url" placeholder="https://giveaway-image..." class="flex-1 rounded-xl px-3 py-2 text-xs" />
+            <button id="addGwImgBtn" type="button" class="shrink-0 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-black text-white">+ Add</button>
+          </div>
+          <div id="gwImgsList" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
         <button id="saveGwBtn" type="button" class="rounded-2xl bg-indigo-600 px-4 py-2 font-black text-white">Save Giveaway</button>
       </div>
 
       <div class="app-card space-y-2.5 rounded-3xl p-4 text-xs">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black">Users (Status Only)</h2>
-          <span class="text-[10px]" style="color: var(--text-sub);">Wallet untouched</span>
+          <h2 id="usersHdr" class="text-sm font-black">Users (Status Only)</h2>
+          <span id="usersSub" class="text-[10px]" style="color: var(--text-sub);">Wallet untouched</span>
         </div>
         <div id="userList" class="space-y-2"></div>
       </div>
@@ -207,16 +248,16 @@
   <nav class="fixed inset-x-0 bottom-3 z-30 px-4">
     <div class="app-card mx-auto grid max-w-md grid-cols-4 gap-1.5 rounded-full p-1.5 backdrop-blur-md">
       <button type="button" data-nav="chat" class="dock-btn dock-active flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-black">
-        <i data-lucide="message-circle" class="h-3.5 w-3.5"></i><span>Chat</span>
+        <i data-lucide="message-circle" class="h-3.5 w-3.5"></i><span id="navChatLbl">Chat</span>
       </button>
       <button type="button" data-nav="store" class="dock-btn flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold">
-        <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i><span>Store</span>
+        <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i><span id="navStoreLbl">Store</span>
       </button>
       <button type="button" data-nav="alerts" class="dock-btn flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold">
-        <i data-lucide="bell" class="h-3.5 w-3.5"></i><span>Alerts</span>
+        <i data-lucide="bell" class="h-3.5 w-3.5"></i><span id="navAlertsLbl">Alerts</span>
       </button>
       <button type="button" data-nav="users" class="dock-btn flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold">
-        <i data-lucide="users" class="h-3.5 w-3.5"></i><span>Users</span>
+        <i data-lucide="users" class="h-3.5 w-3.5"></i><span id="navUsersLbl">Users</span>
       </button>
     </div>
   </nav>
@@ -246,6 +287,119 @@
     const db = hasRealFirebase ? getDatabase(initializeApp(FIREBASE_CONFIG)) : null;
     const $ = (id) => document.getElementById(id);
 
+    const I18N = {
+      my: {
+        langBtn: "EN",
+        hdrSub: "Store, Chat & Alerts စီမံခန်း",
+        demoBtn: "နမူနာ",
+        kpiThreads: "စကားဝိုင်း",
+        kpiAlerts: "အသိပေးချက်",
+        kpiServer: "ဆာဗာ",
+        kpiBanned: "ပိတ်ထားသူ",
+        searchPh: "Customer ရှာရန်...",
+        selectCustomer: "Customer ရွေးပါ",
+        chatPh: "စာပြန်ပို့ရန်...",
+        sendBtn: "ပို့မည်",
+        storeTitle: "Storefront နှင့် ပုံများ",
+        saveBtn: "သိမ်းမည်",
+        noticeLbl: "Marquee အသိပေးစာ",
+        galleryTitle: "Store ပုံအများကြီး (Multi-Image Gallery)",
+        gallerySub: "ပုံတွေ အများကြီး ဆက်တိုက် ခွဲထည့်နိုင်သည်",
+        addImgBtn: "+ ပုံထည့်",
+        galleryLabelPh: "ခေါင်းစဉ် (ဥပမာ MLBB)",
+        bannerTitleHdr: "Banner Slides နှင့် Maintenance",
+        bTitlePh: "Banner ခေါင်းစဉ်",
+        bSubPh: "Banner စာသားအသေး",
+        bImgPh: "Banner ပုံ URL",
+        bCleanLbl: "ပုံသီးသန့် (စာဖုံး)",
+        addBannerBtn: "+ Banner ထည့်",
+        mActiveLbl: "Maintenance ဖွင့်ရန်",
+        mMsgPh: "Maintenance အသိပေးစာ...",
+        publishBtn: "Banner နှင့် Status တင်မည်",
+        pushAlertHdr: "Inbox Alert ပို့ရန်",
+        aTitlePh: "Alert ခေါင်းစဉ်",
+        aBodyPh: "Alert အသေးစိတ်...",
+        sendAlertBtn: "Alert ပို့မည်",
+        gwHdr: "Giveaway အစီအစဉ်",
+        gwActiveLbl: "ဖွင့်ထားမည်",
+        gTitlePh: "Giveaway ခေါင်းစဉ်",
+        gPrizePh: "ဆုလက်ဆောင်",
+        gDetailsPh: "အသေးစိတ်...",
+        gwImgsLbl: "Giveaway ပုံများ (အများကြီး)",
+        addShortBtn: "+ ထည့်",
+        saveGwBtn: "Giveaway သိမ်းမည်",
+        usersHdr: "Users (Status သာ)",
+        usersSub: "Wallet မထိပါ",
+        ban: "ပိတ်မည်",
+        unban: "ဖွင့်မည်",
+        navChat: "Chat",
+        navStore: "Store",
+        navAlerts: "Alerts",
+        navUsers: "Users",
+        noThreads: "စကားဝိုင်း မရှိသေးပါ",
+        noMessages: "စာ မရှိသေးပါ",
+        noAlerts: "Alert မရှိသေးပါ",
+        noUsers: "User မရှိသေးပါ",
+        noGallery: "ပုံ မထည့်ရသေးပါ",
+        noBanners: "Banner ပုံ မထည့်ရသေးပါ"
+      },
+      en: {
+        langBtn: "MY",
+        hdrSub: "Storefront, Chat & Alerts Desk",
+        demoBtn: "Demo",
+        kpiThreads: "Threads",
+        kpiAlerts: "Alerts",
+        kpiServer: "Server",
+        kpiBanned: "Banned",
+        searchPh: "Search customer...",
+        selectCustomer: "Select customer",
+        chatPh: "Write reply...",
+        sendBtn: "Send",
+        storeTitle: "Storefront & Media",
+        saveBtn: "Save",
+        noticeLbl: "Marquee Notice",
+        galleryTitle: "Store Multi-Image Gallery",
+        gallerySub: "Add multiple images sequentially",
+        addImgBtn: "+ Add Image",
+        galleryLabelPh: "Label (e.g. MLBB Promo)",
+        bannerTitleHdr: "Banner Slides & Maintenance",
+        bTitlePh: "Banner title",
+        bSubPh: "Banner subtitle",
+        bImgPh: "Banner image URL",
+        bCleanLbl: "Clean image",
+        addBannerBtn: "+ Add Banner",
+        mActiveLbl: "Maintenance ON",
+        mMsgPh: "Maintenance note...",
+        publishBtn: "Publish Banners & Status",
+        pushAlertHdr: "Push Inbox Alert",
+        aTitlePh: "Alert title",
+        aBodyPh: "Alert body...",
+        sendAlertBtn: "Send Alert",
+        gwHdr: "Giveaway Event",
+        gwActiveLbl: "Active",
+        gTitlePh: "Event title",
+        gPrizePh: "Prize",
+        gDetailsPh: "Event details...",
+        gwImgsLbl: "Giveaway Images (Multi)",
+        addShortBtn: "+ Add",
+        saveGwBtn: "Save Giveaway",
+        usersHdr: "Users (Status Only)",
+        usersSub: "Wallet untouched",
+        ban: "Ban",
+        unban: "Unban",
+        navChat: "Chat",
+        navStore: "Store",
+        navAlerts: "Alerts",
+        navUsers: "Users",
+        noThreads: "No threads",
+        noMessages: "No messages",
+        noAlerts: "No alerts",
+        noUsers: "No users",
+        noGallery: "No gallery images yet",
+        noBanners: "No banner slides yet"
+      }
+    };
+
     const MEDIA_FIELDS = [
       { key: "logoUrl", label: "Logo" },
       { key: "mlbbCardUrl", label: "MLBB Card" },
@@ -256,14 +410,17 @@
     ];
 
     const state = {
-      lang: "my",
+      lang: localStorage.getItem("sz_a2_lang") === "en" ? "en" : "my",
       selectedUid: "demo-uid-001",
       chats: [],
       alerts: [],
       users: {},
-      config: {},
-      giveaway: { enabled: false, title: "", prize: "", details: "", history: [] }
+      config: { noticeText: "", galleryUrls: [] },
+      banners: [],
+      giveaway: { enabled: false, title: "", prize: "", details: "", imageUrls: [], history: [] }
     };
+
+    const t = (k) => I18N[state.lang][k] || k;
 
     function toast(msg) {
       const el = $("toast");
@@ -271,6 +428,63 @@
       el.classList.remove("hidden");
       clearTimeout(toast._t);
       toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function applyLang() {
+      localStorage.setItem("sz_a2_lang", state.lang);
+      document.documentElement.lang = state.lang;
+      $("langBtn").textContent = t("langBtn");
+      $("hdrSub").textContent = t("hdrSub");
+      $("sampleBtn").textContent = t("demoBtn");
+      $("kpiThreadsLbl").textContent = t("kpiThreads");
+      $("kpiAlertsLbl").textContent = t("kpiAlerts");
+      $("kpiServerLbl").textContent = t("kpiServer");
+      $("kpiBannedLbl").textContent = t("kpiBanned");
+      $("threadSearch").placeholder = t("searchPh");
+      $("chatInput").placeholder = t("chatPh");
+      $("chatSendBtn").textContent = t("sendBtn");
+      $("storeTitle").textContent = t("storeTitle");
+      $("saveStoreBtn").textContent = t("saveBtn");
+      $("noticeLbl").textContent = t("noticeLbl");
+      $("galleryTitle").textContent = t("galleryTitle");
+      $("gallerySub").textContent = t("gallerySub");
+      $("galleryLabelInput").placeholder = t("galleryLabelPh");
+      $("addGalleryBtn").textContent = t("addImgBtn");
+      $("bannerTitleHdr").textContent = t("bannerTitleHdr");
+      $("bTitle").placeholder = t("bTitlePh");
+      $("bSub").placeholder = t("bSubPh");
+      $("bImg").placeholder = t("bImgPh");
+      $("bCleanLbl").textContent = t("bCleanLbl");
+      $("addBannerSlideBtn").textContent = t("addBannerBtn");
+      $("mActiveLbl").textContent = t("mActiveLbl");
+      $("mMsg").placeholder = t("mMsgPh");
+      $("saveBannerBtn").textContent = t("publishBtn");
+      $("pushAlertHdr").textContent = t("pushAlertHdr");
+      $("aTitle").placeholder = t("aTitlePh");
+      $("aBody").placeholder = t("aBodyPh");
+      $("sendAlertBtn").textContent = t("sendAlertBtn");
+      $("gwHdr").textContent = t("gwHdr");
+      $("gwActiveLbl").textContent = t("gwActiveLbl");
+      $("gTitle").placeholder = t("gTitlePh");
+      $("gPrize").placeholder = t("gPrizePh");
+      $("gDetails").placeholder = t("gDetailsPh");
+      $("gwImgsLbl").textContent = t("gwImgsLbl");
+      $("addGwImgBtn").textContent = t("addShortBtn");
+      $("saveGwBtn").textContent = t("saveGwBtn");
+      $("usersHdr").textContent = t("usersHdr");
+      $("usersSub").textContent = t("usersSub");
+      $("navChatLbl").textContent = t("navChat");
+      $("navStoreLbl").textContent = t("navStore");
+      $("navAlertsLbl").textContent = t("navAlerts");
+      $("navUsersLbl").textContent = t("navUsers");
+
+      renderThreads();
+      renderChat();
+      renderGallery();
+      renderBannerSlides();
+      renderAlerts();
+      renderGiveawayImgs();
+      renderUsers();
     }
 
     function renderMediaGrid() {
@@ -292,8 +506,99 @@
       document.querySelectorAll("[data-cfg-key]").forEach((inp) => {
         inp.addEventListener("input", () => {
           state.config[inp.dataset.cfgKey] = inp.value.trim();
-          const thumb = inp.closest(".flex").querySelector("img, span");
-          if (thumb && thumb.tagName === "IMG") thumb.src = inp.value.trim();
+          const box = inp.closest(".flex").querySelector("div");
+          const url = inp.value.trim();
+          box.innerHTML = url
+            ? `<img src="${url}" alt="preview" class="h-full w-full object-cover" />`
+            : `<span class="text-[9px] font-black text-indigo-300">IMG</span>`;
+        });
+      });
+    }
+
+    function renderGallery() {
+      const list = Array.isArray(state.config.galleryUrls) ? state.config.galleryUrls : [];
+      $("galleryCount").textContent = String(list.length);
+      if (!list.length) {
+        $("galleryList").innerHTML = `<p class="col-span-full text-center text-[11px] opacity-60 py-3">${t("noGallery")}</p>`;
+        return;
+      }
+      $("galleryList").innerHTML = list.map((item, idx) => `
+        <div class="overflow-hidden rounded-2xl border border-indigo-400/20 bg-black/20">
+          <div class="relative aspect-video w-full bg-black/30">
+            <img src="${item.url}" alt="${item.label || "Image"}" class="h-full w-full object-cover" />
+            <span class="absolute left-1.5 top-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[9px] font-black text-white">#${idx + 1}</span>
+          </div>
+          <div class="space-y-1.5 p-2">
+            <p class="truncate text-[10px] font-bold">${item.label || `Image ${idx + 1}`}</p>
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex gap-1">
+                <button type="button" data-g-move="up" data-idx="${idx}" class="rounded-lg bg-indigo-500/20 px-2 py-0.5 text-[10px] font-black text-indigo-300">↑</button>
+                <button type="button" data-g-move="down" data-idx="${idx}" class="rounded-lg bg-indigo-500/20 px-2 py-0.5 text-[10px] font-black text-indigo-300">↓</button>
+              </div>
+              <button type="button" data-g-del="${idx}" class="rounded-lg bg-rose-600/80 px-2 py-0.5 text-[10px] font-black text-white">×</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      $("galleryList").querySelectorAll("[data-g-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.config.galleryUrls.splice(Number(btn.dataset.gDel), 1);
+          renderGallery();
+        });
+      });
+      $("galleryList").querySelectorAll("[data-g-move]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const target = btn.dataset.gMove === "up" ? idx - 1 : idx + 1;
+          const arr = state.config.galleryUrls;
+          if (target < 0 || target >= arr.length) return;
+          [arr[idx], arr[target]] = [arr[target], arr[idx]];
+          renderGallery();
+        });
+      });
+    }
+
+    function renderBannerSlides() {
+      const list = Array.isArray(state.banners) ? state.banners : [];
+      $("bannerCountBadge").textContent = String(list.length);
+      if (!list.length) {
+        $("bannerSlidesList").innerHTML = `<p class="col-span-full text-center text-[11px] opacity-60 py-2">${t("noBanners")}</p>`;
+        return;
+      }
+      $("bannerSlidesList").innerHTML = list.map((b, idx) => `
+        <div class="overflow-hidden rounded-2xl border border-indigo-400/20 bg-black/20">
+          <div class="relative aspect-video w-full bg-black/30">
+            <img src="${b.imageUrl}" alt="${b.title || "Banner"}" class="h-full w-full object-cover" />
+            <span class="absolute left-1.5 top-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[9px] font-black text-white">#${idx + 1}</span>
+          </div>
+          <div class="flex items-center justify-between gap-1 p-2">
+            <p class="truncate text-[10px] font-bold">${b.title || `Slide ${idx + 1}`}</p>
+            <button type="button" data-b-del="${idx}" class="rounded-lg bg-rose-600/80 px-2 py-0.5 text-[10px] font-black text-white">×</button>
+          </div>
+        </div>
+      `).join("");
+
+      $("bannerSlidesList").querySelectorAll("[data-b-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.banners.splice(Number(btn.dataset.bDel), 1);
+          renderBannerSlides();
+        });
+      });
+    }
+
+    function renderGiveawayImgs() {
+      const arr = Array.isArray(state.giveaway.imageUrls) ? state.giveaway.imageUrls : [];
+      $("gwImgsList").innerHTML = arr.map((url, idx) => `
+        <div class="relative overflow-hidden rounded-xl border border-indigo-400/20 bg-black/20">
+          <img src="${url}" alt="gw-${idx + 1}" class="aspect-square w-full object-cover" />
+          <button type="button" data-gw-del="${idx}" class="absolute right-1 top-1 rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-black text-white">×</button>
+        </div>
+      `).join("");
+      $("gwImgsList").querySelectorAll("[data-gw-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.giveaway.imageUrls.splice(Number(btn.dataset.gwDel), 1);
+          renderGiveawayImgs();
         });
       });
     }
@@ -333,7 +638,7 @@
             <p class="truncate font-mono text-[10px] opacity-70">${th.uid}</p>
           </button>
         `;
-      }).join("") || `<p class="p-3 text-xs opacity-60">No threads</p>`;
+      }).join("") || `<p class="p-3 text-xs opacity-60">${t("noThreads")}</p>`;
 
       document.querySelectorAll(".th-btn").forEach((b) => {
         b.addEventListener("click", () => {
@@ -346,7 +651,7 @@
 
     function renderChat() {
       const u = state.users[state.selectedUid] || {};
-      $("activeName").textContent = u.displayName || state.selectedUid || "Select customer";
+      $("activeName").textContent = u.displayName || state.selectedUid || t("selectCustomer");
       $("activeUid").textContent = state.selectedUid || "";
       const msgs = state.chats
         .filter((m) => m.userUid === state.selectedUid)
@@ -359,7 +664,7 @@
             <div class="max-w-[80%] rounded-2xl px-3.5 py-2 ${admin ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div>
           </div>
         `;
-      }).join("") || `<p class="opacity-60">No messages</p>`;
+      }).join("") || `<p class="opacity-60">${t("noMessages")}</p>`;
       $("chatBox").scrollTop = $("chatBox").scrollHeight;
     }
 
@@ -369,7 +674,7 @@
           <p class="font-extrabold">${a.title}</p>
           <p class="mt-0.5 opacity-80">${a.body}</p>
         </div>
-      `).join("") || `<p class="opacity-60">No alerts</p>`;
+      `).join("") || `<p class="opacity-60">${t("noAlerts")}</p>`;
     }
 
     function renderUsers() {
@@ -383,11 +688,11 @@
               <p class="truncate text-[10px] opacity-70">${u.email || uid} • ${banned ? "BANNED" : "ACTIVE"}</p>
             </div>
             <button type="button" data-uid="${uid}" class="ban-btn shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-black text-white ${banned ? "bg-emerald-600" : "bg-rose-600"}">
-              ${banned ? "Unban" : "Ban"}
+              ${banned ? t("unban") : t("ban")}
             </button>
           </div>
         `;
-      }).join("") || `<p class="opacity-60">No users</p>`;
+      }).join("") || `<p class="opacity-60">${t("noUsers")}</p>`;
 
       document.querySelectorAll(".ban-btn").forEach((b) => {
         b.addEventListener("click", async () => {
@@ -413,15 +718,23 @@
         { id: "3", userUid: "uid-002", customerName: "AyeChan", sender: "user", text: "Server ID ဘယ်လိုရှာရလဲ?", createdAt: Date.now() - 50000 }
       ];
       state.alerts = [{ id: "a1", title: "Maintenance Notice", body: "ည ၁၂ နာရီမှ ၁ နာရီအထိ maintenance ရှိပါမည်။", createdAt: Date.now() - 300000 }];
-      state.config = { noticeText: "SafeZone Gaming Store • 24/7 Instant Top-Up" };
+      state.config = {
+        noticeText: "SafeZone Gaming Store • 24/7 Instant Top-Up",
+        galleryUrls: []
+      };
+      state.banners = [];
+      state.giveaway = { enabled: false, title: "", prize: "", details: "", imageUrls: [], history: [] };
       $("fNotice").value = state.config.noticeText;
       renderMediaGrid();
+      renderGallery();
+      renderBannerSlides();
+      renderGiveawayImgs();
       renderThreads();
       renderChat();
       renderAlerts();
       renderUsers();
       renderKPIs();
-      toast("Sample data loaded");
+      toast(state.lang === "my" ? "နမူနာဒေတာ ထည့်ပြီးပါပြီ" : "Sample data loaded");
     }
 
     document.querySelectorAll(".dock-btn").forEach((btn) => {
@@ -434,6 +747,42 @@
           $(`view-${v}`).classList.toggle("hidden", v !== nav);
         });
       });
+    });
+
+    $("addGalleryBtn").addEventListener("click", () => {
+      const url = $("galleryUrlInput").value.trim();
+      const label = $("galleryLabelInput").value.trim();
+      if (!url) return;
+      if (!Array.isArray(state.config.galleryUrls)) state.config.galleryUrls = [];
+      state.config.galleryUrls.push({ label, url, createdAt: Date.now() });
+      $("galleryUrlInput").value = "";
+      $("galleryLabelInput").value = "";
+      renderGallery();
+    });
+
+    $("addBannerSlideBtn").addEventListener("click", () => {
+      const imageUrl = $("bImg").value.trim();
+      if (!imageUrl) return;
+      state.banners.push({
+        title: $("bTitle").value.trim(),
+        subtitle: $("bSub").value.trim(),
+        imageUrl,
+        cleanImage: $("bClean").checked,
+        createdAt: Date.now()
+      });
+      $("bTitle").value = "";
+      $("bSub").value = "";
+      $("bImg").value = "";
+      renderBannerSlides();
+    });
+
+    $("addGwImgBtn").addEventListener("click", () => {
+      const url = $("gImgInput").value.trim();
+      if (!url) return;
+      if (!Array.isArray(state.giveaway.imageUrls)) state.giveaway.imageUrls = [];
+      state.giveaway.imageUrls.push(url);
+      $("gImgInput").value = "";
+      renderGiveawayImgs();
     });
 
     $("chatForm").addEventListener("submit", async (e) => {
@@ -451,7 +800,10 @@
     });
 
     $("saveStoreBtn").addEventListener("click", async () => {
-      const payload = { noticeText: $("fNotice").value.trim() };
+      const payload = {
+        noticeText: $("fNotice").value.trim(),
+        galleryUrls: Array.isArray(state.config.galleryUrls) ? state.config.galleryUrls : []
+      };
       MEDIA_FIELDS.forEach((f) => {
         const el = document.querySelector(`[data-cfg-key="${f.key}"]`);
         if (el) payload[f.key] = el.value.trim();
@@ -459,25 +811,19 @@
       state.config = { ...state.config, ...payload };
       if (db) await update(ref(db, "config"), payload);
       renderMediaGrid();
-      toast("Storefront saved");
+      renderGallery();
+      toast(state.lang === "my" ? "Storefront သိမ်းပြီးပါပြီ" : "Storefront saved");
     });
 
     $("saveBannerBtn").addEventListener("click", async () => {
-      const banner = {
-        title: $("bTitle").value.trim(),
-        subtitle: $("bSub").value.trim(),
-        imageUrl: $("bImg").value.trim(),
-        cleanImage: $("bClean").checked,
-        createdAt: Date.now()
-      };
       const maint = { active: $("mActive").checked, message: $("mMsg").value.trim() };
       state.config.maintenance = maint;
       if (db) {
-        await set(push(ref(db, "banners")), banner);
+        await set(ref(db, "banners"), state.banners);
         await update(ref(db, "config/maintenance"), maint);
       }
       renderKPIs();
-      toast("Banner & status published");
+      toast(state.lang === "my" ? "Banner နှင့် Status တင်ပြီးပါပြီ" : "Banners & status published");
     });
 
     $("alertForm").addEventListener("submit", async (e) => {
@@ -490,7 +836,7 @@
         renderKPIs();
       }
       e.target.reset();
-      toast("Alert sent");
+      toast(state.lang === "my" ? "Alert ပို့ပြီးပါပြီ" : "Alert sent");
     });
 
     $("saveGwBtn").addEventListener("click", async () => {
@@ -499,11 +845,13 @@
         title: $("gTitle").value.trim(),
         prize: $("gPrize").value.trim(),
         details: $("gDetails").value.trim(),
+        imageUrls: Array.isArray(state.giveaway.imageUrls) ? state.giveaway.imageUrls : [],
+        imageUrl: (state.giveaway.imageUrls || [])[0] || "",
         history: state.giveaway.history || []
       };
       state.giveaway = gw;
       if (db) await set(ref(db, "config/giveaway"), gw);
-      toast("Giveaway saved");
+      toast(state.lang === "my" ? "Giveaway သိမ်းပြီးပါပြီ" : "Giveaway saved");
     });
 
     $("themeBtn").addEventListener("click", () => {
@@ -514,8 +862,7 @@
 
     $("langBtn").addEventListener("click", () => {
       state.lang = state.lang === "my" ? "en" : "my";
-      $("langBtn").textContent = state.lang === "my" ? "EN" : "MY";
-      $("hdrSub").textContent = state.lang === "my" ? "Store, Chat & Alerts Desk" : "Storefront, Chat & Alerts";
+      applyLang();
     });
 
     $("sampleBtn").addEventListener("click", loadSample);
@@ -539,6 +886,11 @@
         renderAlerts();
         renderKPIs();
       });
+      onValue(ref(db, "banners"), (s) => {
+        const val = s.val();
+        state.banners = Array.isArray(val) ? val : val ? Object.values(val) : [];
+        renderBannerSlides();
+      });
       onValue(ref(db, "users"), (s) => {
         state.users = s.val() || {};
         renderUsers();
@@ -546,26 +898,37 @@
         renderKPIs();
       });
       onValue(ref(db, "config"), (s) => {
-        state.config = s.val() || {};
+        state.config = s.val() || { galleryUrls: [] };
+        if (!Array.isArray(state.config.galleryUrls)) state.config.galleryUrls = [];
         $("fNotice").value = state.config.noticeText || "";
         if (state.config.maintenance) {
           $("mActive").checked = Boolean(state.config.maintenance.active);
           $("mMsg").value = state.config.maintenance.message || "";
         }
         if (state.config.giveaway) {
-          state.giveaway = state.config.giveaway;
-          $("gEnabled").checked = Boolean(state.config.giveaway.enabled);
-          $("gTitle").value = state.config.giveaway.title || "";
-          $("gPrize").value = state.config.giveaway.prize || "";
-          $("gDetails").value = state.config.giveaway.details || "";
+          state.giveaway = {
+            ...state.config.giveaway,
+            imageUrls: Array.isArray(state.config.giveaway.imageUrls)
+              ? state.config.giveaway.imageUrls
+              : state.config.giveaway.imageUrl
+                ? [state.config.giveaway.imageUrl]
+                : []
+          };
+          $("gEnabled").checked = Boolean(state.giveaway.enabled);
+          $("gTitle").value = state.giveaway.title || "";
+          $("gPrize").value = state.giveaway.prize || "";
+          $("gDetails").value = state.giveaway.details || "";
         }
         renderMediaGrid();
+        renderGallery();
+        renderGiveawayImgs();
         renderKPIs();
       });
     } else {
       loadSample();
     }
 
+    applyLang();
     lucide.createIcons();
   </script>
 </body>
