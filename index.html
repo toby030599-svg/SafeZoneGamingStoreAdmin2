@@ -81,8 +81,8 @@
 
   <main class="mx-auto w-full max-w-5xl flex-1 space-y-3.5 px-3 pt-3.5">
 
-    <!-- Customer Count & Status KPIs -->
-    <section class="grid grid-cols-3 gap-2 sm:grid-cols-5">
+    <!-- Customer Count & Ops KPIs -->
+    <section class="grid grid-cols-3 gap-2 sm:grid-cols-6">
       <div class="app-card rounded-2xl px-3 py-2">
         <p data-i18n="kpiUsers" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Total Users</p>
         <p id="kpiTotalUsers" class="mt-0.5 text-base font-black text-indigo-400">0</p>
@@ -99,7 +99,11 @@
         <p data-i18n="kpiReq" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Acct Reqs</p>
         <p id="kpiPendingReqs" class="mt-0.5 text-base font-black text-amber-400">0</p>
       </div>
-      <div class="app-card col-span-2 rounded-2xl px-3 py-2 sm:col-span-1">
+      <div class="app-card rounded-2xl px-3 py-2">
+        <p data-i18n="kpiUnread" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Unread</p>
+        <p id="kpiUnreadChats" class="mt-0.5 text-base font-black text-cyan-400">0</p>
+      </div>
+      <div class="app-card rounded-2xl px-3 py-2">
         <p data-i18n="kpiServer" class="truncate text-[10px] font-semibold" style="color: var(--text-sub);">Server</p>
         <p id="kpiMaint" class="mt-0.5 text-xs font-black text-emerald-400">OPEN</p>
       </div>
@@ -107,8 +111,14 @@
 
     <!-- 1. ADMIN CHAT -->
     <section id="view-chat" class="grid grid-cols-1 gap-3 md:grid-cols-12">
-      <div class="app-card space-y-2.5 rounded-2xl p-3 md:col-span-4">
+      <div class="app-card space-y-2 rounded-2xl p-3 md:col-span-4">
         <input id="threadSearch" data-i18n-ph="searchPh" type="text" class="w-full rounded-xl px-3 py-2 focus:outline-none" />
+        <div class="flex gap-1.5">
+          <button id="chatFilterAll" data-i18n="filterAll" type="button" class="flex-1 rounded-lg bg-indigo-600 py-1 text-[10px] font-bold text-white">All</button>
+          <button id="chatFilterUnread" type="button" class="flex-1 rounded-lg border border-indigo-400/20 py-1 text-[10px] font-bold">
+            <span data-i18n="filterUnread">Unread</span> (<span id="unreadFilterCount">0</span>)
+          </button>
+        </div>
         <div id="threadList" class="max-h-72 space-y-1.5 overflow-y-auto"></div>
       </div>
 
@@ -128,10 +138,8 @@
       </div>
     </section>
 
-    <!-- 2. POSTS (Separated: Marquee / Banners / Giveaway Posts / Rules) -->
+    <!-- 2. POSTS -->
     <section id="view-posts" class="hidden space-y-3.5">
-
-      <!-- 2A. Marquee -->
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2">
           <h2 data-i18n="marqueeHdr" class="text-xs font-black sm:text-sm">ပြေးစာတန်း (Marquee)</h2>
@@ -141,7 +149,6 @@
         <button id="saveMarqueeBtn" data-i18n="saveMarqueeBtn" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Save Marquee</button>
       </div>
 
-      <!-- 2B. Banner Slides -->
       <div class="app-card space-y-3 rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2">
           <h2 data-i18n="bannerHdr" class="text-xs font-black sm:text-sm">Banner Slides</h2>
@@ -163,13 +170,11 @@
         <div id="bannerList" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
       </div>
 
-      <!-- 2C. Giveaway / Multi-Post Cards -->
       <div class="app-card space-y-3 rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2">
           <h2 data-i18n="gwPostsHdr" class="text-xs font-black sm:text-sm">Giveaway / Promo Posts</h2>
           <span id="gwLiveSummary" class="text-[10px] font-semibold" style="color: var(--text-sub);"></span>
         </div>
-
         <form id="gwPostForm" class="space-y-2.5 rounded-xl border border-indigo-400/20 p-3" style="background: var(--input-bg);">
           <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <input id="gwTitle" data-i18n-ph="gwTitlePh" type="text" required class="rounded-xl px-3 py-2" />
@@ -177,17 +182,20 @@
           </div>
           <textarea id="gwDesc" data-i18n-ph="gwDescPh" rows="2" class="w-full rounded-xl px-3 py-2"></textarea>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-              <input id="gwRunNow" type="checkbox" checked /> <span data-i18n="runNowLbl">Run now</span>
-            </label>
+            <div class="flex items-center gap-3 text-xs">
+              <label class="flex items-center gap-1.5 font-semibold text-emerald-400">
+                <input id="gwRunNow" type="checkbox" checked /> <span data-i18n="runNowLbl">Run now</span>
+              </label>
+              <label class="flex items-center gap-1.5 font-semibold text-amber-300">
+                <input id="gwPinNow" type="checkbox" /> <span data-i18n="pinLbl">Pin</span>
+              </label>
+            </div>
             <button data-i18n="addPostBtn" type="submit" class="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">+ Post</button>
           </div>
         </form>
-
         <div id="gwPostList" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
       </div>
 
-      <!-- 2D. Store Rules & Info -->
       <div class="app-card space-y-2.5 rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2">
           <h2 data-i18n="rulesHdr" class="text-xs font-black sm:text-sm">Store Rules & Info</h2>
@@ -255,6 +263,7 @@
             <input id="mActive" type="checkbox" /> <span data-i18n="mActiveLbl">Stop Sales</span>
           </label>
         </div>
+        <div class="flex flex-wrap gap-1.5" id="maintPresets"></div>
         <input id="mMsg" data-i18n-ph="mMsgPh" type="text" class="w-full rounded-xl px-3 py-2" />
         <button id="saveMaintBtn" data-i18n="saveMaintBtn" type="button" class="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white">Save Maintenance</button>
       </div>
@@ -321,152 +330,66 @@
     const db = hasRealFirebase ? getDatabase(initializeApp(FIREBASE_CONFIG)) : null;
     const $ = (id) => document.getElementById(id);
 
+    const MAINT_PRESETS = {
+      my: [
+        "ခေတ္တပြင်ဆင်နေပါသည် (၃၀ မိနစ်)",
+        "ဆာဗာထိန်းသိမ်းနေပါသည်",
+        "Game Server Offline ဖြစ်နေပါသည်"
+      ],
+      en: [
+        "Under maintenance (~30 mins)",
+        "Server upgrade in progress",
+        "Game server temporarily offline"
+      ]
+    };
+
     const I18N = {
       my: {
-        langBtn: "EN",
-        hdrTitle: "SafeZone Admin 2",
-        hdrSub: "Posts, Chat, Account & Ops",
-        demoBtn: "နမူနာ",
-        modeDemo: "နမူနာ",
-        modeLive: "တိုက်ရိုက်",
-        kpiUsers: "စုစုပေါင်း လူ",
-        kpiActive: "Active",
-        kpiBanned: "ပိတ်ထားသူ",
-        kpiReq: "Acct တောင်း",
-        kpiServer: "ဆာဗာ",
-        serverOpen: "ရောင်းနေ",
-        serverPaused: "ရပ်ထား",
-        searchPh: "Customer ရှာရန်...",
-        chatPh: "စာပြန်ပို့ရန်...",
-        sendBtn: "ပို့မည်",
-        liveBadge: "တိုက်ရိုက်",
-        marqueeHdr: "ပြေးစာတန်း (Marquee)",
-        marqueePh: "ပြေးစာတန်း စာသား...",
-        saveMarqueeBtn: "Marquee သိမ်းမည်",
-        bannerHdr: "Banner Slides",
-        bannerTitlePh: "Banner ခေါင်းစဉ်",
-        bannerImgPh: "Banner ပုံ URL",
-        cleanImgLbl: "ပုံသီးသန့်",
-        addBannerBtn: "+ Banner ထည့်",
-        saveBannersBtn: "Banner Sync",
-        gwPostsHdr: "Giveaway / Promo Posts",
-        gwTitlePh: "Post ခေါင်းစဉ်",
-        gwImgPh: "Post ပုံ URL",
-        gwDescPh: "အသေးစိတ်...",
-        runNowLbl: "ချက်ချင်း Run မည်",
-        addPostBtn: "+ Post",
-        rulesHdr: "Store Rules & Info",
-        rulesTitlePh: "Title",
-        rulesDescPh: "Description",
-        saveRulesBtn: "Rules သိမ်းမည်",
-        pushAlertHdr: "Inbox & Alert Noti",
-        aTitlePh: "Alert ခေါင်းစဉ်",
-        aBodyPh: "Alert စာသား...",
-        sendAlertBtn: "Alert ပို့မည်",
-        sentAlertsHdr: "ပို့ပြီးသား Alerts",
-        acctReqHdr: "Account တောင်းဆိုမှုများ",
-        usersHdr: "User Ban ထိန်းချုပ်မှု",
-        usersSub: "Wallet မထိပါ",
-        userSearchPh: "နာမည် / Gmail ရှာရန်...",
-        maintHdr: "Server Maintenance",
-        mActiveLbl: "အရောင်းရပ်မည်",
-        mMsgPh: "Maintenance အသိပေးစာ...",
-        saveMaintBtn: "Maintenance သိမ်းမည်",
-        oosHdr: "Package Out of Stock",
-        oosPkgPh: "Package နာမည်",
-        addOosBtn: "Out လုပ်မည်",
-        restockBtn: "ပြန်ဖွင့်",
-        liveTag: "Live",
-        pausedTag: "Paused",
-        runBtn: "Run",
-        pauseBtn: "Pause",
-        approveBtn: "Approve",
-        rejectBtn: "Reject",
-        banBtn: "Ban",
-        unbanBtn: "Unban",
-        navChat: "Chat",
-        navPosts: "Posts",
-        navAlerts: "Alerts",
-        navAccounts: "Accts",
-        navOps: "Ops",
-        toastSaved: "သိမ်းပြီးပါပြီ",
-        toastDemo: "နမူနာဒေတာ ထည့်ပြီးပါပြီ"
+        langBtn: "EN", hdrTitle: "SafeZone Admin 2", hdrSub: "Posts, Chat, Account & Ops", demoBtn: "နမူနာ",
+        modeDemo: "နမူနာ", modeLive: "တိုက်ရိုက်", kpiUsers: "လူဦးရေ", kpiActive: "Active", kpiBanned: "ပိတ်ထား",
+        kpiReq: "Acct တောင်း", kpiUnread: "မဖတ်ရသေး", kpiServer: "ဆာဗာ", serverOpen: "ရောင်းနေ", serverPaused: "ရပ်ထား",
+        searchPh: "Customer ရှာရန်...", filterAll: "အားလုံး", filterUnread: "မဖတ်ရသေး", chatPh: "စာပြန်ပို့ရန်...",
+        sendBtn: "ပို့မည်", liveBadge: "တိုက်ရိုက်", marqueeHdr: "ပြေးစာတန်း (Marquee)", marqueePh: "ပြေးစာတန်း စာသား...",
+        saveMarqueeBtn: "Marquee သိမ်းမည်", bannerHdr: "Banner Slides", bannerTitlePh: "Banner ခေါင်းစဉ်", bannerImgPh: "Banner ပုံ URL",
+        cleanImgLbl: "ပုံသီးသန့်", addBannerBtn: "+ Banner", saveBannersBtn: "Sync", gwPostsHdr: "Giveaway / Promo Posts",
+        gwTitlePh: "Post ခေါင်းစဉ်", gwImgPh: "Post ပုံ URL", gwDescPh: "အသေးစိတ်...", runNowLbl: "Run", pinLbl: "Pin",
+        addPostBtn: "+ Post", rulesHdr: "Store Rules & Info", rulesTitlePh: "Title", rulesDescPh: "Description", saveRulesBtn: "Rules သိမ်းမည်",
+        pushAlertHdr: "Inbox & Alert Noti", aTitlePh: "Alert ခေါင်းစဉ်", aBodyPh: "Alert စာသား...", sendAlertBtn: "Alert ပို့မည်",
+        sentAlertsHdr: "ပို့ပြီးသား Alerts", acctReqHdr: "Account တောင်းဆိုမှုများ", reqNotePh: "Admin Note / Reject အကြောင်းရင်း...",
+        usersHdr: "User Ban ထိန်းချုပ်မှု", usersSub: "Wallet မထိပါ", userSearchPh: "နာမည် / Gmail ရှာရန်...",
+        maintHdr: "Server Maintenance", mActiveLbl: "အရောင်းရပ်မည်", mMsgPh: "Maintenance အသိပေးစာ...",
+        saveMaintBtn: "Maintenance သိမ်းမည်", oosHdr: "Package Out of Stock", oosPkgPh: "Package နာမည်", addOosBtn: "Out လုပ်မည်",
+        restockBtn: "ပြန်ဖွင့်", liveTag: "Live", pausedTag: "Paused", runBtn: "Run", pauseBtn: "Pause",
+        pinBtn: "Pin", unpinBtn: "Unpin", approveBtn: "Approve", rejectBtn: "Reject", banBtn: "Ban", unbanBtn: "Unban",
+        navChat: "Chat", navPosts: "Posts", navAlerts: "Alerts", navAccounts: "Accts", navOps: "Ops",
+        toastSaved: "သိမ်းပြီးပါပြီ", toastDemo: "နမူနာဒေတာ ထည့်ပြီးပါပြီ"
       },
       en: {
-        langBtn: "MY",
-        hdrTitle: "SafeZone Admin 2",
-        hdrSub: "Posts, Chat, Account & Ops",
-        demoBtn: "Demo",
-        modeDemo: "DEMO",
-        modeLive: "LIVE",
-        kpiUsers: "Total Users",
-        kpiActive: "Active",
-        kpiBanned: "Banned",
-        kpiReq: "Acct Reqs",
-        kpiServer: "Server",
-        serverOpen: "OPEN",
-        serverPaused: "PAUSED",
-        searchPh: "Search customer...",
-        chatPh: "Write reply...",
-        sendBtn: "Send",
-        liveBadge: "LIVE",
-        marqueeHdr: "Marquee Ticker",
-        marqueePh: "Marquee text...",
-        saveMarqueeBtn: "Save Marquee",
-        bannerHdr: "Banner Slides",
-        bannerTitlePh: "Banner title",
-        bannerImgPh: "Banner image URL",
-        cleanImgLbl: "Clean image",
-        addBannerBtn: "+ Add Banner",
-        saveBannersBtn: "Sync Banners",
-        gwPostsHdr: "Giveaway / Promo Posts",
-        gwTitlePh: "Post title",
-        gwImgPh: "Post image URL",
-        gwDescPh: "Description...",
-        runNowLbl: "Run now",
-        addPostBtn: "+ Post",
-        rulesHdr: "Store Rules & Info",
-        rulesTitlePh: "Title",
-        rulesDescPh: "Description",
-        saveRulesBtn: "Save Rules",
-        pushAlertHdr: "Inbox & Alert Noti",
-        aTitlePh: "Alert title",
-        aBodyPh: "Alert body...",
-        sendAlertBtn: "Send Alert",
-        sentAlertsHdr: "Sent Alerts",
-        acctReqHdr: "Account Requests",
-        usersHdr: "User Ban Control",
-        usersSub: "Wallet untouched",
-        userSearchPh: "Search name / Gmail...",
-        maintHdr: "Server Maintenance",
-        mActiveLbl: "Stop Sales",
-        mMsgPh: "Maintenance message...",
-        saveMaintBtn: "Save Maintenance",
-        oosHdr: "Package Out of Stock",
-        oosPkgPh: "Package name",
-        addOosBtn: "Mark Out",
-        restockBtn: "Restock",
-        liveTag: "Live",
-        pausedTag: "Paused",
-        runBtn: "Run",
-        pauseBtn: "Pause",
-        approveBtn: "Approve",
-        rejectBtn: "Reject",
-        banBtn: "Ban",
-        unbanBtn: "Unban",
-        navChat: "Chat",
-        navPosts: "Posts",
-        navAlerts: "Alerts",
-        navAccounts: "Accts",
-        navOps: "Ops",
-        toastSaved: "Saved",
-        toastDemo: "Sample data loaded"
+        langBtn: "MY", hdrTitle: "SafeZone Admin 2", hdrSub: "Posts, Chat, Account & Ops", demoBtn: "Demo",
+        modeDemo: "DEMO", modeLive: "LIVE", kpiUsers: "Users", kpiActive: "Active", kpiBanned: "Banned",
+        kpiReq: "Acct Reqs", kpiUnread: "Unread", kpiServer: "Server", serverOpen: "OPEN", serverPaused: "PAUSED",
+        searchPh: "Search customer...", filterAll: "All", filterUnread: "Unread", chatPh: "Write reply...",
+        sendBtn: "Send", liveBadge: "LIVE", marqueeHdr: "Marquee Ticker", marqueePh: "Marquee text...",
+        saveMarqueeBtn: "Save Marquee", bannerHdr: "Banner Slides", bannerTitlePh: "Banner title", bannerImgPh: "Banner image URL",
+        cleanImgLbl: "Clean image", addBannerBtn: "+ Banner", saveBannersBtn: "Sync", gwPostsHdr: "Giveaway / Promo Posts",
+        gwTitlePh: "Post title", gwImgPh: "Post image URL", gwDescPh: "Description...", runNowLbl: "Run", pinLbl: "Pin",
+        addPostBtn: "+ Post", rulesHdr: "Store Rules & Info", rulesTitlePh: "Title", rulesDescPh: "Description", saveRulesBtn: "Save Rules",
+        pushAlertHdr: "Inbox & Alert Noti", aTitlePh: "Alert title", aBodyPh: "Alert body...", sendAlertBtn: "Send Alert",
+        sentAlertsHdr: "Sent Alerts", acctReqHdr: "Account Requests", reqNotePh: "Admin note / reject reason...",
+        usersHdr: "User Ban Control", usersSub: "Wallet untouched", userSearchPh: "Search name / Gmail...",
+        maintHdr: "Server Maintenance", mActiveLbl: "Stop Sales", mMsgPh: "Maintenance message...",
+        saveMaintBtn: "Save Maintenance", oosHdr: "Package Out of Stock", oosPkgPh: "Package name", addOosBtn: "Mark Out",
+        restockBtn: "Restock", liveTag: "Live", pausedTag: "Paused", runBtn: "Run", pauseBtn: "Pause",
+        pinBtn: "Pin", unpinBtn: "Unpin", approveBtn: "Approve", rejectBtn: "Reject", banBtn: "Ban", unbanBtn: "Unban",
+        navChat: "Chat", navPosts: "Posts", navAlerts: "Alerts", navAccounts: "Accts", navOps: "Ops",
+        toastSaved: "Saved", toastDemo: "Sample data loaded"
       }
     };
 
     const state = {
       lang: localStorage.getItem("sz_a2_lang") === "en" ? "en" : "my",
       selectedUid: "demo-uid-001",
+      chatFilter: "all",
       users: {},
       chats: [],
       alerts: [],
@@ -489,6 +412,16 @@
       toast._t = setTimeout(() => el.classList.add("hidden"), 2000);
     }
 
+    function getUnreadUids() {
+      const byUid = new Map();
+      state.chats.forEach((m) => {
+        if (!m.userUid) return;
+        const prev = byUid.get(m.userUid);
+        if (!prev || (m.createdAt || 0) >= (prev.createdAt || 0)) byUid.set(m.userUid, m);
+      });
+      return new Set([...byUid.entries()].filter(([, m]) => m.sender !== "admin").map(([uid]) => uid));
+    }
+
     function applyLang() {
       localStorage.setItem("sz_a2_lang", state.lang);
       document.documentElement.lang = state.lang;
@@ -496,17 +429,31 @@
       $("modePill").textContent = db ? t("modeLive") : t("modeDemo");
       document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+      renderMaintPresets();
       renderAll();
+    }
+
+    function renderMaintPresets() {
+      const presets = MAINT_PRESETS[state.lang] || MAINT_PRESETS.my;
+      $("maintPresets").innerHTML = presets.map((txt) => `
+        <button type="button" data-preset="${txt}" class="rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold text-amber-200">${txt}</button>
+      `).join("");
+      $("maintPresets").querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => { $("mMsg").value = btn.dataset.preset; });
+      });
     }
 
     function renderKPIs() {
       const users = Object.values(state.users);
       const banned = users.filter((u) => u.status === "banned").length;
       const pending = state.accountRequests.filter((r) => (r.status || "pending") === "pending").length;
+      const unread = getUnreadUids().size;
       $("kpiTotalUsers").textContent = String(users.length);
       $("kpiActiveUsers").textContent = String(Math.max(0, users.length - banned));
       $("kpiBannedUsers").textContent = String(banned);
       $("kpiPendingReqs").textContent = String(pending);
+      $("kpiUnreadChats").textContent = String(unread);
+      $("unreadFilterCount").textContent = String(unread);
       $("kpiMaint").textContent = state.maintenance.active ? t("serverPaused") : t("serverOpen");
       $("kpiMaint").className = `mt-0.5 text-xs font-black ${state.maintenance.active ? "text-amber-400" : "text-emerald-400"}`;
     }
@@ -515,7 +462,6 @@
       const mBtn = $("toggleMarqueeBtn");
       mBtn.textContent = state.marquee.active ? t("liveTag") : t("pausedTag");
       mBtn.className = `rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white ${state.marquee.active ? "bg-emerald-600" : "bg-slate-600"}`;
-
       const rBtn = $("toggleRulesBtn");
       rBtn.textContent = state.rules.active ? t("liveTag") : t("pausedTag");
       rBtn.className = `rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white ${state.rules.active ? "bg-emerald-600" : "bg-slate-600"}`;
@@ -548,33 +494,42 @@
         renderBanners();
       }));
       $("bannerList").querySelectorAll("[data-b-del]").forEach((btn) => btn.addEventListener("click", () => {
-        state.banners.splice(Number(btn.dataset.bDel), 1);
-        renderBanners();
+        state.banners.splice(Number(btn.dataset.bDel), 1); renderBanners();
       }));
     }
 
     function renderGwPosts() {
-      const liveCount = state.giveawayPosts.filter((p) => p.active !== false).length;
-      $("gwLiveSummary").textContent = `${liveCount}/${state.giveawayPosts.length} ${t("liveTag")}`;
-      $("gwPostList").innerHTML = state.giveawayPosts.map((p, i) => {
+      const sorted = [...state.giveawayPosts].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      const liveCount = sorted.filter((p) => p.active !== false).length;
+      $("gwLiveSummary").textContent = `${liveCount}/${sorted.length} ${t("liveTag")}`;
+      $("gwPostList").innerHTML = sorted.map((p) => {
+        const realIdx = state.giveawayPosts.indexOf(p);
         const active = p.active !== false;
+        const pinned = Boolean(p.pinned);
         return `
-          <div class="overflow-hidden rounded-xl border border-indigo-400/20" style="background: var(--input-bg);">
+          <div class="overflow-hidden rounded-xl border ${pinned ? "border-amber-400/50" : "border-indigo-400/20"}" style="background: var(--input-bg);">
             <img src="${p.imageUrl}" alt="post" class="aspect-video w-full object-cover" />
             <div class="space-y-1.5 p-2.5">
               <div class="flex items-start justify-between gap-2">
-                <p class="text-xs font-bold">${p.title}</p>
+                <p class="text-xs font-bold">${pinned ? "📌 " : ""}${p.title}</p>
                 <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${active ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-600/40 text-slate-300"}">${active ? t("liveTag") : t("pausedTag")}</span>
               </div>
               <p class="text-[11px]" style="color: var(--text-sub);">${p.description || ""}</p>
-              <div class="flex gap-1.5 pt-0.5">
-                <button type="button" data-p-toggle="${i}" class="rounded-lg bg-indigo-600 px-3 py-1 text-[10px] font-bold text-white">${active ? t("pauseBtn") : t("runBtn")}</button>
-                <button type="button" data-p-del="${i}" class="rounded-lg bg-rose-600 px-2.5 py-1 text-[10px] font-bold text-white">×</button>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <button type="button" data-p-pin="${realIdx}" class="rounded-lg bg-amber-600 px-2.5 py-1 text-[10px] font-bold text-white">${pinned ? t("unpinBtn") : t("pinBtn")}</button>
+                <button type="button" data-p-toggle="${realIdx}" class="rounded-lg bg-indigo-600 px-2.5 py-1 text-[10px] font-bold text-white">${active ? t("pauseBtn") : t("runBtn")}</button>
+                <button type="button" data-p-del="${realIdx}" class="rounded-lg bg-rose-600 px-2 py-1 text-[10px] font-bold text-white">×</button>
               </div>
             </div>
           </div>
         `;
       }).join("");
+      $("gwPostList").querySelectorAll("[data-p-pin]").forEach((btn) => btn.addEventListener("click", async () => {
+        const i = Number(btn.dataset.pPin);
+        state.giveawayPosts[i].pinned = !state.giveawayPosts[i].pinned;
+        if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
+        renderGwPosts(); toast(t("toastSaved"));
+      }));
       $("gwPostList").querySelectorAll("[data-p-toggle]").forEach((btn) => btn.addEventListener("click", async () => {
         const i = Number(btn.dataset.pToggle);
         state.giveawayPosts[i].active = state.giveawayPosts[i].active === false ? true : false;
@@ -590,16 +545,26 @@
 
     function renderThreads() {
       const q = ($("threadSearch").value || "").trim().toLowerCase();
+      const unreadSet = getUnreadUids();
       const map = new Map();
       state.chats.forEach((m) => { if (m.userUid && !map.has(m.userUid)) map.set(m.userUid, state.users[m.userUid]?.displayName || m.customerName || m.userUid); });
       Object.entries(state.users).forEach(([uid, u]) => { if (!map.has(uid)) map.set(uid, u.displayName || u.email || uid); });
-      const list = [...map.entries()].filter(([uid, name]) => !q || name.toLowerCase().includes(q) || uid.toLowerCase().includes(q));
-      $("threadList").innerHTML = list.map(([uid, name]) => `
-        <button type="button" data-uid="${uid}" class="th-btn w-full rounded-xl px-3 py-2 text-left ${uid === state.selectedUid ? "bg-indigo-600 font-bold text-white" : "hover:bg-indigo-500/10"}">
-          <p class="truncate text-xs">${name}</p>
-          <p class="truncate font-mono text-[10px] opacity-70">${uid}</p>
-        </button>
-      `).join("");
+      const list = [...map.entries()].filter(([uid, name]) => {
+        if (state.chatFilter === "unread" && !unreadSet.has(uid)) return false;
+        return !q || name.toLowerCase().includes(q) || uid.toLowerCase().includes(q);
+      });
+      $("threadList").innerHTML = list.map(([uid, name]) => {
+        const isUnread = unreadSet.has(uid);
+        return `
+          <button type="button" data-uid="${uid}" class="th-btn flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left ${uid === state.selectedUid ? "bg-indigo-600 font-bold text-white" : "hover:bg-indigo-500/10"}">
+            <div class="min-w-0">
+              <p class="truncate text-xs">${name}</p>
+              <p class="truncate font-mono text-[10px] opacity-70">${uid}</p>
+            </div>
+            ${isUnread ? `<span class="h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-400"></span>` : ""}
+          </button>
+        `;
+      }).join("");
       document.querySelectorAll(".th-btn").forEach((b) => b.addEventListener("click", () => { state.selectedUid = b.dataset.uid; renderThreads(); renderChat(); }));
     }
 
@@ -641,18 +606,24 @@
             </div>
             <p class="text-xs opacity-85">${r.detail || ""}</p>
             ${st === "pending" ? `
+              <input data-req-note="${r.id}" type="text" value="${r.adminNote || ""}" placeholder="${t("reqNotePh")}" class="w-full rounded-lg px-2.5 py-1.5 text-xs" />
               <div class="flex gap-1.5">
                 <button type="button" data-req="${r.id}" data-st="approved" class="rounded-lg bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">${t("approveBtn")}</button>
                 <button type="button" data-req="${r.id}" data-st="rejected" class="rounded-lg bg-rose-600 px-3 py-1 text-[10px] font-bold text-white">${t("rejectBtn")}</button>
               </div>
-            ` : ""}
+            ` : (r.adminNote ? `<p class="text-[11px] text-rose-300">Note: ${r.adminNote}</p>` : "")}
           </div>
         `;
       }).join("");
       $("reqList").querySelectorAll("[data-req]").forEach((b) => b.addEventListener("click", async () => {
         const id = b.dataset.req, st = b.dataset.st;
-        if (db) await update(ref(db, `accountRequests/${id}`), { status: st });
-        else { const item = state.accountRequests.find((x) => x.id === id); if (item) item.status = st; }
+        const noteInput = document.querySelector(`[data-req-note="${id}"]`);
+        const adminNote = (noteInput?.value || "").trim();
+        if (db) await update(ref(db, `accountRequests/${id}`), { status: st, adminNote, updatedAt: Date.now() });
+        else {
+          const item = state.accountRequests.find((x) => x.id === id);
+          if (item) { item.status = st; item.adminNote = adminNote; }
+        }
         renderRequests(); renderKPIs(); toast(t("toastSaved"));
       }));
     }
@@ -706,12 +677,18 @@
         "uid-002": { displayName: "AyeChan", email: "ayechan@gmail.com", status: "active" },
         "uid-003": { displayName: "KoMin", email: "komin@gmail.com", status: "banned" }
       };
-      state.chats = [{ id: "1", userUid: "demo-uid-001", customerName: "TharGyi", sender: "user", text: "Password ပြောင်းချင်လို့ပါ", createdAt: Date.now() - 60000 }];
+      state.chats = [
+        { id: "1", userUid: "demo-uid-001", customerName: "TharGyi", sender: "user", text: "Password ပြောင်းချင်လို့ပါ", createdAt: Date.now() - 60000 },
+        { id: "2", userUid: "uid-002", customerName: "AyeChan", sender: "user", text: "Gmail ပြောင်းလို့ရလား?", createdAt: Date.now() - 30000 }
+      ];
       state.marquee = { active: true, text: "SafeZone 24/7 Top-Up • Instant Delivery" };
       state.banners = [{ title: "MLBB Event", imageUrl: "https://placehold.co/800x360/1e1b4b/e0e7ff?text=Banner+1", active: true }];
-      state.giveawayPosts = [{ title: "Weekly Pass Giveaway", imageUrl: "https://placehold.co/800x420/312e81/ffffff?text=Giveaway+Post+1", description: "Comment UID to join", active: true }];
+      state.giveawayPosts = [
+        { title: "Weekly Pass Giveaway", imageUrl: "https://placehold.co/800x420/312e81/ffffff?text=Giveaway+1", description: "Comment UID to join", active: true, pinned: true },
+        { title: "Double Bonus Event", imageUrl: "https://placehold.co/800x420/1e1b4b/ffffff?text=Promo+2", description: "Limited slots", active: false, pinned: false }
+      ];
       state.rules = { active: true, title: "Store Rules", description: "Check ID & Server before ordering." };
-      state.accountRequests = [{ id: "r1", uid: "demo-uid-001", userName: "TharGyi", type: "Forgot Password", detail: "Reset link requested", status: "pending" }];
+      state.accountRequests = [{ id: "r1", uid: "demo-uid-001", userName: "TharGyi", type: "Forgot Password", detail: "Reset link requested", status: "pending", adminNote: "" }];
       state.alerts = [{ id: "a1", type: "info", title: "Notice", body: "All systems normal." }];
       state.outOfStock = [{ game: "MLBB", packageName: "514 Diamonds" }];
       $("marqueeText").value = state.marquee.text;
@@ -727,43 +704,44 @@
       ["chat", "posts", "alerts", "accounts", "ops"].forEach((v) => $(`view-${v}`).classList.toggle("hidden", v !== nav));
     }));
 
-    $("toggleMarqueeBtn").addEventListener("click", () => { state.marquee.active = !state.marquee.active; renderToggleButtons(); });
-    $("saveMarqueeBtn").addEventListener("click", async () => {
-      state.marquee.text = $("marqueeText").value.trim();
-      if (db) await set(ref(db, "config/marquee"), state.marquee);
-      toast(t("toastSaved"));
+    $("chatFilterAll").addEventListener("click", () => {
+      state.chatFilter = "all";
+      $("chatFilterAll").className = "flex-1 rounded-lg bg-indigo-600 py-1 text-[10px] font-bold text-white";
+      $("chatFilterUnread").className = "flex-1 rounded-lg border border-indigo-400/20 py-1 text-[10px] font-bold";
+      renderThreads();
     });
+    $("chatFilterUnread").addEventListener("click", () => {
+      state.chatFilter = "unread";
+      $("chatFilterUnread").className = "flex-1 rounded-lg bg-indigo-600 py-1 text-[10px] font-bold text-white";
+      $("chatFilterAll").className = "flex-1 rounded-lg border border-indigo-400/20 py-1 text-[10px] font-bold";
+      renderThreads();
+    });
+
+    $("toggleMarqueeBtn").addEventListener("click", () => { state.marquee.active = !state.marquee.active; renderToggleButtons(); });
+    $("saveMarqueeBtn").addEventListener("click", async () => { state.marquee.text = $("marqueeText").value.trim(); if (db) await set(ref(db, "config/marquee"), state.marquee); toast(t("toastSaved")); });
 
     $("addBannerBtn").addEventListener("click", () => {
       const imageUrl = $("bannerImg").value.trim();
       if (!imageUrl) return;
       state.banners.push({ title: $("bannerTitle").value.trim(), imageUrl, cleanImage: $("bannerClean").checked, active: true });
-      $("bannerTitle").value = ""; $("bannerImg").value = "";
-      renderBanners();
+      $("bannerTitle").value = ""; $("bannerImg").value = ""; renderBanners();
     });
     $("saveBannersBtn").addEventListener("click", async () => { if (db) await set(ref(db, "banners"), state.banners); toast(t("toastSaved")); });
 
     $("gwPostForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const post = {
-        title: $("gwTitle").value.trim(),
-        imageUrl: $("gwImg").value.trim(),
-        description: $("gwDesc").value.trim(),
-        active: $("gwRunNow").checked,
-        createdAt: Date.now()
-      };
-      state.giveawayPosts.unshift(post);
+      state.giveawayPosts.unshift({
+        title: $("gwTitle").value.trim(), imageUrl: $("gwImg").value.trim(), description: $("gwDesc").value.trim(),
+        active: $("gwRunNow").checked, pinned: $("gwPinNow").checked, createdAt: Date.now()
+      });
       if (db) await set(ref(db, "config/giveawayPosts"), state.giveawayPosts);
-      e.target.reset(); $("gwRunNow").checked = true;
-      renderGwPosts(); toast(t("toastSaved"));
+      e.target.reset(); $("gwRunNow").checked = true; renderGwPosts(); toast(t("toastSaved"));
     });
 
     $("toggleRulesBtn").addEventListener("click", () => { state.rules.active = !state.rules.active; renderToggleButtons(); });
     $("saveRulesBtn").addEventListener("click", async () => {
-      state.rules.title = $("rulesTitle").value.trim();
-      state.rules.description = $("rulesDesc").value.trim();
-      if (db) await set(ref(db, "config/rules"), state.rules);
-      toast(t("toastSaved"));
+      state.rules.title = $("rulesTitle").value.trim(); state.rules.description = $("rulesDesc").value.trim();
+      if (db) await set(ref(db, "config/rules"), state.rules); toast(t("toastSaved"));
     });
 
     $("chatForm").addEventListener("submit", async (e) => {
@@ -772,7 +750,7 @@
       if (!text || !state.selectedUid) return;
       const msg = { userUid: state.selectedUid, sender: "admin", text, createdAt: Date.now() };
       if (db) await set(push(ref(db, "chats")), msg);
-      else { state.chats.push({ id: String(Date.now()), ...msg }); renderChat(); }
+      else { state.chats.push({ id: String(Date.now()), ...msg }); renderChat(); renderKPIs(); renderThreads(); }
       $("chatInput").value = "";
     });
 
@@ -813,7 +791,7 @@
     if (db) {
       $("modePill").className = "shrink-0 rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap text-emerald-300";
       onValue(ref(db, "users"), (s) => { state.users = s.val() || {}; renderKPIs(); renderUsers(); renderThreads(); });
-      onValue(ref(db, "chats"), (s) => { const a = []; s.forEach((c) => a.push({ id: c.key, ...c.val() })); state.chats = a; renderThreads(); renderChat(); });
+      onValue(ref(db, "chats"), (s) => { const a = []; s.forEach((c) => a.push({ id: c.key, ...c.val() })); state.chats = a; renderThreads(); renderChat(); renderKPIs(); });
       onValue(ref(db, "alerts"), (s) => { const a = []; s.forEach((c) => a.push({ id: c.key, ...c.val() })); state.alerts = a.reverse(); renderAlerts(); });
       onValue(ref(db, "accountRequests"), (s) => { const a = []; s.forEach((c) => a.push({ id: c.key, ...c.val() })); state.accountRequests = a.reverse(); renderRequests(); renderKPIs(); });
       onValue(ref(db, "banners"), (s) => { const v = s.val(); state.banners = Array.isArray(v) ? v : v ? Object.values(v) : []; renderBanners(); });
@@ -830,6 +808,7 @@
       loadSample();
     }
 
+    renderMaintPresets();
     applyLang();
     lucide.createIcons();
   </script>
