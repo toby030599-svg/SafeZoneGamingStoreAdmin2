@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeZone Admin 2 — Store, Chat & Alerts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 0%, #1c1338 0%, #090713 70%);
+      color: #f5f3ff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+    }
+    .panel {
+      background: linear-gradient(155deg, rgba(24, 17, 46, 0.96), rgba(14, 10, 29, 0.98));
+      border: 1px solid rgba(129, 140, 248, 0.28);
+    }
+    input, textarea, select {
+      background: #120d24 !important;
+      color: #f5f3ff !important;
+      border: 1px solid rgba(129, 140, 248, 0.3) !important;
+    }
+  </style>
+</head>
+<body class="min-h-dvh pb-12">
+  <header class="sticky top-0 z-20 border-b border-indigo-400/20 bg-[#0c0918]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 font-black text-white">A2</span>
+        <div>
+          <h1 class="text-sm font-black text-white sm:text-base">Admin 2 Desk</h1>
+          <p class="text-[11px] text-indigo-300">Storefront • Chat • Alerts • Giveaway • Rules • User Status</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="connBadge" class="rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300">
+          Demo Mode
+        </span>
+        <button id="demoBtn" type="button" class="rounded-xl border border-indigo-300/40 bg-indigo-500/20 px-3 py-1.5 text-xs font-bold text-indigo-200">
+          Load Sample
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-4 px-4 pt-4">
+    <!-- Top Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button type="button" data-tab="chat" class="tab-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white">Admin Chat</button>
+      <button type="button" data-tab="store" class="tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200">Storefront & Media</button>
+      <button type="button" data-tab="alerts" class="tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200">Banner & Alerts</button>
+      <button type="button" data-tab="misc" class="tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200">Giveaway, Rules & Users</button>
+    </div>
+
+    <!-- TAB 1: ADMIN CHAT -->
+    <section id="tab-chat" class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="panel space-y-2 rounded-2xl p-3">
+        <p class="text-xs font-black text-indigo-300">Customer Threads</p>
+        <div id="threadList" class="space-y-1.5 text-xs"></div>
+      </div>
+      <div class="panel flex min-h-[420px] flex-col rounded-2xl p-4 md:col-span-2">
+        <div class="mb-3 flex items-center justify-between border-b border-indigo-400/20 pb-2">
+          <div>
+            <p id="activeThreadName" class="text-sm font-black text-white">Select a customer</p>
+            <p id="activeThreadUid" class="font-mono text-[11px] text-slate-400"></p>
+          </div>
+        </div>
+        <div id="adminChatMessages" class="mb-3 flex-1 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3 text-xs"></div>
+        <form id="adminChatForm" class="flex gap-2">
+          <input id="adminChatInput" type="text" placeholder="Customer ထံ reply ပို့ရန်..." class="flex-1 rounded-xl px-3.5 py-2.5 text-xs" />
+          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white">Reply</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: STOREFRONT & MEDIA -->
+    <section id="tab-store" class="panel hidden space-y-4 rounded-2xl p-4 text-xs">
+      <h2 class="text-sm font-black text-indigo-300">Config — Marquee & Media URLs</h2>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label class="mb-1 block font-bold text-slate-300">Marquee Notice Text</label>
+          <input id="cfgNoticeText" type="text" class="w-full rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="mb-1 block font-bold text-slate-300">Logo URL</label>
+          <input id="cfgLogoUrl" type="url" class="w-full rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="mb-1 block font-bold text-slate-300">MLBB Card Image URL</label>
+          <input id="cfgMlbbUrl" type="url" class="w-full rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="mb-1 block font-bold text-slate-300">PUBG Card Image URL</label>
+          <input id="cfgPubgUrl" type="url" class="w-full rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="mb-1 block font-bold text-slate-300">Free Fire Card Image URL</label>
+          <input id="cfgFfUrl" type="url" class="w-full rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="mb-1 block font-bold text-slate-300">WavePay QR URL</label>
+          <input id="cfgWaveQrUrl" type="url" class="w-full rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="mb-1 block font-bold text-slate-300">KBZPay QR URL</label>
+          <input id="cfgKpayQrUrl" type="url" class="w-full rounded-xl px-3 py-2" />
+        </div>
+      </div>
+      <button id="saveConfigBtn" type="button" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-black text-white">
+        Save Config
+      </button>
+    </section>
+
+    <!-- TAB 3: BANNER & ALERTS -->
+    <section id="tab-alerts" class="hidden grid-cols-1 gap-4 md:grid-cols-2 text-xs">
+      <div class="panel space-y-3 rounded-2xl p-4">
+        <h2 class="text-sm font-black text-indigo-300">Home Banner & Maintenance</h2>
+        <input id="bannerTitle" type="text" placeholder="Banner Title" class="w-full rounded-xl px-3 py-2" />
+        <input id="bannerSub" type="text" placeholder="Banner Subtitle" class="w-full rounded-xl px-3 py-2" />
+        <input id="bannerImg" type="url" placeholder="Banner Image URL" class="w-full rounded-xl px-3 py-2" />
+        <label class="flex items-center gap-2 text-slate-200">
+          <input id="bannerCleanImage" type="checkbox" /> Clean image (hide text overlay)
+        </label>
+        <div class="border-t border-indigo-400/20 pt-3 space-y-2">
+          <label class="flex items-center gap-2 font-bold text-amber-300">
+            <input id="maintActive" type="checkbox" /> Server Maintenance Active
+          </label>
+          <input id="maintMessage" type="text" placeholder="Maintenance message..." class="w-full rounded-xl px-3 py-2" />
+        </div>
+        <button id="saveBannerMaintBtn" type="button" class="rounded-xl bg-indigo-600 px-4 py-2.5 font-black text-white">
+          Publish Banner & Maintenance
+        </button>
+      </div>
+
+      <div class="panel space-y-3 rounded-2xl p-4">
+        <h2 class="text-sm font-black text-indigo-300">Inbox Alerts</h2>
+        <form id="alertForm" class="space-y-2">
+          <input id="alertTitle" type="text" required placeholder="Alert Title" class="w-full rounded-xl px-3 py-2" />
+          <textarea id="alertBody" rows="3" required placeholder="Alert details..." class="w-full rounded-xl px-3 py-2"></textarea>
+          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 font-black text-white">Send Alert</button>
+        </form>
+        <div id="alertsList" class="space-y-2 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GIVEAWAY, RULES & USER STATUS -->
+    <section id="tab-misc" class="panel hidden space-y-4 rounded-2xl p-4 text-xs">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="space-y-2.5 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
+          <h3 class="font-black text-indigo-300">Giveaway Control</h3>
+          <label class="flex items-center gap-2">
+            <input id="gwEnabled" type="checkbox" /> Active Giveaway
+          </label>
+          <input id="gwTitle" type="text" placeholder="Giveaway Title" class="w-full rounded-xl px-3 py-2" />
+          <input id="gwPrize" type="text" placeholder="Prize" class="w-full rounded-xl px-3 py-2" />
+          <textarea id="gwDetails" rows="2" placeholder="Details..." class="w-full rounded-xl px-3 py-2"></textarea>
+          <button id="saveGiveawayBtn" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 font-black text-white">Save Giveaway</button>
+        </div>
+
+        <div class="space-y-2.5 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
+          <h3 class="font-black text-indigo-300">User Moderation (Status Only)</h3>
+          <p class="text-[11px] text-slate-400">Admin 2 သည် `walletBalance` ကို မပြင်ဘဲ `status` သာ စီမံသည်။</p>
+          <div id="usersStatusList" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-indigo-300/40 bg-[#140f2c] px-4 py-2 text-xs font-semibold text-indigo-100"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "REPLACE_WITH_API_KEY",
+      authDomain: "REPLACE_WITH_AUTH_DOMAIN",
+      databaseURL: "https://topup-safezone1-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "REPLACE_WITH_PROJECT_ID",
+      storageBucket: "REPLACE_WITH_STORAGE_BUCKET",
+      messagingSenderId: "REPLACE_WITH_MESSAGING_SENDER_ID",
+      appId: "REPLACE_WITH_APP_ID"
+    };
+
+    const hasRealFirebase =
+      FIREBASE_CONFIG.apiKey &&
+      !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_WITH_") &&
+      FIREBASE_CONFIG.projectId &&
+      !FIREBASE_CONFIG.projectId.startsWith("REPLACE_WITH_");
+
+    const db = hasRealFirebase ? getDatabase(initializeApp(FIREBASE_CONFIG)) : null;
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      selectedUid: "demo-uid-001",
+      chats: [],
+      alerts: [],
+      users: {},
+      config: {},
+      giveaway: { enabled: false, title: "", prize: "", details: "", history: [] }
+    };
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function loadDemoData() {
+      state.users = {
+        "demo-uid-001": { displayName: "TharGyi", email: "demo.gamer@gmail.com", walletBalance: 25000, status: "active" },
+        "uid-002": { displayName: "AyeChan", email: "ayechan@gmail.com", walletBalance: 12000, status: "active" }
+      };
+      state.chats = [
+        { id: "c1", userUid: "demo-uid-001", customerName: "TharGyi", sender: "user", text: "ငွေဖြည့်တာ ဘယ်လောက်ကြာလဲ?", createdAt: Date.now() - 300000 },
+        { id: "c2", userUid: "demo-uid-001", customerName: "TharGyi", sender: "admin", text: "၁-၅ မိနစ်အတွင်း စစ်ဆေးပေးပါတယ်ဗျ။", createdAt: Date.now() - 200000 },
+        { id: "c3", userUid: "uid-002", customerName: "AyeChan", sender: "user", text: "MLBB server ID ဘယ်လိုရှာရလဲ?", createdAt: Date.now() - 100000 }
+      ];
+      state.alerts = [
+        { id: "a1", title: "Server Maintenance Notice", body: "ည ၁၂ နာရီမှ ၁ နာရီအထိ maintenance ရှိပါမည်။", createdAt: Date.now() - 500000 }
+      ];
+      renderAll();
+      toast("Admin 2 sample data loaded.");
+    }
+
+    function renderThreads() {
+      const map = new Map();
+      state.chats.forEach((m) => {
+        const uid = m.userUid || "unknown";
+        if (!map.has(uid)) map.set(uid, { uid, name: state.users[uid]?.displayName || m.customerName || uid });
+      });
+      Object.entries(state.users).forEach(([uid, u]) => {
+        if (!map.has(uid)) map.set(uid, { uid, name: u.displayName || u.email || uid });
+      });
+
+      const threads = [...map.values()];
+      $("threadList").innerHTML = threads
+        .map((th) => {
+          const active = th.uid === state.selectedUid;
+          return `<button type="button" data-uid="${th.uid}" class="thread-item w-full rounded-xl px-3 py-2 text-left font-bold ${active ? "bg-indigo-600 text-white" : "bg-[#070b1e] text-slate-300"}">${th.name}</button>`;
+        })
+        .join("") || `<p class="text-slate-400">No threads yet.</p>`;
+
+      document.querySelectorAll(".thread-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedUid = btn.dataset.uid;
+          renderThreads();
+          renderChatBox();
+        });
+      });
+    }
+
+    function renderChatBox() {
+      const u = state.users[state.selectedUid] || {};
+      $("activeThreadName").textContent = u.displayName || state.selectedUid || "Select a customer";
+      $("activeThreadUid").textContent = state.selectedUid || "";
+
+      const msgs = state.chats.filter((m) => m.userUid === state.selectedUid).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      $("adminChatMessages").innerHTML = msgs
+        .map((m) => {
+          const isAdmin = m.sender === "admin";
+          return `<div class="flex ${isAdmin ? "justify-end" : "justify-start"}"><div class="max-w-[80%] rounded-2xl px-3 py-2 ${isAdmin ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div></div>`;
+        })
+        .join("") || `<p class="text-slate-400">No messages in this thread.</p>`;
+    }
+
+    function renderAlerts() {
+      $("alertsList").innerHTML = state.alerts
+        .map((a) => `<div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"><p class="font-bold text-white">${a.title}</p><p class="mt-0.5 text-slate-400">${a.body}</p></div>`)
+        .join("") || `<p class="text-slate-400">No alerts yet.</p>`;
+    }
+
+    function renderUsersStatus() {
+      const entries = Object.entries(state.users);
+      $("usersStatusList").innerHTML = entries
+        .map(([uid, u]) => {
+          const banned = u.status === "banned";
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/20 p-2.5">
+              <div class="min-w-0">
+                <p class="truncate font-bold text-white">${u.displayName || uid}</p>
+                <p class="text-[11px] text-slate-400">${u.email || ""} • ${banned ? "BANNED" : "ACTIVE"}</p>
+              </div>
+              <button type="button" data-toggle-uid="${uid}" class="rounded-lg px-3 py-1 text-[11px] font-black ${banned ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">
+                ${banned ? "Unban" : "Ban"}
+              </button>
+            </div>
+          `;
+        })
+        .join("") || `<p class="text-slate-400">No users loaded.</p>`;
+
+      document.querySelectorAll("[data-toggle-uid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.toggleUid;
+          const nextStatus = state.users[uid]?.status === "banned" ? "active" : "banned";
+          if (db) {
+            await update(ref(db, `users/${uid}`), { status: nextStatus, updatedAt: Date.now() });
+          } else {
+            state.users[uid].status = nextStatus;
+            renderUsersStatus();
+          }
+          toast(`User ${uid} -> ${nextStatus}`);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderThreads();
+      renderChatBox();
+      renderAlerts();
+      renderUsersStatus();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b.dataset.tab === tab;
+          b.className = active
+            ? "tab-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white"
+            : "tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200";
+        });
+        ["chat", "store", "alerts", "misc"].forEach((id) => {
+          const sec = $(`tab-${id}`);
+          sec.classList.toggle("hidden", id !== tab);
+          if (id === "alerts") sec.classList.toggle("grid", id === tab);
+        });
+      });
+    });
+
+    $("adminChatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = $("adminChatInput").value.trim();
+      if (!text || !state.selectedUid) return;
+      const msg = { userUid: state.selectedUid, sender: "admin", text, createdAt: Date.now() };
+      if (db) {
+        await set(push(ref(db, "chats")), msg);
+      } else {
+        state.chats.push({ id: `m-${Date.now()}`, ...msg });
+        renderChatBox();
+      }
+      $("adminChatInput").value = "";
+    });
+
+    $("saveConfigBtn").addEventListener("click", async () => {
+      const payload = {
+        noticeText: $("cfgNoticeText").value.trim(),
+        logoUrl: $("cfgLogoUrl").value.trim(),
+        mlbbCardUrl: $("cfgMlbbUrl").value.trim(),
+        pubgCardUrl: $("cfgPubgUrl").value.trim(),
+        ffCardUrl: $("cfgFfUrl").value.trim(),
+        waveQrUrl: $("cfgWaveQrUrl").value.trim(),
+        kpayQrUrl: $("cfgKpayQrUrl").value.trim()
+      };
+      if (db) await update(ref(db, "config"), payload);
+      toast("Config saved.");
+    });
+
+    $("saveBannerMaintBtn").addEventListener("click", async () => {
+      const bannerPayload = {
+        title: $("bannerTitle").value.trim(),
+        subtitle: $("bannerSub").value.trim(),
+        imageUrl: $("bannerImg").value.trim(),
+        cleanImage: $("bannerCleanImage").checked,
+        createdAt: Date.now()
+      };
+      const maintPayload = {
+        active: $("maintActive").checked,
+        message: $("maintMessage").value.trim()
+      };
+      if (db) {
+        await set(push(ref(db, "banners")), bannerPayload);
+        await update(ref(db, "config/maintenance"), maintPayload);
+      }
+      toast("Banner & Maintenance published.");
+    });
+
+    $("alertForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const item = { title: $("alertTitle").value.trim(), body: $("alertBody").value.trim(), createdAt: Date.now() };
+      if (db) {
+        await set(push(ref(db, "alerts")), item);
+      } else {
+        state.alerts.unshift({ id: `a-${Date.now()}`, ...item });
+        renderAlerts();
+      }
+      e.target.reset();
+      toast("Alert sent.");
+    });
+
+    $("saveGiveawayBtn").addEventListener("click", async () => {
+      const gw = {
+        enabled: $("gwEnabled").checked,
+        title: $("gwTitle").value.trim(),
+        prize: $("gwPrize").value.trim(),
+        details: $("gwDetails").value.trim(),
+        history: state.giveaway.history || []
+      };
+      state.giveaway = gw;
+      if (db) await set(ref(db, "config/giveaway"), gw);
+      toast("Giveaway saved.");
+    });
+
+    $("demoBtn").addEventListener("click", loadDemoData);
+
+    if (db) {
+      $("connBadge").textContent = "Firebase Live";
+      $("connBadge").className = "rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300";
+
+      onValue(ref(db, "chats"), (snap) => {
+        const list = [];
+        snap.forEach((c) => list.push({ id: c.key, ...c.val() }));
+        state.chats = list;
+        renderThreads();
+        renderChatBox();
+      });
+      onValue(ref(db, "alerts"), (snap) => {
+        const list = [];
+        snap.forEach((c) => list.push({ id: c.key, ...c.val() }));
+        state.alerts = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAlerts();
+      });
+      onValue(ref(db, "users"), (snap) => {
+        state.users = snap.val() || {};
+        renderUsersStatus();
+        renderThreads();
+      });
+      onValue(ref(db, "config"), (snap) => {
+        const cfg = snap.val() || {};
+        $("cfgNoticeText").value = cfg.noticeText || "";
+        $("cfgLogoUrl").value = cfg.logoUrl || "";
+        $("cfgMlbbUrl").value = cfg.mlbbCardUrl || "";
+        $("cfgPubgUrl").value = cfg.pubgCardUrl || "";
+        $("cfgFfUrl").value = cfg.ffCardUrl || "";
+        $("cfgWaveQrUrl").value = cfg.waveQrUrl || "";
+        $("cfgKpayQrUrl").value = cfg.kpayQrUrl || "";
+        if (cfg.maintenance) {
+          $("maintActive").checked = Boolean(cfg.maintenance.active);
+          $("maintMessage").value = cfg.maintenance.message || "";
+        }
+        if (cfg.giveaway) {
+          state.giveaway = cfg.giveaway;
+          $("gwEnabled").checked = Boolean(cfg.giveaway.enabled);
+          $("gwTitle").value = cfg.giveaway.title || "";
+          $("gwPrize").value = cfg.giveaway.prize || "";
+          $("gwDetails").value = cfg.giveaway.details || "";
+        }
+      });
+    } else {
+      loadDemoData();
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
