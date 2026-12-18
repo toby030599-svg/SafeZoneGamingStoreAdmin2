@@ -2,173 +2,226 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeZone Admin 2 — Store, Chat & Alerts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SafeZone Admin 2 — App Desk</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    :root {
+      --bg-top: #1c1338;
+      --bg-deep: #090713;
+      --card-bg: rgba(22, 16, 44, 0.94);
+      --card-border: rgba(129, 140, 248, 0.25);
+      --text-main: #f5f3ff;
+      --text-sub: #a5a0c4;
+      --input-bg: #110c24;
+      --header-bg: rgba(11, 8, 23, 0.92);
+    }
+    html.light {
+      --bg-top: #f7f5ff;
+      --bg-deep: #eae6fb;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(79, 70, 229, 0.2);
+      --text-main: #17122b;
+      --text-sub: #5b537e;
+      --input-bg: #f3f1ff;
+      --header-bg: rgba(248, 246, 255, 0.94);
+    }
     body {
-      background: radial-gradient(circle at 50% 0%, #1c1338 0%, #090713 70%);
-      color: #f5f3ff;
+      background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-deep) 70%);
+      color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .panel {
-      background: linear-gradient(155deg, rgba(24, 17, 46, 0.96), rgba(14, 10, 29, 0.98));
-      border: 1px solid rgba(129, 140, 248, 0.28);
+    .app-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 28px -16px rgba(79, 70, 229, 0.35);
     }
     input, textarea, select {
-      background: #120d24 !important;
-      color: #f5f3ff !important;
-      border: 1px solid rgba(129, 140, 248, 0.3) !important;
+      background: var(--input-bg) !important;
+      color: var(--text-main) !important;
+      border: 1px solid var(--card-border) !important;
+    }
+    .dock-active {
+      background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.65);
     }
   </style>
 </head>
-<body class="min-h-dvh pb-12">
-  <header class="sticky top-0 z-20 border-b border-indigo-400/20 bg-[#0c0918]/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+<body class="flex min-h-dvh flex-col pb-24">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 border-b border-indigo-400/20 backdrop-blur-md" style="background: var(--header-bg);">
+    <div class="mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 py-3">
       <div class="flex items-center gap-2.5">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 font-black text-white">A2</span>
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-black text-white shadow">
+          A2
+        </div>
         <div>
-          <h1 class="text-sm font-black text-white sm:text-base">Admin 2 Desk</h1>
-          <p class="text-[11px] text-indigo-300">Storefront • Chat • Alerts • Giveaway • Rules • User Status</p>
+          <div class="flex items-center gap-1.5">
+            <h1 id="hdrTitle" class="text-sm font-black leading-none">SafeZone Admin 2</h1>
+            <span id="modePill" class="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">DEMO</span>
+          </div>
+          <p id="hdrSub" class="mt-1 text-[11px]" style="color: var(--text-sub);">Store, Chat & Alerts Desk</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="connBadge" class="rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300">
-          Demo Mode
-        </span>
-        <button id="demoBtn" type="button" class="rounded-xl border border-indigo-300/40 bg-indigo-500/20 px-3 py-1.5 text-xs font-bold text-indigo-200">
-          Load Sample
+
+      <div class="flex items-center gap-1.5">
+        <button id="langBtn" type="button" class="app-card rounded-full px-3 py-1.5 text-[11px] font-black">EN</button>
+        <button id="themeBtn" type="button" class="app-card flex h-8 w-8 items-center justify-center rounded-full" aria-label="Theme">
+          <i id="themeIcon" data-lucide="sun" class="h-4 w-4"></i>
         </button>
+        <button id="sampleBtn" type="button" class="rounded-full bg-indigo-600 px-3 py-1.5 text-[11px] font-black text-white">Demo</button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl space-y-4 px-4 pt-4">
-    <!-- Top Tabs -->
-    <div class="flex flex-wrap gap-2">
-      <button type="button" data-tab="chat" class="tab-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white">Admin Chat</button>
-      <button type="button" data-tab="store" class="tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200">Storefront & Media</button>
-      <button type="button" data-tab="alerts" class="tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200">Banner & Alerts</button>
-      <button type="button" data-tab="misc" class="tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200">Giveaway, Rules & Users</button>
-    </div>
-
-    <!-- TAB 1: ADMIN CHAT -->
-    <section id="tab-chat" class="grid grid-cols-1 gap-4 md:grid-cols-3">
-      <div class="panel space-y-2 rounded-2xl p-3">
-        <p class="text-xs font-black text-indigo-300">Customer Threads</p>
-        <div id="threadList" class="space-y-1.5 text-xs"></div>
+  <main class="mx-auto w-full max-w-4xl flex-1 space-y-4 px-4 pt-4">
+    <!-- Compact KPI Strip -->
+    <section class="grid grid-cols-4 gap-2">
+      <div class="app-card rounded-2xl p-2.5 text-center">
+        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Threads</p>
+        <p id="kpiThreads" class="mt-0.5 text-base font-black text-indigo-400">0</p>
       </div>
-      <div class="panel flex min-h-[420px] flex-col rounded-2xl p-4 md:col-span-2">
-        <div class="mb-3 flex items-center justify-between border-b border-indigo-400/20 pb-2">
-          <div>
-            <p id="activeThreadName" class="text-sm font-black text-white">Select a customer</p>
-            <p id="activeThreadUid" class="font-mono text-[11px] text-slate-400"></p>
-          </div>
+      <div class="app-card rounded-2xl p-2.5 text-center">
+        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Alerts</p>
+        <p id="kpiAlerts" class="mt-0.5 text-base font-black text-violet-400">0</p>
+      </div>
+      <div class="app-card rounded-2xl p-2.5 text-center">
+        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Server</p>
+        <p id="kpiMaint" class="mt-0.5 text-xs font-black text-emerald-400">OK</p>
+      </div>
+      <div class="app-card rounded-2xl p-2.5 text-center">
+        <p class="text-[10px] font-bold" style="color: var(--text-sub);">Banned</p>
+        <p id="kpiBanned" class="mt-0.5 text-base font-black text-rose-400">0</p>
+      </div>
+    </section>
+
+    <!-- VIEW 1: CHAT -->
+    <section id="view-chat" class="grid grid-cols-1 gap-3 md:grid-cols-12">
+      <div class="app-card space-y-2.5 rounded-3xl p-3 md:col-span-4">
+        <div class="relative">
+          <input id="threadSearch" type="text" placeholder="Search customer..." class="w-full rounded-2xl px-3.5 py-2 text-xs focus:outline-none" />
         </div>
-        <div id="adminChatMessages" class="mb-3 flex-1 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3 text-xs"></div>
-        <form id="adminChatForm" class="flex gap-2">
-          <input id="adminChatInput" type="text" placeholder="Customer ထံ reply ပို့ရန်..." class="flex-1 rounded-xl px-3.5 py-2.5 text-xs" />
-          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white">Reply</button>
+        <div id="threadList" class="max-h-72 space-y-1.5 overflow-y-auto md:max-h-[430px]"></div>
+      </div>
+
+      <div class="app-card flex min-h-[420px] flex-col rounded-3xl p-3.5 md:col-span-8">
+        <div class="mb-3 flex items-center justify-between border-b border-indigo-400/15 pb-2.5">
+          <div>
+            <p id="activeName" class="text-sm font-black">Select customer</p>
+            <p id="activeUid" class="font-mono text-[10px]" style="color: var(--text-sub);"></p>
+          </div>
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-400">LIVE</span>
+        </div>
+
+        <div id="chatBox" class="mb-3 flex-1 space-y-2 overflow-y-auto rounded-2xl p-3 text-xs" style="background: var(--input-bg);"></div>
+
+        <form id="chatForm" class="flex gap-2">
+          <input id="chatInput" type="text" placeholder="Write reply..." class="flex-1 rounded-2xl px-3.5 py-2.5 text-xs focus:outline-none" />
+          <button type="submit" class="rounded-2xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white">Send</button>
         </form>
       </div>
     </section>
 
-    <!-- TAB 2: STOREFRONT & MEDIA -->
-    <section id="tab-store" class="panel hidden space-y-4 rounded-2xl p-4 text-xs">
-      <h2 class="text-sm font-black text-indigo-300">Config — Marquee & Media URLs</h2>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="sm:col-span-2">
-          <label class="mb-1 block font-bold text-slate-300">Marquee Notice Text</label>
-          <input id="cfgNoticeText" type="text" class="w-full rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="mb-1 block font-bold text-slate-300">Logo URL</label>
-          <input id="cfgLogoUrl" type="url" class="w-full rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="mb-1 block font-bold text-slate-300">MLBB Card Image URL</label>
-          <input id="cfgMlbbUrl" type="url" class="w-full rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="mb-1 block font-bold text-slate-300">PUBG Card Image URL</label>
-          <input id="cfgPubgUrl" type="url" class="w-full rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="mb-1 block font-bold text-slate-300">Free Fire Card Image URL</label>
-          <input id="cfgFfUrl" type="url" class="w-full rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="mb-1 block font-bold text-slate-300">WavePay QR URL</label>
-          <input id="cfgWaveQrUrl" type="url" class="w-full rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="mb-1 block font-bold text-slate-300">KBZPay QR URL</label>
-          <input id="cfgKpayQrUrl" type="url" class="w-full rounded-xl px-3 py-2" />
-        </div>
+    <!-- VIEW 2: STOREFRONT & MEDIA -->
+    <section id="view-store" class="app-card hidden space-y-4 rounded-3xl p-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-black">Storefront & Media</h2>
+        <button id="saveStoreBtn" type="button" class="rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-black text-white">Save</button>
       </div>
-      <button id="saveConfigBtn" type="button" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-black text-white">
-        Save Config
-      </button>
+
+      <div>
+        <label class="mb-1 block text-[11px] font-bold" style="color: var(--text-sub);">Marquee Notice</label>
+        <input id="fNotice" type="text" class="w-full rounded-2xl px-3.5 py-2.5 text-xs" />
+      </div>
+
+      <div id="mediaGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
     </section>
 
-    <!-- TAB 3: BANNER & ALERTS -->
-    <section id="tab-alerts" class="hidden grid-cols-1 gap-4 md:grid-cols-2 text-xs">
-      <div class="panel space-y-3 rounded-2xl p-4">
-        <h2 class="text-sm font-black text-indigo-300">Home Banner & Maintenance</h2>
-        <input id="bannerTitle" type="text" placeholder="Banner Title" class="w-full rounded-xl px-3 py-2" />
-        <input id="bannerSub" type="text" placeholder="Banner Subtitle" class="w-full rounded-xl px-3 py-2" />
-        <input id="bannerImg" type="url" placeholder="Banner Image URL" class="w-full rounded-xl px-3 py-2" />
-        <label class="flex items-center gap-2 text-slate-200">
-          <input id="bannerCleanImage" type="checkbox" /> Clean image (hide text overlay)
-        </label>
-        <div class="border-t border-indigo-400/20 pt-3 space-y-2">
-          <label class="flex items-center gap-2 font-bold text-amber-300">
-            <input id="maintActive" type="checkbox" /> Server Maintenance Active
-          </label>
-          <input id="maintMessage" type="text" placeholder="Maintenance message..." class="w-full rounded-xl px-3 py-2" />
+    <!-- VIEW 3: BANNER & ALERTS -->
+    <section id="view-alerts" class="hidden space-y-4">
+      <div class="app-card space-y-3 rounded-3xl p-4">
+        <h2 class="text-sm font-black">Banner & Maintenance</h2>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <input id="bTitle" type="text" placeholder="Banner title" class="rounded-2xl px-3.5 py-2 text-xs" />
+          <input id="bSub" type="text" placeholder="Banner subtitle" class="rounded-2xl px-3.5 py-2 text-xs" />
+          <input id="bImg" type="url" placeholder="Banner image URL" class="rounded-2xl px-3.5 py-2 text-xs sm:col-span-2" />
         </div>
-        <button id="saveBannerMaintBtn" type="button" class="rounded-xl bg-indigo-600 px-4 py-2.5 font-black text-white">
-          Publish Banner & Maintenance
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+          <label class="flex items-center gap-2 font-semibold">
+            <input id="bClean" type="checkbox" /> Clean image
+          </label>
+          <label class="flex items-center gap-2 font-bold text-amber-400">
+            <input id="mActive" type="checkbox" /> Maintenance ON
+          </label>
+        </div>
+        <input id="mMsg" type="text" placeholder="Maintenance note..." class="w-full rounded-2xl px-3.5 py-2 text-xs" />
+        <button id="saveBannerBtn" type="button" class="w-full rounded-2xl bg-indigo-600 py-2.5 text-xs font-black text-white">
+          Publish Banner & Status
         </button>
       </div>
 
-      <div class="panel space-y-3 rounded-2xl p-4">
-        <h2 class="text-sm font-black text-indigo-300">Inbox Alerts</h2>
-        <form id="alertForm" class="space-y-2">
-          <input id="alertTitle" type="text" required placeholder="Alert Title" class="w-full rounded-xl px-3 py-2" />
-          <textarea id="alertBody" rows="3" required placeholder="Alert details..." class="w-full rounded-xl px-3 py-2"></textarea>
-          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 font-black text-white">Send Alert</button>
+      <div class="app-card space-y-3 rounded-3xl p-4">
+        <h2 class="text-sm font-black">Push Inbox Alert</h2>
+        <form id="alertForm" class="space-y-2.5">
+          <input id="aTitle" type="text" required placeholder="Alert title" class="w-full rounded-2xl px-3.5 py-2 text-xs" />
+          <textarea id="aBody" rows="2" required placeholder="Alert body..." class="w-full rounded-2xl px-3.5 py-2 text-xs"></textarea>
+          <button type="submit" class="w-full rounded-2xl bg-violet-600 py-2.5 text-xs font-black text-white">Send Alert</button>
         </form>
-        <div id="alertsList" class="space-y-2 pt-2"></div>
+        <div id="alertList" class="space-y-2 pt-1 text-xs"></div>
       </div>
     </section>
 
-    <!-- TAB 4: GIVEAWAY, RULES & USER STATUS -->
-    <section id="tab-misc" class="panel hidden space-y-4 rounded-2xl p-4 text-xs">
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div class="space-y-2.5 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
-          <h3 class="font-black text-indigo-300">Giveaway Control</h3>
-          <label class="flex items-center gap-2">
-            <input id="gwEnabled" type="checkbox" /> Active Giveaway
+    <!-- VIEW 4: GIVEAWAY & USERS -->
+    <section id="view-users" class="hidden space-y-4">
+      <div class="app-card space-y-3 rounded-3xl p-4 text-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-black">Giveaway Event</h2>
+          <label class="flex items-center gap-1.5 font-bold text-indigo-400">
+            <input id="gEnabled" type="checkbox" /> Active
           </label>
-          <input id="gwTitle" type="text" placeholder="Giveaway Title" class="w-full rounded-xl px-3 py-2" />
-          <input id="gwPrize" type="text" placeholder="Prize" class="w-full rounded-xl px-3 py-2" />
-          <textarea id="gwDetails" rows="2" placeholder="Details..." class="w-full rounded-xl px-3 py-2"></textarea>
-          <button id="saveGiveawayBtn" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 font-black text-white">Save Giveaway</button>
         </div>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <input id="gTitle" type="text" placeholder="Event title" class="rounded-2xl px-3.5 py-2" />
+          <input id="gPrize" type="text" placeholder="Prize" class="rounded-2xl px-3.5 py-2" />
+        </div>
+        <textarea id="gDetails" rows="2" placeholder="Event details..." class="w-full rounded-2xl px-3.5 py-2"></textarea>
+        <button id="saveGwBtn" type="button" class="rounded-2xl bg-indigo-600 px-4 py-2 font-black text-white">Save Giveaway</button>
+      </div>
 
-        <div class="space-y-2.5 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
-          <h3 class="font-black text-indigo-300">User Moderation (Status Only)</h3>
-          <p class="text-[11px] text-slate-400">Admin 2 သည် `walletBalance` ကို မပြင်ဘဲ `status` သာ စီမံသည်။</p>
-          <div id="usersStatusList" class="space-y-2"></div>
+      <div class="app-card space-y-2.5 rounded-3xl p-4 text-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-black">Users (Status Only)</h2>
+          <span class="text-[10px]" style="color: var(--text-sub);">Wallet untouched</span>
         </div>
+        <div id="userList" class="space-y-2"></div>
       </div>
     </section>
   </main>
 
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-indigo-300/40 bg-[#140f2c] px-4 py-2 text-xs font-semibold text-indigo-100"></div>
+  <!-- Floating Bottom Dock -->
+  <nav class="fixed inset-x-0 bottom-3 z-30 px-4">
+    <div class="app-card mx-auto grid max-w-md grid-cols-4 gap-1.5 rounded-full p-1.5 backdrop-blur-md">
+      <button type="button" data-nav="chat" class="dock-btn dock-active flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-black">
+        <i data-lucide="message-circle" class="h-3.5 w-3.5"></i><span>Chat</span>
+      </button>
+      <button type="button" data-nav="store" class="dock-btn flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold">
+        <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i><span>Store</span>
+      </button>
+      <button type="button" data-nav="alerts" class="dock-btn flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold">
+        <i data-lucide="bell" class="h-3.5 w-3.5"></i><span>Alerts</span>
+      </button>
+      <button type="button" data-nav="users" class="dock-btn flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold">
+        <i data-lucide="users" class="h-3.5 w-3.5"></i><span>Users</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="fixed right-4 top-20 z-50 hidden rounded-2xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -193,7 +246,17 @@
     const db = hasRealFirebase ? getDatabase(initializeApp(FIREBASE_CONFIG)) : null;
     const $ = (id) => document.getElementById(id);
 
+    const MEDIA_FIELDS = [
+      { key: "logoUrl", label: "Logo" },
+      { key: "mlbbCardUrl", label: "MLBB Card" },
+      { key: "pubgCardUrl", label: "PUBG Card" },
+      { key: "ffCardUrl", label: "Free Fire Card" },
+      { key: "waveQrUrl", label: "WavePay QR" },
+      { key: "kpayQrUrl", label: "KBZPay QR" }
+    ];
+
     const state = {
+      lang: "my",
       selectedUid: "demo-uid-001",
       chats: [],
       alerts: [],
@@ -207,251 +270,300 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+      toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
     }
 
-    function loadDemoData() {
-      state.users = {
-        "demo-uid-001": { displayName: "TharGyi", email: "demo.gamer@gmail.com", walletBalance: 25000, status: "active" },
-        "uid-002": { displayName: "AyeChan", email: "ayechan@gmail.com", walletBalance: 12000, status: "active" }
-      };
-      state.chats = [
-        { id: "c1", userUid: "demo-uid-001", customerName: "TharGyi", sender: "user", text: "ငွေဖြည့်တာ ဘယ်လောက်ကြာလဲ?", createdAt: Date.now() - 300000 },
-        { id: "c2", userUid: "demo-uid-001", customerName: "TharGyi", sender: "admin", text: "၁-၅ မိနစ်အတွင်း စစ်ဆေးပေးပါတယ်ဗျ။", createdAt: Date.now() - 200000 },
-        { id: "c3", userUid: "uid-002", customerName: "AyeChan", sender: "user", text: "MLBB server ID ဘယ်လိုရှာရလဲ?", createdAt: Date.now() - 100000 }
-      ];
-      state.alerts = [
-        { id: "a1", title: "Server Maintenance Notice", body: "ည ၁၂ နာရီမှ ၁ နာရီအထိ maintenance ရှိပါမည်။", createdAt: Date.now() - 500000 }
-      ];
-      renderAll();
-      toast("Admin 2 sample data loaded.");
+    function renderMediaGrid() {
+      $("mediaGrid").innerHTML = MEDIA_FIELDS.map((f) => {
+        const val = state.config[f.key] || "";
+        return `
+          <div class="flex items-center gap-3 rounded-2xl border border-indigo-400/15 p-2.5" style="background: var(--input-bg);">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/20 bg-black/20">
+              ${val ? `<img src="${val}" alt="${f.label}" class="h-full w-full object-cover" />` : `<span class="text-[9px] font-black text-indigo-300">IMG</span>`}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="mb-1 text-[10px] font-extrabold text-indigo-300">${f.label}</p>
+              <input data-cfg-key="${f.key}" type="url" value="${val}" placeholder="https://..." class="w-full rounded-xl px-2.5 py-1.5 text-[11px]" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-cfg-key]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          state.config[inp.dataset.cfgKey] = inp.value.trim();
+          const thumb = inp.closest(".flex").querySelector("img, span");
+          if (thumb && thumb.tagName === "IMG") thumb.src = inp.value.trim();
+        });
+      });
+    }
+
+    function renderKPIs() {
+      const uids = new Set([
+        ...state.chats.map((m) => m.userUid).filter(Boolean),
+        ...Object.keys(state.users)
+      ]);
+      const banned = Object.values(state.users).filter((u) => u.status === "banned").length;
+      const maintOn = Boolean(state.config?.maintenance?.active);
+
+      $("kpiThreads").textContent = String(uids.size);
+      $("kpiAlerts").textContent = String(state.alerts.length);
+      $("kpiMaint").textContent = maintOn ? "MAINT" : "OK";
+      $("kpiMaint").className = `mt-0.5 text-xs font-black ${maintOn ? "text-amber-400" : "text-emerald-400"}`;
+      $("kpiBanned").textContent = String(banned);
     }
 
     function renderThreads() {
+      const q = ($("threadSearch").value || "").trim().toLowerCase();
       const map = new Map();
       state.chats.forEach((m) => {
-        const uid = m.userUid || "unknown";
-        if (!map.has(uid)) map.set(uid, { uid, name: state.users[uid]?.displayName || m.customerName || uid });
+        if (!m.userUid) return;
+        if (!map.has(m.userUid)) map.set(m.userUid, { uid: m.userUid, name: state.users[m.userUid]?.displayName || m.customerName || m.userUid });
       });
       Object.entries(state.users).forEach(([uid, u]) => {
         if (!map.has(uid)) map.set(uid, { uid, name: u.displayName || u.email || uid });
       });
 
-      const threads = [...map.values()];
-      $("threadList").innerHTML = threads
-        .map((th) => {
-          const active = th.uid === state.selectedUid;
-          return `<button type="button" data-uid="${th.uid}" class="thread-item w-full rounded-xl px-3 py-2 text-left font-bold ${active ? "bg-indigo-600 text-white" : "bg-[#070b1e] text-slate-300"}">${th.name}</button>`;
-        })
-        .join("") || `<p class="text-slate-400">No threads yet.</p>`;
+      const list = [...map.values()].filter((x) => !q || x.name.toLowerCase().includes(q) || x.uid.toLowerCase().includes(q));
+      $("threadList").innerHTML = list.map((th) => {
+        const active = th.uid === state.selectedUid;
+        return `
+          <button type="button" data-uid="${th.uid}" class="th-btn w-full rounded-2xl px-3 py-2.5 text-left text-xs ${active ? "bg-indigo-600 font-black text-white" : "hover:bg-indigo-500/10"}">
+            <p class="truncate">${th.name}</p>
+            <p class="truncate font-mono text-[10px] opacity-70">${th.uid}</p>
+          </button>
+        `;
+      }).join("") || `<p class="p-3 text-xs opacity-60">No threads</p>`;
 
-      document.querySelectorAll(".thread-item").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.selectedUid = btn.dataset.uid;
+      document.querySelectorAll(".th-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.selectedUid = b.dataset.uid;
           renderThreads();
-          renderChatBox();
+          renderChat();
         });
       });
     }
 
-    function renderChatBox() {
+    function renderChat() {
       const u = state.users[state.selectedUid] || {};
-      $("activeThreadName").textContent = u.displayName || state.selectedUid || "Select a customer";
-      $("activeThreadUid").textContent = state.selectedUid || "";
+      $("activeName").textContent = u.displayName || state.selectedUid || "Select customer";
+      $("activeUid").textContent = state.selectedUid || "";
+      const msgs = state.chats
+        .filter((m) => m.userUid === state.selectedUid)
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
-      const msgs = state.chats.filter((m) => m.userUid === state.selectedUid).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      $("adminChatMessages").innerHTML = msgs
-        .map((m) => {
-          const isAdmin = m.sender === "admin";
-          return `<div class="flex ${isAdmin ? "justify-end" : "justify-start"}"><div class="max-w-[80%] rounded-2xl px-3 py-2 ${isAdmin ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div></div>`;
-        })
-        .join("") || `<p class="text-slate-400">No messages in this thread.</p>`;
+      $("chatBox").innerHTML = msgs.map((m) => {
+        const admin = m.sender === "admin";
+        return `
+          <div class="flex ${admin ? "justify-end" : "justify-start"}">
+            <div class="max-w-[80%] rounded-2xl px-3.5 py-2 ${admin ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-100"}">${m.text}</div>
+          </div>
+        `;
+      }).join("") || `<p class="opacity-60">No messages</p>`;
+      $("chatBox").scrollTop = $("chatBox").scrollHeight;
     }
 
     function renderAlerts() {
-      $("alertsList").innerHTML = state.alerts
-        .map((a) => `<div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"><p class="font-bold text-white">${a.title}</p><p class="mt-0.5 text-slate-400">${a.body}</p></div>`)
-        .join("") || `<p class="text-slate-400">No alerts yet.</p>`;
+      $("alertList").innerHTML = state.alerts.map((a) => `
+        <div class="rounded-2xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
+          <p class="font-extrabold">${a.title}</p>
+          <p class="mt-0.5 opacity-80">${a.body}</p>
+        </div>
+      `).join("") || `<p class="opacity-60">No alerts</p>`;
     }
 
-    function renderUsersStatus() {
+    function renderUsers() {
       const entries = Object.entries(state.users);
-      $("usersStatusList").innerHTML = entries
-        .map(([uid, u]) => {
-          const banned = u.status === "banned";
-          return `
-            <div class="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/20 p-2.5">
-              <div class="min-w-0">
-                <p class="truncate font-bold text-white">${u.displayName || uid}</p>
-                <p class="text-[11px] text-slate-400">${u.email || ""} • ${banned ? "BANNED" : "ACTIVE"}</p>
-              </div>
-              <button type="button" data-toggle-uid="${uid}" class="rounded-lg px-3 py-1 text-[11px] font-black ${banned ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">
-                ${banned ? "Unban" : "Ban"}
-              </button>
+      $("userList").innerHTML = entries.map(([uid, u]) => {
+        const banned = u.status === "banned";
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-2xl border border-indigo-400/15 p-3" style="background: var(--input-bg);">
+            <div class="min-w-0">
+              <p class="truncate font-extrabold">${u.displayName || uid}</p>
+              <p class="truncate text-[10px] opacity-70">${u.email || uid} • ${banned ? "BANNED" : "ACTIVE"}</p>
             </div>
-          `;
-        })
-        .join("") || `<p class="text-slate-400">No users loaded.</p>`;
+            <button type="button" data-uid="${uid}" class="ban-btn shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-black text-white ${banned ? "bg-emerald-600" : "bg-rose-600"}">
+              ${banned ? "Unban" : "Ban"}
+            </button>
+          </div>
+        `;
+      }).join("") || `<p class="opacity-60">No users</p>`;
 
-      document.querySelectorAll("[data-toggle-uid]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const uid = btn.dataset.toggleUid;
-          const nextStatus = state.users[uid]?.status === "banned" ? "active" : "banned";
-          if (db) {
-            await update(ref(db, `users/${uid}`), { status: nextStatus, updatedAt: Date.now() });
-          } else {
-            state.users[uid].status = nextStatus;
-            renderUsersStatus();
-          }
-          toast(`User ${uid} -> ${nextStatus}`);
+      document.querySelectorAll(".ban-btn").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const uid = b.dataset.uid;
+          const next = state.users[uid]?.status === "banned" ? "active" : "banned";
+          if (db) await update(ref(db, `users/${uid}`), { status: next, updatedAt: Date.now() });
+          else state.users[uid].status = next;
+          renderUsers();
+          renderKPIs();
+          toast(`${uid} -> ${next}`);
         });
       });
     }
 
-    function renderAll() {
+    function loadSample() {
+      state.users = {
+        "demo-uid-001": { displayName: "TharGyi", email: "demo.gamer@gmail.com", walletBalance: 25000, status: "active" },
+        "uid-002": { displayName: "AyeChan", email: "ayechan@gmail.com", walletBalance: 12000, status: "active" }
+      };
+      state.chats = [
+        { id: "1", userUid: "demo-uid-001", customerName: "TharGyi", sender: "user", text: "ငွေဖြည့်တာ ဘယ်လောက်ကြာလဲ?", createdAt: Date.now() - 200000 },
+        { id: "2", userUid: "demo-uid-001", customerName: "TharGyi", sender: "admin", text: "၁-၅ မိနစ်အတွင်း ဖြည့်ပေးပါတယ်ဗျ။", createdAt: Date.now() - 100000 },
+        { id: "3", userUid: "uid-002", customerName: "AyeChan", sender: "user", text: "Server ID ဘယ်လိုရှာရလဲ?", createdAt: Date.now() - 50000 }
+      ];
+      state.alerts = [{ id: "a1", title: "Maintenance Notice", body: "ည ၁၂ နာရီမှ ၁ နာရီအထိ maintenance ရှိပါမည်။", createdAt: Date.now() - 300000 }];
+      state.config = { noticeText: "SafeZone Gaming Store • 24/7 Instant Top-Up" };
+      $("fNotice").value = state.config.noticeText;
+      renderMediaGrid();
       renderThreads();
-      renderChatBox();
+      renderChat();
       renderAlerts();
-      renderUsersStatus();
+      renderUsers();
+      renderKPIs();
+      toast("Sample data loaded");
     }
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    document.querySelectorAll(".dock-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          const active = b.dataset.tab === tab;
-          b.className = active
-            ? "tab-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white"
-            : "tab-btn panel rounded-xl px-4 py-2 text-xs font-bold text-indigo-200";
+        const nav = btn.dataset.nav;
+        document.querySelectorAll(".dock-btn").forEach((b) => {
+          b.classList.toggle("dock-active", b.dataset.nav === nav);
         });
-        ["chat", "store", "alerts", "misc"].forEach((id) => {
-          const sec = $(`tab-${id}`);
-          sec.classList.toggle("hidden", id !== tab);
-          if (id === "alerts") sec.classList.toggle("grid", id === tab);
+        ["chat", "store", "alerts", "users"].forEach((v) => {
+          $(`view-${v}`).classList.toggle("hidden", v !== nav);
         });
       });
     });
 
-    $("adminChatForm").addEventListener("submit", async (e) => {
+    $("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = $("adminChatInput").value.trim();
+      const text = $("chatInput").value.trim();
       if (!text || !state.selectedUid) return;
       const msg = { userUid: state.selectedUid, sender: "admin", text, createdAt: Date.now() };
-      if (db) {
-        await set(push(ref(db, "chats")), msg);
-      } else {
-        state.chats.push({ id: `m-${Date.now()}`, ...msg });
-        renderChatBox();
+      if (db) await set(push(ref(db, "chats")), msg);
+      else {
+        state.chats.push({ id: String(Date.now()), ...msg });
+        renderChat();
+        renderKPIs();
       }
-      $("adminChatInput").value = "";
+      $("chatInput").value = "";
     });
 
-    $("saveConfigBtn").addEventListener("click", async () => {
-      const payload = {
-        noticeText: $("cfgNoticeText").value.trim(),
-        logoUrl: $("cfgLogoUrl").value.trim(),
-        mlbbCardUrl: $("cfgMlbbUrl").value.trim(),
-        pubgCardUrl: $("cfgPubgUrl").value.trim(),
-        ffCardUrl: $("cfgFfUrl").value.trim(),
-        waveQrUrl: $("cfgWaveQrUrl").value.trim(),
-        kpayQrUrl: $("cfgKpayQrUrl").value.trim()
-      };
+    $("saveStoreBtn").addEventListener("click", async () => {
+      const payload = { noticeText: $("fNotice").value.trim() };
+      MEDIA_FIELDS.forEach((f) => {
+        const el = document.querySelector(`[data-cfg-key="${f.key}"]`);
+        if (el) payload[f.key] = el.value.trim();
+      });
+      state.config = { ...state.config, ...payload };
       if (db) await update(ref(db, "config"), payload);
-      toast("Config saved.");
+      renderMediaGrid();
+      toast("Storefront saved");
     });
 
-    $("saveBannerMaintBtn").addEventListener("click", async () => {
-      const bannerPayload = {
-        title: $("bannerTitle").value.trim(),
-        subtitle: $("bannerSub").value.trim(),
-        imageUrl: $("bannerImg").value.trim(),
-        cleanImage: $("bannerCleanImage").checked,
+    $("saveBannerBtn").addEventListener("click", async () => {
+      const banner = {
+        title: $("bTitle").value.trim(),
+        subtitle: $("bSub").value.trim(),
+        imageUrl: $("bImg").value.trim(),
+        cleanImage: $("bClean").checked,
         createdAt: Date.now()
       };
-      const maintPayload = {
-        active: $("maintActive").checked,
-        message: $("maintMessage").value.trim()
-      };
+      const maint = { active: $("mActive").checked, message: $("mMsg").value.trim() };
+      state.config.maintenance = maint;
       if (db) {
-        await set(push(ref(db, "banners")), bannerPayload);
-        await update(ref(db, "config/maintenance"), maintPayload);
+        await set(push(ref(db, "banners")), banner);
+        await update(ref(db, "config/maintenance"), maint);
       }
-      toast("Banner & Maintenance published.");
+      renderKPIs();
+      toast("Banner & status published");
     });
 
     $("alertForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const item = { title: $("alertTitle").value.trim(), body: $("alertBody").value.trim(), createdAt: Date.now() };
-      if (db) {
-        await set(push(ref(db, "alerts")), item);
-      } else {
-        state.alerts.unshift({ id: `a-${Date.now()}`, ...item });
+      const item = { title: $("aTitle").value.trim(), body: $("aBody").value.trim(), createdAt: Date.now() };
+      if (db) await set(push(ref(db, "alerts")), item);
+      else {
+        state.alerts.unshift({ id: String(Date.now()), ...item });
         renderAlerts();
+        renderKPIs();
       }
       e.target.reset();
-      toast("Alert sent.");
+      toast("Alert sent");
     });
 
-    $("saveGiveawayBtn").addEventListener("click", async () => {
+    $("saveGwBtn").addEventListener("click", async () => {
       const gw = {
-        enabled: $("gwEnabled").checked,
-        title: $("gwTitle").value.trim(),
-        prize: $("gwPrize").value.trim(),
-        details: $("gwDetails").value.trim(),
+        enabled: $("gEnabled").checked,
+        title: $("gTitle").value.trim(),
+        prize: $("gPrize").value.trim(),
+        details: $("gDetails").value.trim(),
         history: state.giveaway.history || []
       };
       state.giveaway = gw;
       if (db) await set(ref(db, "config/giveaway"), gw);
-      toast("Giveaway saved.");
+      toast("Giveaway saved");
     });
 
-    $("demoBtn").addEventListener("click", loadDemoData);
+    $("themeBtn").addEventListener("click", () => {
+      const isLight = document.documentElement.classList.toggle("light");
+      $("themeIcon").setAttribute("data-lucide", isLight ? "moon" : "sun");
+      lucide.createIcons();
+    });
+
+    $("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "my" ? "en" : "my";
+      $("langBtn").textContent = state.lang === "my" ? "EN" : "MY";
+      $("hdrSub").textContent = state.lang === "my" ? "Store, Chat & Alerts Desk" : "Storefront, Chat & Alerts";
+    });
+
+    $("sampleBtn").addEventListener("click", loadSample);
+    $("threadSearch").addEventListener("input", renderThreads);
 
     if (db) {
-      $("connBadge").textContent = "Firebase Live";
-      $("connBadge").className = "rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300";
-
-      onValue(ref(db, "chats"), (snap) => {
+      $("modePill").textContent = "LIVE";
+      $("modePill").className = "rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300";
+      onValue(ref(db, "chats"), (s) => {
         const list = [];
-        snap.forEach((c) => list.push({ id: c.key, ...c.val() }));
+        s.forEach((c) => list.push({ id: c.key, ...c.val() }));
         state.chats = list;
         renderThreads();
-        renderChatBox();
+        renderChat();
+        renderKPIs();
       });
-      onValue(ref(db, "alerts"), (snap) => {
+      onValue(ref(db, "alerts"), (s) => {
         const list = [];
-        snap.forEach((c) => list.push({ id: c.key, ...c.val() }));
+        s.forEach((c) => list.push({ id: c.key, ...c.val() }));
         state.alerts = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderAlerts();
+        renderKPIs();
       });
-      onValue(ref(db, "users"), (snap) => {
-        state.users = snap.val() || {};
-        renderUsersStatus();
+      onValue(ref(db, "users"), (s) => {
+        state.users = s.val() || {};
+        renderUsers();
         renderThreads();
+        renderKPIs();
       });
-      onValue(ref(db, "config"), (snap) => {
-        const cfg = snap.val() || {};
-        $("cfgNoticeText").value = cfg.noticeText || "";
-        $("cfgLogoUrl").value = cfg.logoUrl || "";
-        $("cfgMlbbUrl").value = cfg.mlbbCardUrl || "";
-        $("cfgPubgUrl").value = cfg.pubgCardUrl || "";
-        $("cfgFfUrl").value = cfg.ffCardUrl || "";
-        $("cfgWaveQrUrl").value = cfg.waveQrUrl || "";
-        $("cfgKpayQrUrl").value = cfg.kpayQrUrl || "";
-        if (cfg.maintenance) {
-          $("maintActive").checked = Boolean(cfg.maintenance.active);
-          $("maintMessage").value = cfg.maintenance.message || "";
+      onValue(ref(db, "config"), (s) => {
+        state.config = s.val() || {};
+        $("fNotice").value = state.config.noticeText || "";
+        if (state.config.maintenance) {
+          $("mActive").checked = Boolean(state.config.maintenance.active);
+          $("mMsg").value = state.config.maintenance.message || "";
         }
-        if (cfg.giveaway) {
-          state.giveaway = cfg.giveaway;
-          $("gwEnabled").checked = Boolean(cfg.giveaway.enabled);
-          $("gwTitle").value = cfg.giveaway.title || "";
-          $("gwPrize").value = cfg.giveaway.prize || "";
-          $("gwDetails").value = cfg.giveaway.details || "";
+        if (state.config.giveaway) {
+          state.giveaway = state.config.giveaway;
+          $("gEnabled").checked = Boolean(state.config.giveaway.enabled);
+          $("gTitle").value = state.config.giveaway.title || "";
+          $("gPrize").value = state.config.giveaway.prize || "";
+          $("gDetails").value = state.config.giveaway.details || "";
         }
+        renderMediaGrid();
+        renderKPIs();
       });
     } else {
-      loadDemoData();
+      loadSample();
     }
 
     lucide.createIcons();
