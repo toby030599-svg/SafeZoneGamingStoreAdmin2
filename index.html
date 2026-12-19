@@ -48,7 +48,125 @@ function renderChat(){let u=state.users.find(x=>x.id===state.selectedUid)||{};$(
 function renderPosts(){rows('bannerList',state.banners.map((b,i)=>`<div class="overflow-hidden rounded-xl border border-indigo-400/20"><img src="${esc(b.image_url)}" class="aspect-video w-full object-cover" alt="banner"><div class="flex justify-between p-2"><b>${esc(b.title)}</b><button data-banner-del="${esc(b.id)}" class="rounded bg-rose-600 px-2 text-white">×</button></div></div>`));document.querySelectorAll('[data-banner-del]').forEach(b=>b.onclick=async()=>{await del('banners',b.dataset.bannerDel);await refresh('banners')});rows('gwPostList',state.giveawayPosts.map(p=>`<div class="overflow-hidden rounded-xl border border-indigo-400/20"><img src="${esc(p.image_url)}" class="aspect-video w-full object-cover"><div class="space-y-2 p-2"><b>${esc(p.title)}</b><p>${esc(p.description)}</p><div class="flex gap-2"><button data-gw-toggle="${esc(p.id)}" class="rounded bg-indigo-600 px-2 py-1 text-white">${p.active?'Pause':'Run'}</button><button data-gw-pin="${esc(p.id)}" class="rounded bg-amber-600 px-2 py-1 text-white">${p.pinned?'Unpin':'Pin'}</button><button data-gw-del="${esc(p.id)}" class="rounded bg-rose-600 px-2 py-1 text-white">×</button></div></div></div>`));document.querySelectorAll('[data-gw-toggle]').forEach(b=>b.onclick=()=>updateRow('giveaway_posts',b.dataset.gwToggle,{active:!state.giveawayPosts.find(x=>x.id===b.dataset.gwToggle).active},'giveawayPosts'));document.querySelectorAll('[data-gw-pin]').forEach(b=>b.onclick=()=>updateRow('giveaway_posts',b.dataset.gwPin,{pinned:!state.giveawayPosts.find(x=>x.id===b.dataset.gwPin).pinned},'giveawayPosts'));document.querySelectorAll('[data-gw-del]').forEach(b=>b.onclick=async()=>{await del('giveaway_posts',b.dataset.gwDel);await refresh('giveawayPosts')});$('marqueeText').value=state.marquee.text||'';$('toggleMarqueeBtn').textContent=state.marquee.active?'LIVE':'PAUSED';$('toggleRulesBtn').textContent=state.rules.active?'LIVE':'PAUSED';$('rulesTitle').value=state.rules.title||'';$('rulesDesc').value=state.rules.description||''}
 function renderAlerts(){rows('alertList',state.alerts.map(a=>`<div class="rounded-xl border border-indigo-400/15 p-3"><b>${esc(a.title)}</b><span class="float-right text-[10px] text-indigo-300">${esc(a.type)}</span><p class="mt-1">${esc(a.body)}</p></div>`))}
 function renderRequests(){let f=$('reqFilter').value;rows('reqList',state.accountRequests.filter(r=>f==='all'||(f==='pending'?r.status==='pending':r.status!=='pending')).map(r=>`<div class="space-y-2 rounded-xl border border-indigo-400/15 p-3"><div class="flex justify-between"><b>${esc(r.user_name||r.user_id)} • ${esc(r.type)}</b><small>${esc(r.status)}</small></div><p>${esc(r.detail)}</p>${r.status==='pending'?`<input data-note="${esc(r.id)}" placeholder="Admin Note / Reject အကြောင်းရင်း" class="w-full rounded-lg px-2 py-1"><div class="flex gap-2"><button data-req="${esc(r.id)}" data-status="approved" class="rounded bg-emerald-600 px-3 py-1 text-white">Approve</button><button data-req="${esc(r.id)}" data-status="rejected" class="rounded bg-rose-600 px-3 py-1 text-white">Reject</button></div>`:`<small>${esc(r.admin_note||'')}</small>`}</div>`));document.querySelectorAll('[data-req]').forEach(b=>b.onclick=async()=>{let note=document.querySelector(`[data-note="${CSS.escape(b.dataset.req)}"]`)?.value||'';let {error}=await sb.rpc('admin2_review_account_request',{p_request_id:b.dataset.req,p_status:b.dataset.status,p_note:note});if(error)return toast(error.message);await refresh('accountRequests')})}
-function renderUsers(){let q=$('userSearch').value.toLowerCase();rows('userList',state.users.filter(u=>`${u.id} ${u.display_name||''} ${u.email||''}`.toLowerCase().includes(q)).map(u=>`<div class="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/15 p-3"><div class="min-w-0"><b class="block truncate">${esc(u.display_name||u.id)}</b><small>${esc(u.email||u.id)}</small></div><button data-ban="${esc(u.id)}" data-next="${u.status==='banned'?'active':'banned'}" class="rounded-full px-3 py-1 text-white ${u.status==='banned'?'bg-emerald-600':'bg-rose-600'}">${u.status==='banned'?'Unban':'Ban'}</button></div>`));document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=async()=>{let {error}=await sb.rpc('admin2_set_customer_status',{p_user_id:b.dataset.ban,p_status:b.dataset.next});if(error)return toast(error.message);await refresh('users')})}
+
+function renderUsers(){
+  const q = $('userSearch').value.toLowerCase();
+
+  const filtered = state.users.filter(u =>
+    `${u.id} ${u.display_name || ''} ${u.email || ''}`
+      .toLowerCase()
+      .includes(q)
+  );
+
+  rows('userList', filtered.map(u => {
+    const status = String(u.status || 'pending').toLowerCase();
+
+    let statusLabel = 'Pending Approval';
+    let statusClass = 'bg-amber-500/15 text-amber-400';
+
+    if (status === 'active') {
+      statusLabel = 'Active';
+      statusClass = 'bg-emerald-500/15 text-emerald-400';
+    } else if (status === 'rejected') {
+      statusLabel = 'Rejected';
+      statusClass = 'bg-rose-500/15 text-rose-400';
+    } else if (status === 'banned') {
+      statusLabel = 'Banned';
+      statusClass = 'bg-rose-500/15 text-rose-400';
+    }
+
+    return `
+      <div class="rounded-xl border border-indigo-400/15 p-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <b class="block truncate">${esc(u.display_name || u.id)}</b>
+            <small>${esc(u.email || u.id)}</small>
+            <div class="mt-2">
+              <span class="rounded-full px-2 py-1 text-[10px] font-bold ${statusClass}">
+                ${statusLabel}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex shrink-0 flex-col gap-2">
+            ${
+              status === 'pending'
+                ? `
+                  <button data-approve="${esc(u.id)}"
+                    class="rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">
+                    Approve
+                  </button>
+                  <button data-reject="${esc(u.id)}"
+                    class="rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white">
+                    Reject
+                  </button>
+                `
+                : status === 'active' || status === 'banned'
+                  ? `
+                    <button data-ban="${esc(u.id)}"
+                      data-next="${status === 'banned' ? 'active' : 'banned'}"
+                      class="rounded-full px-3 py-1 text-xs font-bold text-white ${status === 'banned' ? 'bg-emerald-600' : 'bg-rose-600'}">
+                      ${status === 'banned' ? 'Unban' : 'Ban'}
+                    </button>
+                  `
+                  : ''
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  }));
+
+  document.querySelectorAll('[data-approve]').forEach(b => {
+    b.onclick = async () => {
+      if (!confirm('ဒီ Customer Account ကို Approve လုပ်မှာ သေချာပါသလား?')) return;
+
+      const { error } = await sb.rpc('admin2_review_customer_approval', {
+        p_user_id: b.dataset.approve,
+        p_status: 'active',
+        p_note: ''
+      });
+
+      if (error) return toast(error.message);
+
+      toast('Customer Account Approved');
+      await refresh('users');
+    };
+  });
+
+  document.querySelectorAll('[data-reject]').forEach(b => {
+    b.onclick = async () => {
+      if (!confirm('ဒီ Customer Account ကို Reject လုပ်မှာ သေချာပါသလား?')) return;
+
+      const { error } = await sb.rpc('admin2_review_customer_approval', {
+        p_user_id: b.dataset.reject,
+        p_status: 'rejected',
+        p_note: ''
+      });
+
+      if (error) return toast(error.message);
+
+      toast('Customer Account Rejected');
+      await refresh('users');
+    };
+  });
+
+  document.querySelectorAll('[data-ban]').forEach(b => {
+    b.onclick = async () => {
+      const { error } = await sb.rpc('admin2_set_customer_status', {
+        p_user_id: b.dataset.ban,
+        p_status: b.dataset.next
+      });
+
+      if (error) return toast(error.message);
+
+      await refresh('users');
+    };
+  });
+}
+
+
+
 function renderGameLogos(){rows('gameLogoList',state.games.map(g=>`<div class="rounded-xl border border-indigo-400/15 p-2"><div class="mb-2 flex items-center gap-2"><div class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-[#090713]">${g.image_url?`<img src="${esc(g.image_url)}" class="h-full w-full object-contain" alt="${esc(g.title)}">`:`<b class="text-xs text-indigo-300">${esc(g.key)}</b>`}</div><div class="min-w-0"><b class="block truncate text-xs">${esc(g.title)}</b><small class="text-[10px] text-slate-400">${g.key==='FF'?'Coming Soon':'Active'}</small></div></div><input data-game-logo="${esc(g.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="w-full rounded-lg px-2 py-1 text-[10px]"></div>`));document.querySelectorAll('[data-game-logo]').forEach(input=>input.onchange=async()=>{const file=input.files?.[0];if(!file)return;const g=state.games.find(x=>x.id===input.dataset.gameLogo);if(!g)return;try{const image_url=await uploadStoreImage(file,`games/${g.key.toLowerCase()}/logo`);const {error}=await sb.from('games').update({image_url}).eq('id',g.id);if(error)throw error;toast('Game logo saved');await refresh('games')}catch(err){toast(err.message||String(err))}})}
 function renderPackages(){
  rows('packageList',state.packages.map(p=>`<div class="space-y-2 rounded-xl border border-indigo-400/15 p-2"><div class="flex items-center justify-between gap-2"><div class="min-w-0"><b class="block truncate">${esc(p.game_key)} · ${esc(p.server_key||'global-server')} — ${esc(p.name)}</b><small class="block">${Number(p.price||0).toLocaleString()} Ks · ${p.active?'Active':'Paused'} · ${p.source_managed?'Google Sheet':'Manual'}</small></div><div class="flex shrink-0 gap-1"><button data-pkg-toggle="${esc(p.id)}" class="rounded bg-amber-600 px-2 py-1 text-white">${p.active?'Pause':'Enable'}</button>${p.source_managed?'':'<button data-pkg-del="'+esc(p.id)+'" class="rounded bg-rose-600 px-2 py-1 text-white">×</button>'}</div></div><label class="flex items-center gap-2 text-[10px] text-indigo-300">Package image <input data-pkg-image="${esc(p.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="min-w-0 flex-1 rounded-lg px-2 py-1 text-[10px]"></label></div>`));
