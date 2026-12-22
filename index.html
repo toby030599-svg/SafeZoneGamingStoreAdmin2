@@ -10,45 +10,11 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 :root{color-scheme:dark;--bg:#090713;--panel:linear-gradient(155deg,rgba(24,17,46,.97),rgba(14,10,29,.99));--line:rgba(129,140,248,.28);--muted:#a5a0c4;--text:#f5f3ff;--accent:#6366f1;--accent2:#818cf8;--surface:#120d24}
-*{
-  box-sizing:border-box;
-  min-width:0;
-  -webkit-tap-highlight-color:transparent;
-}
-body :not(input):not(textarea):not(select){
-  -webkit-user-select:none;
-  -moz-user-select:none;
-  -ms-user-select:none;
-  user-select:none;
-  -webkit-touch-callout:none;
-}
-input,textarea,select{
-  -webkit-user-select:text;
-  -moz-user-select:text;
-  -ms-user-select:text;
-  user-select:text;
-  -webkit-touch-callout:default;
-}
-img{
-  -webkit-user-drag:none;
-  user-drag:none;
-  pointer-events:none;
-}
-html,body{
-  max-width:100%;
-  overflow-x:hidden;
-  overflow-y:auto;
-  touch-action:pan-y;
-  margin:0;
-  min-height:100dvh;
-  background:radial-gradient(circle at 50% 0%,#1c1338 0%,#090713 68%);
-  color:var(--text);
-  font-family:"Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif;
-  font-size:13px;
-  line-height:1.55;
-  -webkit-text-size-adjust:100%;
-  -webkit-overflow-scrolling:touch;
-}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body :not(input):not(textarea):not(select){-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+html,body{max-width:100%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 0%,#1c1338 0%,#090713 68%);color:var(--text);font-family:"Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif;font-size:13px;line-height:1.55;-webkit-text-size-adjust:100%;-webkit-overflow-scrolling:touch}
 .panel,.item{background:linear-gradient(155deg,rgba(24,17,46,.97),rgba(14,10,29,.99));border:1px solid rgba(129,140,248,.25);box-shadow:0 12px 26px -14px rgba(79,70,229,.36)}
 .panel{border-radius:18px;padding:16px}
 .item{border-radius:16px;padding:14px;transition:border-color .15s,transform .15s}
@@ -58,21 +24,7 @@ html,body{
 .topbar{background:rgba(12,9,24,.96);backdrop-filter:blur(18px);border-bottom:1px solid rgba(129,140,248,.2);box-shadow:0 8px 28px #0003}
 .topbar-inner{min-height:70px}
 .brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
-.logo-shield{
-  position:relative;
-  width:46px;
-  height:46px;
-  flex:none;
-  display:grid;
-  place-items:center;
-  border-radius:14px;
-  background:linear-gradient(145deg,#4f46e5,#1e1b4b);
-  border:1.5px solid rgba(165,180,252,.55);
-  overflow:hidden;
-  box-shadow:0 5px 16px rgba(99,102,241,.4);
-  font-weight:950;
-  color:#fff;
-}
+.logo-shield{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#4f46e5,#1e1b4b);border:1.5px solid rgba(165,180,252,.55);overflow:hidden;box-shadow:0 5px 16px rgba(99,102,241,.4);font-weight:950;color:#fff}
 .logo-shield img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block}
 .logo-fallback{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:15px;letter-spacing:.05em}
 .brand-name{font-weight:950;letter-spacing:.07em;font-size:14px;line-height:1.25}
@@ -132,14 +84,14 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
       <div>
         <div class="brand-name">SAFEZONE <span>ADMIN 2</span></div>
-        <div id="brandSub" class="brand-sub">CUSTOMERS · STORE · SUPPORT</div>
+        <div id="brandSub" class="brand-sub" data-i18n="brandSub">CUSTOMERS · STORE · SUPPORT</div>
       </div>
     </div>
     <div class="header-actions">
       <button id="langToggle" type="button" class="btn soft">ENG</button>
       <span id="who" class="who-label hidden truncate sm:block"></span>
-      <button id="refresh" class="btn soft hide">Refresh</button>
-      <button id="logout" class="btn red hide">Logout</button>
+      <button id="refresh" class="btn soft hide" data-i18n="refresh">Refresh</button>
+      <button id="logout" class="btn red hide" data-i18n="logout">Logout</button>
     </div>
   </div>
 </header>
@@ -152,13 +104,13 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
         <img data-logo src="12017.png" alt="SafeZone Admin Logo">
       </div>
       <div class="text-[10px] font-black tracking-[.2em] text-indigo-300">SAFEZONE GAME STORE</div>
-      <h1 id="loginTitle" class="text-xl font-black mt-1">Admin 2 Login</h1>
-      <p id="loginDesc" class="text-xs muted mt-1">Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ</p>
+      <h1 id="loginTitle" class="text-xl font-black mt-1" data-i18n="loginTitle">Admin 2 Login</h1>
+      <p id="loginDesc" class="text-xs muted mt-1" data-i18n="loginDesc">Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ</p>
     </div>
     <form id="loginForm" class="space-y-3">
-      <div><label class="block text-[10px] font-bold muted mb-1">Email</label><input id="email" type="email" required placeholder="admin2@safezone.com"></div>
-      <div><label class="block text-[10px] font-bold muted mb-1">Password</label><input id="password" type="password" required placeholder="••••••••"></div>
-      <button id="loginBtn" class="btn primary w-full !min-h-[44px] !text-sm mt-2">Login ဝင်မည်</button>
+      <div><label class="block text-[10px] font-bold muted mb-1" data-i18n="emailLabel">Email</label><input id="email" type="email" required placeholder="admin2@safezone.com"></div>
+      <div><label class="block text-[10px] font-bold muted mb-1" data-i18n="passwordLabel">Password</label><input id="password" type="password" required placeholder="••••••••"></div>
+      <button id="loginBtn" class="btn primary w-full !min-h-[44px] !text-sm mt-2" data-i18n="loginBtn">Login ဝင်မည်</button>
       <p id="loginError" class="text-xs text-rose-400 text-center"></p>
     </form>
   </section>
@@ -166,9 +118,9 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   <section id="app" class="hide space-y-4">
     <div class="welcome-strip">
       <div>
-        <div class="welcome-kicker">STORE OPERATIONS & SUPPORT</div>
-        <h1 id="dashTitle">SafeZone Admin 2 Dashboard</h1>
-        <p id="dashDesc">Customer Management · Chat Support · Content · Display Settings</p>
+        <div class="welcome-kicker" data-i18n="welcomeKicker">STORE OPERATIONS & SUPPORT</div>
+        <h1 id="dashTitle" data-i18n="dashTitle">SafeZone Admin 2 Dashboard</h1>
+        <p id="dashDesc" data-i18n="dashDesc">Customer Management · Chat Support · Content · Display Settings</p>
       </div>
       <div class="live-chip"><i></i><span>LIVE</span></div>
     </div>
@@ -185,17 +137,17 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     <section id="view-chat" class="view grid gap-3 md:grid-cols-3">
       <div class="panel space-y-2">
         <div class="section-heading"><span>💬</span><div><h2 data-i18n="navChat">Customer Chat</h2><p data-i18n="chatHint">Customer တစ်ဦးချင်းစီ ရွေးချယ်ပါ</p></div></div>
-        <input id="chatSearch" placeholder="Customer ရှာရန်...">
+        <input id="chatSearch" data-i18n-ph="chatSearchPh" placeholder="Customer ရှာရန်...">
         <div id="chatUsers" class="max-h-[60vh] space-y-1.5 overflow-y-auto pr-1"></div>
       </div>
       <div class="panel flex min-h-[460px] flex-col md:col-span-2">
         <div class="border-b border-indigo-400/20 pb-3 flex items-center justify-between">
-          <div><b id="chatTitle" class="text-sm">Customer ကိုရွေးပါ</b><div id="chatUid" class="text-[10px] muted"></div></div>
+          <div><b id="chatTitle" class="text-sm" data-i18n="selectCustomer">Customer ကိုရွေးပါ</b><div id="chatUid" class="text-[10px] muted"></div></div>
         </div>
         <div id="chatMessages" class="flex-1 space-y-2 overflow-y-auto py-3 max-h-[55vh]"></div>
         <form id="chatForm" class="flex gap-2 pt-2 border-t border-indigo-400/15">
-          <input id="chatText" placeholder="Customer ထံ စာပြန်ရန်...">
-          <button class="btn primary shrink-0">Send</button>
+          <input id="chatText" data-i18n-ph="chatReplyPh" placeholder="Customer ထံ စာပြန်ရန်...">
+          <button class="btn primary shrink-0" data-i18n="sendBtn">Send</button>
         </form>
       </div>
     </section>
@@ -203,13 +155,13 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     <section id="view-customers" class="view hide space-y-3">
       <div class="panel space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="section-heading"><span>👥</span><div><h2 data-i18n="navUsers">Customer Management</h2><p>Account စာရင်း၊ Status စစ်ဆေးခြင်း၊ Approve/Reject/Ban/Unban</p></div></div>
-          <input id="userSearch" class="max-w-xs" placeholder="Name / Email / UID ရှာရန်">
+          <div class="section-heading"><span>👥</span><div><h2 data-i18n="navUsers">Customer Management</h2><p data-i18n="usersHint">Account စာရင်း၊ Status စစ်ဆေးခြင်း၊ Approve/Reject/Ban/Unban</p></div></div>
+          <input id="userSearch" class="max-w-xs" data-i18n-ph="userSearchPh" placeholder="Name / Email / UID ရှာရန်">
         </div>
         <div id="users" class="grid gap-2.5 md:grid-cols-2"></div>
       </div>
       <div class="panel space-y-3">
-        <div class="section-heading"><span>📋</span><div><h3>Account Requests</h3><p>Account အသစ် / ပြင်ဆင်မှု တောင်းဆိုချက်များ</p></div></div>
+        <div class="section-heading"><span>📋</span><div><h3 data-i18n="reqTitle">Account Requests</h3><p data-i18n="reqHint">Account အသစ် / ပြင်ဆင်မှု တောင်းဆိုချက်များ</p></div></div>
         <div id="requests" class="space-y-2"></div>
       </div>
     </section>
@@ -217,16 +169,16 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     <section id="view-packages" class="view hide space-y-3">
       <div class="panel">
         <div class="section-heading"><span>🎮</span><div><h2 data-i18n="navPackages">Game Package Management</h2><p id="syncInfo">Google Sheet Price Sync</p></div></div>
-        <p class="mt-2 text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-xl p-2.5">
+        <p class="mt-2 text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-xl p-2.5" data-i18n="priceNote">
           Selling Price ကို Google Sheet မှသာ ပြင်ဆင်နိုင်ပါသည်။ Admin 2 မှ ဈေးနှုန်း တိုက်ရိုက်ပြောင်းလဲ၍ မရပါ။ Package ပုံနှင့် Active/Pause ကိုသာ ပြင်ဆင်နိုင်ပါသည်။
         </p>
       </div>
       <div class="panel space-y-2">
-        <h3 class="font-black text-sm">Games (MLBB / PUBG)</h3>
+        <h3 class="font-black text-sm" data-i18n="gamesHeading">Games (MLBB / PUBG)</h3>
         <div id="games" class="grid gap-2.5 sm:grid-cols-2"></div>
       </div>
       <div class="panel space-y-2">
-        <h3 class="font-black text-sm">Package List (Price Read-only)</h3>
+        <h3 class="font-black text-sm" data-i18n="pkgHeading">Package List (Price Read-only)</h3>
         <div id="packages" class="grid gap-2.5 md:grid-cols-2"></div>
       </div>
     </section>
@@ -234,37 +186,37 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     <section id="view-content" class="view hide space-y-3">
       <div class="panel space-y-2">
         <div class="flex items-center justify-between">
-          <div class="section-heading"><span>📢</span><div><h2>Home Page Marquee</h2><p>ပြေးစာတန်း စာသားပြင်ဆင်ရန်</p></div></div>
-          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="marqueeActive" type="checkbox" class="!w-auto"> Active</label>
+          <div class="section-heading"><span>📢</span><div><h2 data-i18n="marqueeTitle">Home Page Marquee</h2><p data-i18n="marqueeHint">ပြေးစာတန်း စာသားပြင်ဆင်ရန်</p></div></div>
+          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="marqueeActive" type="checkbox" class="!w-auto"> <span data-i18n="activeLabel">Active</span></label>
         </div>
-        <input id="marqueeText" placeholder="ပြေးစာတန်း စာသား">
-        <button id="saveMarquee" class="btn primary">Save Marquee</button>
+        <input id="marqueeText" data-i18n-ph="marqueePh" placeholder="ပြေးစာတန်း စာသား">
+        <button id="saveMarquee" class="btn primary" data-i18n="saveMarquee">Save Marquee</button>
       </div>
 
       <div class="panel space-y-3">
-        <div class="section-heading"><span>🖼️</span><div><h2>Banner Slides</h2><p>Banner အသစ်တင်ခြင်း၊ ဖွင့်/ပိတ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
+        <div class="section-heading"><span>🖼️</span><div><h2 data-i18n="bannerTitleHead">Banner Slides</h2><p data-i18n="bannerHint">Banner အသစ်တင်ခြင်း၊ ဖွင့်/ပိတ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
         <form id="bannerForm" class="grid gap-2 sm:grid-cols-2">
-          <input id="bannerTitle" placeholder="Banner Title">
-          <input id="bannerSubtitle" placeholder="Subtitle">
-          <input id="bannerUrl" placeholder="HTTPS Image URL (optional)">
-          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> Clean image (no text overlay)</label>
-          <button class="btn primary sm:col-span-2">Add Banner</button>
+          <input id="bannerTitle" data-i18n-ph="bannerTitlePh" placeholder="Banner Title">
+          <input id="bannerSubtitle" data-i18n-ph="bannerSubPh" placeholder="Subtitle">
+          <input id="bannerUrl" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (optional)">
+          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> <span data-i18n="cleanImg">Clean image (no text overlay)</span></label>
+          <button class="btn primary sm:col-span-2" data-i18n="addBanner">Add Banner</button>
         </form>
         <div id="banners" class="grid gap-2 sm:grid-cols-2"></div>
       </div>
 
       <div class="panel space-y-3">
-        <div class="section-heading"><span>🎁</span><div><h2>Giveaway / Promotion Posts</h2><p>Post တင်ခြင်း၊ Pin လုပ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
+        <div class="section-heading"><span>🎁</span><div><h2 data-i18n="promoTitleHead">Giveaway / Promotion Posts</h2><p data-i18n="promoHint">Post တင်ခြင်း၊ Pin လုပ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
         <form id="promoForm" class="space-y-2">
-          <input id="promoTitle" placeholder="Post title" required>
-          <input id="promoImage" placeholder="HTTPS Image URL (optional)">
-          <textarea id="promoDesc" rows="2" placeholder="Description"></textarea>
+          <input id="promoTitle" data-i18n-ph="postTitlePh" placeholder="Post title" required>
+          <input id="promoImage" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (optional)">
+          <textarea id="promoDesc" rows="2" data-i18n-ph="descPh" placeholder="Description"></textarea>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex gap-4">
-              <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="promoActive" type="checkbox" checked class="!w-auto"> Run now</label>
-              <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="promoPinned" type="checkbox" class="!w-auto"> Pin post</label>
+              <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="promoActive" type="checkbox" checked class="!w-auto"> <span data-i18n="runNow">Run now</span></label>
+              <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="promoPinned" type="checkbox" class="!w-auto"> <span data-i18n="pinPost">Pin post</span></label>
             </div>
-            <button class="btn primary">Add Post</button>
+            <button class="btn primary" data-i18n="addPost">Add Post</button>
           </div>
         </form>
         <div id="promos" class="grid gap-2 sm:grid-cols-2"></div>
@@ -272,27 +224,27 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
 
       <div class="panel space-y-2">
         <div class="flex items-center justify-between">
-          <div class="section-heading"><span>📜</span><div><h2>Store Rules & Information</h2><p>ဆိုင်စည်းကမ်းနှင့် အချက်အလက်များ</p></div></div>
-          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="rulesActive" type="checkbox" class="!w-auto"> Active</label>
+          <div class="section-heading"><span>📜</span><div><h2 data-i18n="rulesTitleHead">Store Rules & Information</h2><p data-i18n="rulesHint">ဆိုင်စည်းကမ်းနှင့် အချက်အလက်များ</p></div></div>
+          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="rulesActive" type="checkbox" class="!w-auto"> <span data-i18n="activeLabel">Active</span></label>
         </div>
-        <input id="rulesTitle" placeholder="Rules title">
-        <textarea id="rulesDesc" rows="3" placeholder="Rules / Store info"></textarea>
-        <button id="saveRules" class="btn primary">Save Rules</button>
+        <input id="rulesTitle" data-i18n-ph="rulesTitlePh" placeholder="Rules title">
+        <textarea id="rulesDesc" rows="3" data-i18n-ph="rulesDescPh" placeholder="Rules / Store info"></textarea>
+        <button id="saveRules" class="btn primary" data-i18n="saveRules">Save Rules</button>
       </div>
     </section>
 
     <section id="view-alerts" class="view hide space-y-3">
       <div class="panel space-y-3">
-        <div class="section-heading"><span>🔔</span><div><h2 data-i18n="navAlerts">Customer Notifications</h2><p>Announcement, Promotion, Warning Notification ပို့ရန်</p></div></div>
+        <div class="section-heading"><span>🔔</span><div><h2 data-i18n="navAlerts">Customer Notifications</h2><p data-i18n="alertsHint">Announcement, Promotion, Warning Notification ပို့ရန်</p></div></div>
         <form id="alertForm" class="space-y-2">
-          <input id="alertTitle" placeholder="ခေါင်းစဉ် (Alert title)" required>
-          <textarea id="alertBody" rows="3" placeholder="အကြောင်းအရာ (Alert message)" required></textarea>
+          <input id="alertTitle" data-i18n-ph="alertTitlePh" placeholder="ခေါင်းစဉ် (Alert title)" required>
+          <textarea id="alertBody" rows="3" data-i18n-ph="alertBodyPh" placeholder="အကြောင်းအရာ (Alert message)" required></textarea>
           <select id="alertType">
-            <option value="info">Announcement / Info</option>
-            <option value="promo">Promotion Notification</option>
-            <option value="warning">Warning Notification</option>
+            <option value="info" data-i18n-opt="typeInfo">Announcement / Info</option>
+            <option value="promo" data-i18n-opt="typePromo">Promotion Notification</option>
+            <option value="warning" data-i18n-opt="typeWarn">Warning Notification</option>
           </select>
-          <button class="btn primary w-full">Send Notification to Customers</button>
+          <button class="btn primary w-full" data-i18n="sendAlert">Send Notification to Customers</button>
         </form>
         <div id="alerts" class="space-y-2 pt-2"></div>
       </div>
@@ -301,52 +253,52 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     <section id="view-ops" class="view hide space-y-3">
       <div class="panel space-y-2">
         <div class="flex items-center justify-between">
-          <div class="section-heading"><span>🛠️</span><div><h2>Store Open / Close & Maintenance</h2><p>Maintenance Mode ဖွင့်/ပိတ်ရန်</p></div></div>
-          <label class="flex items-center gap-2 text-xs text-amber-300 cursor-pointer"><input id="maintActive" type="checkbox" class="!w-auto"> Close Store (Stop Sales)</label>
+          <div class="section-heading"><span>🛠️</span><div><h2 data-i18n="maintTitle">Store Open / Close & Maintenance</h2><p data-i18n="maintHint">Maintenance Mode ဖွင့်/ပိတ်ရန်</p></div></div>
+          <label class="flex items-center gap-2 text-xs text-amber-300 cursor-pointer"><input id="maintActive" type="checkbox" class="!w-auto"> <span data-i18n="closeStore">Close Store (Stop Sales)</span></label>
         </div>
-        <textarea id="maintMessage" rows="2" placeholder="Maintenance message (e.g. ခေတ္တပြုပြင်နေပါသည်)"></textarea>
-        <button id="saveMaint" class="btn amber">Save Store Status</button>
+        <textarea id="maintMessage" rows="2" data-i18n-ph="maintPh" placeholder="Maintenance message (e.g. ခေတ္တပြုပြင်နေပါသည်)"></textarea>
+        <button id="saveMaint" class="btn amber" data-i18n="saveMaint">Save Store Status</button>
       </div>
 
       <div class="panel space-y-3">
-        <div class="section-heading"><span>🚫</span><div><h2>Out of Stock Packages</h2><p>MLBB / PUBG Package များ Out of Stock သတ်မှတ်ရန်</p></div></div>
+        <div class="section-heading"><span>🚫</span><div><h2 data-i18n="oosTitle">Out of Stock Packages</h2><p data-i18n="oosHint">MLBB / PUBG Package များ Out of Stock သတ်မှတ်ရန်</p></div></div>
         <form id="oosForm" class="grid gap-2 sm:grid-cols-3">
           <select id="oosGame"><option>MLBB</option><option>PUBG</option></select>
-          <input id="oosName" placeholder="Package name" required>
-          <button class="btn red">Mark Out of Stock</button>
+          <input id="oosName" data-i18n-ph="oosPh" placeholder="Package name" required>
+          <button class="btn red" data-i18n="markOos">Mark Out of Stock</button>
         </form>
         <div id="oos" class="space-y-2"></div>
       </div>
 
       <div class="panel space-y-2">
-        <div class="section-heading"><span>🔗</span><div><h2>Customer Support Links</h2><p>Telegram, Viber, Facebook, TikTok လင့်ခ်များ</p></div></div>
+        <div class="section-heading"><span>🔗</span><div><h2 data-i18n="contactsTitle">Customer Support Links</h2><p data-i18n="contactsHint">Telegram, Viber, Facebook, TikTok လင့်ခ်များ</p></div></div>
         <input id="tgChannel" placeholder="Telegram Channel URL (https://...)">
         <input id="tgAdmin" placeholder="Telegram Admin URL (https://...)">
-        <input id="viber" placeholder="Viber number">
+        <input id="viber" data-i18n-ph="viberPh" placeholder="Viber number">
         <input id="facebook" placeholder="Facebook URL (https://...)">
         <input id="tiktok" placeholder="TikTok URL (https://...)">
-        <button id="saveContacts" class="btn primary w-full mt-1">Save Support Links</button>
+        <button id="saveContacts" class="btn primary w-full mt-1" data-i18n="saveContacts">Save Support Links</button>
       </div>
     </section>
 
     <section id="view-payments" class="view hide space-y-3">
       <div class="panel space-y-3">
-        <div class="section-heading"><span>💳</span><div><h2>Payment Method Display</h2><p>KPay / WavePay ပြသ/ဖျောက်ခြင်း၊ QR နှင့် Logo တင်ခြင်း</p></div></div>
-        <p class="text-[11px] text-cyan-300 bg-cyan-950/30 border border-cyan-500/30 rounded-xl p-2">
+        <div class="section-heading"><span>💳</span><div><h2 data-i18n="payTitle">Payment Method Display</h2><p data-i18n="payHint">KPay / WavePay ပြသ/ဖျောက်ခြင်း၊ QR နှင့် Logo တင်ခြင်း</p></div></div>
+        <p class="text-[11px] text-cyan-300 bg-cyan-950/30 border border-cyan-500/30 rounded-xl p-2" data-i18n="payNote">
           ဤအပိုင်းသည် Customer App တွင် ပြသရန် Display အတွက်သာ ဖြစ်သည်။ ငွေလွှဲစစ်ဆေးခြင်း၊ Wallet Balance ပြင်ခြင်း၊ ငွေထုတ်ခြင်း မပါဝင်ပါ။
         </p>
         <form id="paymentForm" class="space-y-2">
           <select id="payMethod"><option value="KPAY">KPay</option><option value="WAVEPAY">WavePay</option></select>
-          <input id="payName" placeholder="Display Account name">
-          <input id="payNumber" placeholder="Display Account number">
-          <input id="payQr" placeholder="QR Image URL (optional)">
-          <input id="payLogo" placeholder="Logo Image URL (optional)">
-          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="payActive" type="checkbox" checked class="!w-auto"> Show / Active in Customer App</label>
+          <input id="payName" data-i18n-ph="payNamePh" placeholder="Display Account name">
+          <input id="payNumber" data-i18n-ph="payNumPh" placeholder="Display Account number">
+          <input id="payQr" data-i18n-ph="qrUrlPh" placeholder="QR Image URL (optional)">
+          <input id="payLogo" data-i18n-ph="logoUrlPh" placeholder="Logo Image URL (optional)">
+          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="payActive" type="checkbox" checked class="!w-auto"> <span data-i18n="showInApp">Show / Active in Customer App</span></label>
           <div class="grid gap-2 sm:grid-cols-2">
-            <label class="block text-[10px] muted">Upload QR image<input id="payQrFile" type="file" accept="image/png,image/jpeg,image/webp" class="mt-1"></label>
-            <label class="block text-[10px] muted">Upload payment logo<input id="payLogoFile" type="file" accept="image/png,image/jpeg,image/webp" class="mt-1"></label>
+            <label class="block text-[10px] muted"><span data-i18n="uploadQr">Upload QR image</span><input id="payQrFile" type="file" accept="image/png,image/jpeg,image/webp" class="mt-1"></label>
+            <label class="block text-[10px] muted"><span data-i18n="uploadLogo">Upload payment logo</span><input id="payLogoFile" type="file" accept="image/png,image/jpeg,image/webp" class="mt-1"></label>
           </div>
-          <button class="btn primary w-full">Save Payment Display</button>
+          <button class="btn primary w-full" data-i18n="savePay">Save Payment Display</button>
         </form>
         <div id="payments" class="space-y-2 pt-2"></div>
       </div>
@@ -378,49 +330,161 @@ const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promo
 
 const I18N={
   my:{
-    toggle:'ENG',
+    toggle:'ENG',refresh:'Refresh',logout:'Logout',
     brandSub:'CUSTOMERS · STORE · SUPPORT',
-    loginTitle:'Admin 2 Login',
-    loginDesc:'Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ',
-    loginBtn:'Login ဝင်မည်',
-    dashTitle:'SafeZone Admin 2 Dashboard',
-    dashDesc:'Customer Management · Chat Support · Content · Display Settings',
+    loginTitle:'Admin 2 Login',loginDesc:'Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ',
+    emailLabel:'Email',passwordLabel:'Password',loginBtn:'Login ဝင်မည်',
+    welcomeKicker:'STORE OPERATIONS & SUPPORT',
+    dashTitle:'SafeZone Admin 2 Dashboard',dashDesc:'Customer Management · Chat Support · Content · Display Settings',
     statUsers:'Customers',statActive:'Active',statBanned:'Banned',statRequests:'Requests',statChats:'Chat Threads',statStore:'Store Status',
-    navChat:'Customer Chat',chatHint:'Customer တစ်ဦးချင်းစီ ရွေးချယ်ပါ',
-    navUsers:'Customer Management',navPackages:'Game Package Management',navAlerts:'Customer Notifications',
+    open:'OPEN',closed:'CLOSED',
+    navChat:'Customer Chat',chatHint:'Customer တစ်ဦးချင်းစီ ရွေးချယ်ပါ',chatSearchPh:'Customer ရှာရန်...',
+    selectCustomer:'Customer ကိုရွေးပါ',chatReplyPh:'Customer ထံ စာပြန်ရန်...',sendBtn:'Send',noMessages:'စာတိုမရှိသေးပါ။',
+    navUsers:'Customer Management',usersHint:'Account စာရင်း၊ Status စစ်ဆေးခြင်း၊ Approve/Reject/Ban/Unban',
+    userSearchPh:'Name / Email / UID ရှာရန်',noCustomers:'Customer မတွေ့ပါ။',
+    reqTitle:'Account Requests',reqHint:'Account အသစ် / ပြင်ဆင်မှု တောင်းဆိုချက်များ',noRequests:'Request မရှိပါ။',
+    approve:'Approve',reject:'Reject',ban:'Ban',unban:'Unban',
+    navPackages:'Game Package Management',
+    syncWaiting:'Google Sheet price sync: waiting',syncLast:'Last Google Sheet sync: ',
+    priceNote:'Selling Price ကို Google Sheet မှသာ ပြင်ဆင်နိုင်ပါသည်။ Admin 2 မှ ဈေးနှုန်း တိုက်ရိုက်ပြောင်းလဲ၍ မရပါ။ Package ပုံနှင့် Active/Pause ကိုသာ ပြင်ဆင်နိုင်ပါသည်။',
+    gamesHeading:'Games (MLBB / PUBG)',pkgHeading:'Package List (Price Read-only)',noPackages:'Package မရှိပါ။',
+    active:'Active',paused:'Paused',sellingPrice:'Selling Price: ',readOnly:'(Google Sheet · Read-only)',
+    uploadImage:'Upload Image',logoBtn:'Logo',
+    marqueeTitle:'Home Page Marquee',marqueeHint:'ပြေးစာတန်း စာသားပြင်ဆင်ရန်',activeLabel:'Active',marqueePh:'ပြေးစာတန်း စာသား',saveMarquee:'Save Marquee',
+    bannerTitleHead:'Banner Slides',bannerHint:'Banner အသစ်တင်ခြင်း၊ ဖွင့်/ပိတ်ခြင်း၊ ဖျက်ခြင်း',
+    bannerTitlePh:'Banner Title',bannerSubPh:'Subtitle',httpsUrlPh:'HTTPS Image URL (optional)',
+    cleanImg:'Clean image (no text overlay)',addBanner:'Add Banner',noBanners:'Banner မရှိပါ။',showBtn:'Show',deleteBtn:'Delete',
+    promoTitleHead:'Giveaway / Promotion Posts',promoHint:'Post တင်ခြင်း၊ Pin လုပ်ခြင်း၊ ဖျက်ခြင်း',
+    postTitlePh:'Post title',descPh:'Description',runNow:'Run now',pinPost:'Pin post',addPost:'Add Post',noPosts:'Post မရှိပါ။',pinBtn:'Pin',unpinBtn:'Unpin',
+    rulesTitleHead:'Store Rules & Information',rulesHint:'ဆိုင်စည်းကမ်းနှင့် အချက်အလက်များ',rulesTitlePh:'Rules title',rulesDescPh:'Rules / Store info',saveRules:'Save Rules',
+    navAlerts:'Customer Notifications',alertsHint:'Announcement, Promotion, Warning Notification ပို့ရန်',
+    alertTitlePh:'ခေါင်းစဉ် (Alert title)',alertBodyPh:'အကြောင်းအရာ (Alert message)',
+    typeInfo:'Announcement / Info',typePromo:'Promotion Notification',typeWarn:'Warning Notification',
+    sendAlert:'Send Notification to Customers',noAlerts:'Notification မရှိသေးပါ။',
+    maintTitle:'Store Open / Close & Maintenance',maintHint:'Maintenance Mode ဖွင့်/ပိတ်ရန်',
+    closeStore:'Close Store (Stop Sales)',maintPh:'Maintenance message (e.g. ခေတ္တပြုပြင်နေပါသည်)',saveMaint:'Save Store Status',
+    oosTitle:'Out of Stock Packages',oosHint:'MLBB / PUBG Package များ Out of Stock သတ်မှတ်ရန်',
+    oosPh:'Package name',markOos:'Mark Out of Stock',noOos:'Out of Stock မရှိပါ။',restockBtn:'Restock',
+    contactsTitle:'Customer Support Links',contactsHint:'Telegram, Viber, Facebook, TikTok လင့်ခ်များ',viberPh:'Viber number',saveContacts:'Save Support Links',
+    payTitle:'Payment Method Display',payHint:'KPay / WavePay ပြသ/ဖျောက်ခြင်း၊ QR နှင့် Logo တင်ခြင်း',
+    payNote:'ဤအပိုင်းသည် Customer App တွင် ပြသရန် Display အတွက်သာ ဖြစ်သည်။ ငွေလွှဲစစ်ဆေးခြင်း၊ Wallet Balance ပြင်ခြင်း၊ ငွေထုတ်ခြင်း မပါဝင်ပါ။',
+    payNamePh:'Display Account name',payNumPh:'Display Account number',qrUrlPh:'QR Image URL (optional)',logoUrlPh:'Logo Image URL (optional)',
+    showInApp:'Show / Active in Customer App',uploadQr:'Upload QR image',uploadLogo:'Upload payment logo',
+    savePay:'Save Payment Display',noPayments:'Payment method မရှိပါ။',editBtn:'Edit',
     tabChat:'Chat',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',
-    backToast:'ထွက်ရန် Back ခလုတ်ကို နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ'
+    backToast:'ထွက်ရန် Back ခလုတ်ကို နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ',
+    permErr:'Admin 2 ခွင့်ပြုချက်မရှိပါ',
+    refreshed:'Refreshed',
+    custUpdated:'Customer status updated',
+    reqUpdated:'Request updated',
+    chooseImg:'ပုံဖိုင်ရွေးပါ',
+    chooseLogo:'Logo ပုံရွေးပါ',
+    pkgUploaded:'Package image uploaded',
+    gameUploaded:'Game logo uploaded',
+    bannerDeleted:'Banner deleted',
+    promoPinned:'Post pinned',
+    promoUnpinned:'Post unpinned',
+    promoDeleted:'Post deleted',
+    alertDeleted:'Notification deleted',
+    restocked:'Package restocked',
+    payVisUpdated:'Payment visibility updated',
+    loadedEdit:' loaded for editing',
+    selectCustToast:'Customer ကိုရွေးပါ',
+    marqueeSaved:'Marquee saved',
+    rulesSaved:'Rules saved',
+    bannerAdded:'Banner added',
+    promoAdded:'Post added',
+    alertSent:'Notification sent',
+    maintSaved:'Store status saved',
+    contactsSaved:'Support links saved',
+    oosMarked:'Marked out of stock',
+    paySaved:'Payment display saved',
+    httpsErr:'HTTPS URL ထည့်ပါ',
+    fileErr:'PNG/JPG/WEBP 10MB အောက်သာ တင်နိုင်ပါသည်'
   },
   en:{
-    toggle:'MYN',
+    toggle:'MYN',refresh:'Refresh',logout:'Logout',
     brandSub:'CUSTOMERS · STORE · SUPPORT',
-    loginTitle:'Admin 2 Login',
-    loginDesc:'Sign in with an Admin 2 or Super Admin account',
-    loginBtn:'Sign In',
-    dashTitle:'SafeZone Admin 2 Dashboard',
-    dashDesc:'Customer Management · Chat Support · Content · Display Settings',
+    loginTitle:'Admin 2 Login',loginDesc:'Sign in with an Admin 2 or Super Admin account',
+    emailLabel:'Email',passwordLabel:'Password',loginBtn:'Sign In',
+    welcomeKicker:'STORE OPERATIONS & SUPPORT',
+    dashTitle:'SafeZone Admin 2 Dashboard',dashDesc:'Customer Management · Chat Support · Content · Display Settings',
     statUsers:'Customers',statActive:'Active',statBanned:'Banned',statRequests:'Requests',statChats:'Threads',statStore:'Store',
-    navChat:'Customer Chat',chatHint:'Select a customer to view messages',
-    navUsers:'Customer Management',navPackages:'Game Package Management',navAlerts:'Customer Notifications',
+    open:'OPEN',closed:'CLOSED',
+    navChat:'Customer Chat',chatHint:'Select a customer to view messages',chatSearchPh:'Search customer...',
+    selectCustomer:'Select a customer',chatReplyPh:'Reply to customer...',sendBtn:'Send',noMessages:'No messages yet.',
+    navUsers:'Customer Management',usersHint:'Account list, status check, approve/reject/ban/unban',
+    userSearchPh:'Search Name / Email / UID',noCustomers:'No customers found.',
+    reqTitle:'Account Requests',reqHint:'New account or update requests',noRequests:'No requests.',
+    approve:'Approve',reject:'Reject',ban:'Ban',unban:'Unban',
+    navPackages:'Game Package Management',
+    syncWaiting:'Google Sheet price sync: waiting',syncLast:'Last Google Sheet sync: ',
+    priceNote:'Selling Price can only be edited from Google Sheet. Admin 2 cannot edit prices directly; only package images and Active/Pause.',
+    gamesHeading:'Games (MLBB / PUBG)',pkgHeading:'Package List (Price Read-only)',noPackages:'No packages.',
+    active:'Active',paused:'Paused',sellingPrice:'Selling Price: ',readOnly:'(Google Sheet · Read-only)',
+    uploadImage:'Upload Image',logoBtn:'Logo',
+    marqueeTitle:'Home Page Marquee',marqueeHint:'Edit scrolling announcement text',activeLabel:'Active',marqueePh:'Marquee text',saveMarquee:'Save Marquee',
+    bannerTitleHead:'Banner Slides',bannerHint:'Add, toggle, or delete banners',
+    bannerTitlePh:'Banner Title',bannerSubPh:'Subtitle',httpsUrlPh:'HTTPS Image URL (optional)',
+    cleanImg:'Clean image (no text overlay)',addBanner:'Add Banner',noBanners:'No banners.',showBtn:'Show',deleteBtn:'Delete',
+    promoTitleHead:'Giveaway / Promotion Posts',promoHint:'Create, pin, toggle, or delete posts',
+    postTitlePh:'Post title',descPh:'Description',runNow:'Run now',pinPost:'Pin post',addPost:'Add Post',noPosts:'No posts.',pinBtn:'Pin',unpinBtn:'Unpin',
+    rulesTitleHead:'Store Rules & Information',rulesHint:'Store rules and info',rulesTitlePh:'Rules title',rulesDescPh:'Rules / Store info',saveRules:'Save Rules',
+    navAlerts:'Customer Notifications',alertsHint:'Send announcement, promotion, or warning notifications',
+    alertTitlePh:'Alert title',alertBodyPh:'Alert message',
+    typeInfo:'Announcement / Info',typePromo:'Promotion Notification',typeWarn:'Warning Notification',
+    sendAlert:'Send Notification to Customers',noAlerts:'No notifications.',
+    maintTitle:'Store Open / Close & Maintenance',maintHint:'Toggle maintenance mode',
+    closeStore:'Close Store (Stop Sales)',maintPh:'Maintenance message (e.g. Under maintenance)',saveMaint:'Save Store Status',
+    oosTitle:'Out of Stock Packages',oosHint:'Mark MLBB / PUBG packages out of stock',
+    oosPh:'Package name',markOos:'Mark Out of Stock',noOos:'No out-of-stock items.',restockBtn:'Restock',
+    contactsTitle:'Customer Support Links',contactsHint:'Telegram, Viber, Facebook, TikTok links',viberPh:'Viber number',saveContacts:'Save Support Links',
+    payTitle:'Payment Method Display',payHint:'Show/hide KPay / WavePay, upload QR & logo',
+    payNote:'Display only for Customer App. No payment verification, wallet balance edits, or withdrawals.',
+    payNamePh:'Display Account name',payNumPh:'Display Account number',qrUrlPh:'QR Image URL (optional)',logoUrlPh:'Logo Image URL (optional)',
+    showInApp:'Show / Active in Customer App',uploadQr:'Upload QR image',uploadLogo:'Upload payment logo',
+    savePay:'Save Payment Display',noPayments:'No payment methods.',editBtn:'Edit',
     tabChat:'Chat',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',
-    backToast:'Press Back again to exit'
+    backToast:'Press Back again to exit',
+    permErr:'Admin 2 permission required',
+    refreshed:'Refreshed',
+    custUpdated:'Customer status updated',
+    reqUpdated:'Request updated',
+    chooseImg:'Choose an image file',
+    chooseLogo:'Choose a logo file',
+    pkgUploaded:'Package image uploaded',
+    gameUploaded:'Game logo uploaded',
+    bannerDeleted:'Banner deleted',
+    promoPinned:'Post pinned',
+    promoUnpinned:'Post unpinned',
+    promoDeleted:'Post deleted',
+    alertDeleted:'Notification deleted',
+    restocked:'Package restocked',
+    payVisUpdated:'Payment visibility updated',
+    loadedEdit:' loaded for editing',
+    selectCustToast:'Select a customer',
+    marqueeSaved:'Marquee saved',
+    rulesSaved:'Rules saved',
+    bannerAdded:'Banner added',
+    promoAdded:'Post added',
+    alertSent:'Notification sent',
+    maintSaved:'Store status saved',
+    contactsSaved:'Support links saved',
+    oosMarked:'Marked out of stock',
+    paySaved:'Payment display saved',
+    httpsErr:'Use HTTPS URL',
+    fileErr:'PNG/JPG/WEBP under 10MB only'
   }
 };
+const t=k=>(I18N[lang]||I18N.my)[k]??k;
 
 function applyLang(){
-  const t=I18N[lang]||I18N.my;
   document.documentElement.lang=lang==='en'?'en':'my';
-  $('langToggle').textContent=t.toggle;
-  $('brandSub').textContent=t.brandSub;
-  $('loginTitle').textContent=t.loginTitle;
-  $('loginDesc').textContent=t.loginDesc;
-  $('loginBtn').textContent=t.loginBtn;
-  $('dashTitle').textContent=t.dashTitle;
-  $('dashDesc').textContent=t.dashDesc;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k=el.dataset.i18n;
-    if(t[k])el.textContent=t[k];
-  });
+  $('langToggle').textContent=t('toggle');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-opt]').forEach(el=>{el.textContent=t(el.dataset.i18nOpt)});
+  if(user)render();
 }
 $('langToggle').onclick=()=>{lang=lang==='my'?'en':'my';localStorage.setItem('sz_admin2_lang',lang);applyLang()};
 applyLang();
@@ -449,13 +513,8 @@ window.addEventListener('popstate',()=>{
     history.pushState({view:'chat'},'','#chat');
   }else{
     const now=Date.now();
-    if(now-lastBackPress<2000){
-      history.back();
-    }else{
-      lastBackPress=now;
-      history.pushState({view:'chat'},'','#chat');
-      toast((I18N[lang]||I18N.my).backToast);
-    }
+    if(now-lastBackPress<2000){history.back()}
+    else{lastBackPress=now;history.pushState({view:'chat'},'','#chat');toast(t('backToast'))}
   }
 });
 
@@ -465,7 +524,7 @@ async function boot(){
   user=session.user;
   const {data:p,error}=await sb.from('profiles').select('id,role,status,display_name,email').eq('id',user.id).single();
   if(error)throw error;
-  if(!p||!['admin2','super_admin'].includes(p.role)||p.status!=='active'){await sb.auth.signOut();throw Error('Admin 2 permission required')}
+  if(!p||!['admin2','super_admin'].includes(p.role)||p.status!=='active'){await sb.auth.signOut();throw Error(t('permErr'))}
   profile=p;$('who').textContent=p.display_name||p.email;show(true);
   await beat();if(heartbeat)clearInterval(heartbeat);heartbeat=setInterval(beat,30000);
   await load();subscribe()
@@ -506,7 +565,7 @@ function render(){
   $('kBanned').textContent=banned;
   $('kRequests').textContent=S.requests.filter(x=>x.status==='pending').length;
   $('kChats').textContent=new Set(S.chats.filter(x=>x.sender==='customer').map(x=>x.user_id)).size;
-  $('kMaint').textContent=isMaint?'CLOSED':'OPEN';
+  $('kMaint').textContent=isMaint?t('closed'):t('open');
   $('kMaint').className='stat-value text-sm '+(isMaint?'text-rose-300':'text-emerald-300');
   renderCustomers();renderChat();renderPackages();renderGames();renderContent();renderAlerts();renderOps();renderPayments()
 }
@@ -515,22 +574,19 @@ function renderCustomers(){
   const q=$('userSearch').value.toLowerCase();
   $('users').innerHTML=S.customers.filter(u=>[u.id,u.email,u.display_name,u.status].join(' ').toLowerCase().includes(q)).map(u=>`
     <div class="item space-y-2">
-      <div class="flex justify-between items-start gap-2">
-        <b>${esc(u.display_name||u.email||u.id)}</b>
-        <span class="pill status-${esc(u.status)}">${esc(u.status)}</span>
-      </div>
+      <div class="flex justify-between items-start gap-2"><b>${esc(u.display_name||u.email||u.id)}</b><span class="pill status-${esc(u.status)}">${esc(u.status)}</span></div>
       <div class="break-all text-[10px] muted">${esc(u.email)} · ${esc(u.id)}</div>
       <div class="flex flex-wrap gap-2">
-        ${u.status==='pending'?`<button class="btn green" data-customer="active" data-id="${esc(u.id)}">Approve</button><button class="btn red" data-customer="rejected" data-id="${esc(u.id)}">Reject</button>`:''}
-        ${['active','banned'].includes(u.status)?`<button class="btn ${u.status==='active'?'red':'green'}" data-customer="${u.status==='active'?'banned':'active'}" data-id="${esc(u.id)}">${u.status==='active'?'Ban':'Unban'}</button>`:''}
+        ${u.status==='pending'?`<button class="btn green" data-customer="active" data-id="${esc(u.id)}">${t('approve')}</button><button class="btn red" data-customer="rejected" data-id="${esc(u.id)}">${t('reject')}</button>`:''}
+        ${['active','banned'].includes(u.status)?`<button class="btn ${u.status==='active'?'red':'green'}" data-customer="${u.status==='active'?'banned':'active'}" data-id="${esc(u.id)}">${u.status==='active'?t('ban'):t('unban')}</button>`:''}
       </div>
-    </div>`).join('')||'<p class="muted">No customers found.</p>';
+    </div>`).join('')||`<p class="muted">${t('noCustomers')}</p>`;
   $('requests').innerHTML=S.requests.map(r=>`
     <div class="item text-xs space-y-1.5">
       <div class="flex justify-between gap-2"><b>${esc(r.type)} · ${esc(r.user_name)}</b><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div>
       <p class="muted">${esc(r.detail)}</p>
-      ${r.status==='pending'?`<div class="flex gap-2 pt-1"><button class="btn green" data-request="approved" data-id="${esc(r.id)}">Approve</button><button class="btn red" data-request="rejected" data-id="${esc(r.id)}">Reject</button></div>`:''}
-    </div>`).join('')||'<p class="muted">No requests.</p>'
+      ${r.status==='pending'?`<div class="flex gap-2 pt-1"><button class="btn green" data-request="approved" data-id="${esc(r.id)}">${t('approve')}</button><button class="btn red" data-request="rejected" data-id="${esc(r.id)}">${t('reject')}</button></div>`:''}
+    </div>`).join('')||`<p class="muted">${t('noRequests')}</p>`
 }
 
 function renderChat(){
@@ -542,37 +598,32 @@ function renderChat(){
     const hide=q&&!label.toLowerCase().includes(q)?'hide':'';
     return `<button class="item block w-full text-left text-xs ${selectedChat===id?'border-indigo-400 bg-indigo-950/50':''} ${hide}" data-chat="${esc(id)}"><b>${esc(label)}</b></button>`
   }).join('');
-  if(selectedChat)showChat()
+  if(selectedChat)showChat();else $('chatTitle').textContent=t('selectCustomer')
 }
 
 function showChat(){
   const c=S.customers.find(x=>x.id===selectedChat);
-  $('chatTitle').textContent=c?.display_name||c?.email||'Customer';
+  $('chatTitle').textContent=c?.display_name||c?.email||t('selectCustomer');
   $('chatUid').textContent=selectedChat;
   const m=S.chats.filter(x=>x.user_id===selectedChat);
   $('chatMessages').innerHTML=m.map(x=>`
     <div class="rounded-xl p-2.5 text-xs ${x.sender==='customer'?'bg-[#21183d] mr-8':'bg-indigo-900/70 ml-8 border border-indigo-400/25'}">
-      <b>${esc(x.sender)}</b>
-      <p class="mt-0.5">${esc(x.message)}</p>
-      <small class="muted text-[9px]">${fmt(x.created_at)}</small>
-    </div>`).join('')||'<p class="muted text-xs">No messages yet.</p>';
+      <b>${esc(x.sender)}</b><p class="mt-0.5">${esc(x.message)}</p><small class="muted text-[9px]">${fmt(x.created_at)}</small>
+    </div>`).join('')||`<p class="muted text-xs">${t('noMessages')}</p>`;
   $('chatMessages').scrollTop=$('chatMessages').scrollHeight
 }
 
 function renderPackages(){
   $('packages').innerHTML=S.packages.map(p=>`
     <div class="item space-y-2">
-      <div class="flex justify-between gap-2">
-        <b>${esc(p.game_key)} · ${esc(p.server_key||'global')} · ${esc(p.name)}</b>
-        <span class="pill ${p.active?'status-active':'status-paused'}">${p.active?'Active':'Paused'}</span>
-      </div>
-      <div class="text-xs font-bold text-cyan-300">Selling Price: ${Number(p.price||0).toLocaleString()} Ks <span class="text-[10px] muted font-normal">(Google Sheet · Read-only)</span></div>
+      <div class="flex justify-between gap-2"><b>${esc(p.game_key)} · ${esc(p.server_key||'global')} · ${esc(p.name)}</b><span class="pill ${p.active?'status-active':'status-paused'}">${p.active?t('active'):t('paused')}</span></div>
+      <div class="text-xs font-bold text-cyan-300">${t('sellingPrice')}${Number(p.price||0).toLocaleString()} Ks <span class="text-[10px] muted font-normal">${t('readOnly')}</span></div>
       <div class="flex flex-wrap items-center gap-2">
-        <button class="btn ${p.active?'amber':'green'}" data-pkg-toggle="${esc(p.id)}">${p.active?'Pause':'Active'}</button>
+        <button class="btn ${p.active?'amber':'green'}" data-pkg-toggle="${esc(p.id)}">${p.active?t('paused'):t('active')}</button>
         <input data-pkg-file="${esc(p.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="text-[10px] !w-auto flex-1">
-        <button class="btn soft" data-pkg-upload="${esc(p.id)}">Upload Image</button>
+        <button class="btn soft" data-pkg-upload="${esc(p.id)}">${t('uploadImage')}</button>
       </div>
-    </div>`).join('')||'<p class="muted">No packages.</p>'
+    </div>`).join('')||`<p class="muted">${t('noPackages')}</p>`
 }
 
 function renderGames(){
@@ -582,15 +633,11 @@ function renderGames(){
         <div class="grid h-11 w-11 place-items-center rounded-xl bg-[#090713] overflow-hidden border border-indigo-400/20">
           ${g.image_url?`<img src="${esc(g.image_url)}" class="h-full w-full object-contain">`:`<span class="text-[10px] font-bold">${esc(g.key)}</span>`}
         </div>
-        <div>
-          <b>${esc(g.title)}</b>
-          <div class="text-[10px] muted">${g.active?'Active':'Paused'}</div>
-          <input data-game-file="${esc(g.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="mt-1 text-[10px]">
-        </div>
+        <div><b>${esc(g.title)}</b><div class="text-[10px] muted">${g.active?t('active'):t('paused')}</div><input data-game-file="${esc(g.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="mt-1 text-[10px]"></div>
       </div>
       <div class="flex gap-1.5">
-        <button class="btn ${g.active?'amber':'green'}" data-game-toggle="${esc(g.id)}">${g.active?'Pause':'Active'}</button>
-        <button class="btn soft" data-game-upload="${esc(g.id)}">Logo</button>
+        <button class="btn ${g.active?'amber':'green'}" data-game-toggle="${esc(g.id)}">${g.active?t('paused'):t('active')}</button>
+        <button class="btn soft" data-game-upload="${esc(g.id)}">${t('logoBtn')}</button>
       </div>
     </div>`).join('')
 }
@@ -601,32 +648,29 @@ function renderContent(){
   const r=c.rules||{};$('rulesActive').checked=r.active!==false;$('rulesTitle').value=r.title||'';$('rulesDesc').value=r.description||'';
   $('banners').innerHTML=S.banners.map(b=>`
     <div class="item flex items-center justify-between gap-2 text-xs">
-      <div class="truncate"><b>${esc(b.title||'Banner')}</b> <span class="pill ${b.active?'status-active':'status-paused'}">${b.active?'Active':'Paused'}</span></div>
+      <div class="truncate"><b>${esc(b.title||'Banner')}</b> <span class="pill ${b.active?'status-active':'status-paused'}">${b.active?t('active'):t('paused')}</span></div>
       <div class="flex gap-1.5 shrink-0">
-        <button class="btn soft" data-banner="${esc(b.id)}">${b.active?'Pause':'Show'}</button>
-        <button class="btn red" data-banner-del="${esc(b.id)}">Delete</button>
+        <button class="btn soft" data-banner="${esc(b.id)}">${b.active?t('paused'):t('showBtn')}</button>
+        <button class="btn red" data-banner-del="${esc(b.id)}">${t('deleteBtn')}</button>
       </div>
-    </div>`).join('')||'<p class="muted text-xs">No banners.</p>';
+    </div>`).join('')||`<p class="muted text-xs">${t('noBanners')}</p>`;
   $('promos').innerHTML=S.promos.map(p=>`
     <div class="item space-y-2 text-xs">
-      <div class="flex justify-between gap-2">
-        <b>${p.pinned?'📌 ':''}${esc(p.title)}</b>
-        <span class="pill ${p.active?'status-active':'status-paused'}">${p.active?'Active':'Paused'}</span>
-      </div>
+      <div class="flex justify-between gap-2"><b>${p.pinned?'📌 ':''}${esc(p.title)}</b><span class="pill ${p.active?'status-active':'status-paused'}">${p.active?t('active'):t('paused')}</span></div>
       <div class="flex flex-wrap gap-1.5">
-        <button class="btn soft" data-promo-pin="${esc(p.id)}">${p.pinned?'Unpin':'Pin'}</button>
-        <button class="btn ${p.active?'amber':'green'}" data-promo="${esc(p.id)}">${p.active?'Pause':'Active'}</button>
-        <button class="btn red" data-promo-del="${esc(p.id)}">Delete</button>
+        <button class="btn soft" data-promo-pin="${esc(p.id)}">${p.pinned?t('unpinBtn'):t('pinBtn')}</button>
+        <button class="btn ${p.active?'amber':'green'}" data-promo="${esc(p.id)}">${p.active?t('paused'):t('active')}</button>
+        <button class="btn red" data-promo-del="${esc(p.id)}">${t('deleteBtn')}</button>
       </div>
-    </div>`).join('')||'<p class="muted text-xs">No posts.</p>'
+    </div>`).join('')||`<p class="muted text-xs">${t('noPosts')}</p>`
 }
 
 function renderAlerts(){
   $('alerts').innerHTML=S.alerts.slice(0,30).map(a=>`
     <div class="item flex justify-between items-start gap-2 text-xs">
       <div><b>${esc(a.title)}</b> <span class="pill">${esc(a.type)}</span><p class="muted mt-1">${esc(a.body)}</p><small class="text-[9px] muted">${fmt(a.created_at)}</small></div>
-      <button class="btn red shrink-0" data-alert-del="${esc(a.id)}">Delete</button>
-    </div>`).join('')||'<p class="muted text-xs">No notifications.</p>'
+      <button class="btn red shrink-0" data-alert-del="${esc(a.id)}">${t('deleteBtn')}</button>
+    </div>`).join('')||`<p class="muted text-xs">${t('noAlerts')}</p>`
 }
 
 function renderOps(){
@@ -634,151 +678,71 @@ function renderOps(){
   const m=c.maintenance||{};$('maintActive').checked=!!m.active;$('maintMessage').value=m.message||'';
   const co=c.contacts||{};$('tgChannel').value=co.tgChannel||'';$('tgAdmin').value=co.tgAccount||'';$('viber').value=co.viberNumber||'';$('facebook').value=co.fbPage||'';$('tiktok').value=co.tiktokLink||'';
   const p=S.config.find(x=>x.key==='price_sync')?.value?.synced_at;
-  $('syncInfo').textContent=p?'Last Google Sheet sync: '+fmt(p):'Google Sheet price sync: waiting';
+  $('syncInfo').textContent=p?t('syncLast')+fmt(p):t('syncWaiting');
   $('oos').innerHTML=S.oos.map(x=>`
-    <div class="item flex justify-between items-center gap-2 text-xs">
-      <b>${esc(x.game)} · ${esc(x.package_name)}</b>
-      <button class="btn green" data-restock="${esc(x.id)}">Restock</button>
-    </div>`).join('')||'<p class="muted text-xs">No out-of-stock items.</p>'
+    <div class="item flex justify-between items-center gap-2 text-xs"><b>${esc(x.game)} · ${esc(x.package_name)}</b><button class="btn green" data-restock="${esc(x.id)}">${t('restockBtn')}</button></div>`).join('')||`<p class="muted text-xs">${t('noOos')}</p>`
 }
 
 function renderPayments(){
   $('payments').innerHTML=S.payments.map(x=>`
     <div class="item flex flex-wrap justify-between items-center gap-2 text-xs">
-      <div><b>${esc(x.method)}</b> · ${esc(x.account_name||'—')} · ${esc(x.account_number||'—')} <span class="pill ${x.active?'status-active':'status-paused'}">${x.active?'Active':'Paused'}</span></div>
+      <div><b>${esc(x.method)}</b> · ${esc(x.account_name||'—')} · ${esc(x.account_number||'—')} <span class="pill ${x.active?'status-active':'status-paused'}">${x.active?t('active'):t('paused')}</span></div>
       <div class="flex gap-1.5">
-        <button class="btn ${x.active?'amber':'green'}" data-pay-toggle="${esc(x.method)}">${x.active?'Pause':'Active'}</button>
-        <button class="btn soft" data-pay-edit="${esc(x.method)}">Edit</button>
+        <button class="btn ${x.active?'amber':'green'}" data-pay-toggle="${esc(x.method)}">${x.active?t('paused'):t('active')}</button>
+        <button class="btn soft" data-pay-edit="${esc(x.method)}">${t('editBtn')}</button>
       </div>
-    </div>`).join('')||'<p class="muted text-xs">No payment methods.</p>'
+    </div>`).join('')||`<p class="muted text-xs">${t('noPayments')}</p>`
 }
 
 async function uploadImage(file,prefix){
   if(!file)return null;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024)throw Error('PNG/JPG/WEBP under 10MB only');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024)throw Error(t('fileErr'));
   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
   const path=`${prefix}/${crypto.randomUUID()}.${ext}`;
   const {error}=await sb.storage.from('store-media').upload(path,file,{contentType:file.type,upsert:false});
   if(error)throw error;
   return sb.storage.from('store-media').getPublicUrl(path).data.publicUrl
 }
-
-async function saveConfig(key,value){
-  const {error}=await sb.from('store_config').upsert({key,value,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:'key'});
-  if(error)throw error
-}
+async function saveConfig(key,value){const {error}=await sb.from('store_config').upsert({key,value,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:'key'});if(error)throw error}
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   try{
-    if(b.dataset.customer){
-      const c=S.customers.find(x=>x.id===b.dataset.id);
-      const {error}=await (c.status==='pending'?sb.rpc('admin2_review_customer_approval',{p_user_id:c.id,p_status:b.dataset.customer,p_note:''}):sb.rpc('admin2_set_customer_status',{p_user_id:c.id,p_status:b.dataset.customer}));
-      if(error)throw error;toast('Customer status updated');await load()
-    }else if(b.dataset.request){
-      const {error}=await sb.rpc('admin2_review_account_request',{p_request_id:b.dataset.id,p_status:b.dataset.request,p_note:''});
-      if(error)throw error;toast('Request updated');await load()
-    }else if(b.dataset.chat){
-      selectedChat=b.dataset.chat;renderChat()
-    }else if(b.dataset.pkgToggle){
-      const p=S.packages.find(x=>x.id===b.dataset.pkgToggle);
-      const {error}=await sb.from('game_packages').update({active:!p.active}).eq('id',p.id);
-      if(error)throw error;await load()
-    }else if(b.dataset.pkgUpload){
-      const id=b.dataset.pkgUpload,p=S.packages.find(x=>x.id===id);
-      const f=document.querySelector(`[data-pkg-file="${CSS.escape(id)}"]`)?.files?.[0];
-      if(!f)throw Error('Choose an image file');
-      const image_url=await uploadImage(f,`packages/${p.game_key}/${p.server_key||'global-server'}`);
-      const {error}=await sb.from('game_packages').update({image_url}).eq('id',id);
-      if(error)throw error;toast('Package image uploaded');await load()
-    }else if(b.dataset.gameToggle){
-      const g=S.games.find(x=>x.id===b.dataset.gameToggle);
-      const {error}=await sb.from('games').update({active:!g.active}).eq('id',g.id);
-      if(error)throw error;await load()
-    }else if(b.dataset.gameUpload){
-      const id=b.dataset.gameUpload,g=S.games.find(x=>x.id===id);
-      const f=document.querySelector(`[data-game-file="${CSS.escape(id)}"]`)?.files?.[0];
-      if(!f)throw Error('Choose a logo file');
-      const image_url=await uploadImage(f,`games/${g.key.toLowerCase()}/logo`);
-      const {error}=await sb.from('games').update({image_url}).eq('id',id);
-      if(error)throw error;toast('Game logo uploaded');await load()
-    }else if(b.dataset.banner){
-      const x=S.banners.find(i=>i.id===b.dataset.banner);
-      const {error}=await sb.from('banners').update({active:!x.active}).eq('id',x.id);
-      if(error)throw error;await load()
-    }else if(b.dataset.bannerDel){
-      const {error}=await sb.from('banners').delete().eq('id',b.dataset.bannerDel);
-      if(error)throw error;toast('Banner deleted');await load()
-    }else if(b.dataset.promo){
-      const x=S.promos.find(i=>i.id===b.dataset.promo);
-      const {error}=await sb.from('giveaway_posts').update({active:!x.active}).eq('id',x.id);
-      if(error)throw error;await load()
-    }else if(b.dataset.promoPin){
-      const x=S.promos.find(i=>i.id===b.dataset.promoPin);
-      const {error}=await sb.from('giveaway_posts').update({pinned:!x.pinned}).eq('id',x.id);
-      if(error)throw error;toast(x.pinned?'Post unpinned':'Post pinned');await load()
-    }else if(b.dataset.promoDel){
-      const {error}=await sb.from('giveaway_posts').delete().eq('id',b.dataset.promoDel);
-      if(error)throw error;toast('Post deleted');await load()
-    }else if(b.dataset.alertDel){
-      const {error}=await sb.from('alerts').delete().eq('id',b.dataset.alertDel);
-      if(error)throw error;toast('Notification deleted');await load()
-    }else if(b.dataset.restock){
-      const {error}=await sb.from('out_of_stock_packages').delete().eq('id',b.dataset.restock);
-      if(error)throw error;toast('Package restocked');await load()
-    }else if(b.dataset.payToggle){
-      const p=S.payments.find(x=>x.method===b.dataset.payToggle);
-      const {error}=await sb.from('payment_methods').update({active:!p.active,updated_at:new Date().toISOString()}).eq('method',p.method);
-      if(error)throw error;toast('Payment visibility updated');await load()
-    }else if(b.dataset.payEdit){
-      const p=S.payments.find(x=>x.method===b.dataset.payEdit);
-      $('payMethod').value=p.method;$('payName').value=p.account_name||'';$('payNumber').value=p.account_number||'';
-      $('payQr').value=p.qr_url||'';$('payLogo').value=p.logo_url||'';$('payActive').checked=!!p.active;
-      toast(p.method+' loaded for editing')
-    }
+    if(b.dataset.customer){const c=S.customers.find(x=>x.id===b.dataset.id);const {error}=await (c.status==='pending'?sb.rpc('admin2_review_customer_approval',{p_user_id:c.id,p_status:b.dataset.customer,p_note:''}):sb.rpc('admin2_set_customer_status',{p_user_id:c.id,p_status:b.dataset.customer}));if(error)throw error;toast(t('custUpdated'));await load()}
+    else if(b.dataset.request){const {error}=await sb.rpc('admin2_review_account_request',{p_request_id:b.dataset.id,p_status:b.dataset.request,p_note:''});if(error)throw error;toast(t('reqUpdated'));await load()}
+    else if(b.dataset.chat){selectedChat=b.dataset.chat;renderChat()}
+    else if(b.dataset.pkgToggle){const p=S.packages.find(x=>x.id===b.dataset.pkgToggle);const {error}=await sb.from('game_packages').update({active:!p.active}).eq('id',p.id);if(error)throw error;await load()}
+    else if(b.dataset.pkgUpload){const id=b.dataset.pkgUpload,p=S.packages.find(x=>x.id===id);const f=document.querySelector(`[data-pkg-file="${CSS.escape(id)}"]`)?.files?.[0];if(!f)throw Error(t('chooseImg'));const image_url=await uploadImage(f,`packages/${p.game_key}/${p.server_key||'global-server'}`);const {error}=await sb.from('game_packages').update({image_url}).eq('id',id);if(error)throw error;toast(t('pkgUploaded'));await load()}
+    else if(b.dataset.gameToggle){const g=S.games.find(x=>x.id===b.dataset.gameToggle);const {error}=await sb.from('games').update({active:!g.active}).eq('id',g.id);if(error)throw error;await load()}
+    else if(b.dataset.gameUpload){const id=b.dataset.gameUpload,g=S.games.find(x=>x.id===id);const f=document.querySelector(`[data-game-file="${CSS.escape(id)}"]`)?.files?.[0];if(!f)throw Error(t('chooseLogo'));const image_url=await uploadImage(f,`games/${g.key.toLowerCase()}/logo`);const {error}=await sb.from('games').update({image_url}).eq('id',id);if(error)throw error;toast(t('gameUploaded'));await load()}
+    else if(b.dataset.banner){const x=S.banners.find(i=>i.id===b.dataset.banner);const {error}=await sb.from('banners').update({active:!x.active}).eq('id',x.id);if(error)throw error;await load()}
+    else if(b.dataset.bannerDel){const {error}=await sb.from('banners').delete().eq('id',b.dataset.bannerDel);if(error)throw error;toast(t('bannerDeleted'));await load()}
+    else if(b.dataset.promo){const x=S.promos.find(i=>i.id===b.dataset.promo);const {error}=await sb.from('giveaway_posts').update({active:!x.active}).eq('id',x.id);if(error)throw error;await load()}
+    else if(b.dataset.promoPin){const x=S.promos.find(i=>i.id===b.dataset.promoPin);const {error}=await sb.from('giveaway_posts').update({pinned:!x.pinned}).eq('id',x.id);if(error)throw error;toast(x.pinned?t('promoUnpinned'):t('promoPinned'));await load()}
+    else if(b.dataset.promoDel){const {error}=await sb.from('giveaway_posts').delete().eq('id',b.dataset.promoDel);if(error)throw error;toast(t('promoDeleted'));await load()}
+    else if(b.dataset.alertDel){const {error}=await sb.from('alerts').delete().eq('id',b.dataset.alertDel);if(error)throw error;toast(t('alertDeleted'));await load()}
+    else if(b.dataset.restock){const {error}=await sb.from('out_of_stock_packages').delete().eq('id',b.dataset.restock);if(error)throw error;toast(t('restocked'));await load()}
+    else if(b.dataset.payToggle){const p=S.payments.find(x=>x.method===b.dataset.payToggle);const {error}=await sb.from('payment_methods').update({active:!p.active,updated_at:new Date().toISOString()}).eq('method',p.method);if(error)throw error;toast(t('payVisUpdated'));await load()}
+    else if(b.dataset.payEdit){const p=S.payments.find(x=>x.method===b.dataset.payEdit);$('payMethod').value=p.method;$('payName').value=p.account_name||'';$('payNumber').value=p.account_number||'';$('payQr').value=p.qr_url||'';$('payLogo').value=p.logo_url||'';$('payActive').checked=!!p.active;toast(p.method+t('loadedEdit'))}
   }catch(err){toast(err.message||String(err))}
 });
 
-$('loginForm').onsubmit=async e=>{
-  e.preventDefault();$('loginError').textContent='';
-  const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-  if(error){$('loginError').textContent=error.message;return}
-  try{await boot()}catch(err){$('loginError').textContent=err.message}
-};
-$('refresh').onclick=()=>load().then(()=>toast('Refreshed')).catch(e=>toast(e.message));
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginError').textContent=error.message;return}try{await boot()}catch(err){$('loginError').textContent=err.message}};
+$('refresh').onclick=()=>load().then(()=>toast(t('refreshed'))).catch(e=>toast(e.message));
 $('logout').onclick=async()=>{if(heartbeat)clearInterval(heartbeat);channels.forEach(c=>sb.removeChannel(c));channels=[];await sb.auth.signOut();show(false)};
-document.querySelectorAll('.menu-card').forEach(b=>b.onclick=()=>{
-  switchView(b.dataset.view,true);
-});
+document.querySelectorAll('.menu-card').forEach(b=>b.onclick=()=>switchView(b.dataset.view,true));
 $('userSearch').oninput=renderCustomers;
 $('chatSearch').oninput=renderChat;
-$('chatForm').onsubmit=async e=>{
-  e.preventDefault();if(!selectedChat)return toast('Select a customer');
-  const message=$('chatText').value.trim();if(!message)return;
-  const {error}=await sb.from('chat_messages').insert({user_id:selectedChat,sender:'admin2',sender_id:user.id,message});
-  if(error)return toast(error.message);$('chatText').value='';await load();showChat()
-};
-$('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});toast('Marquee saved');await load()}catch(e){toast(e.message)}};
-$('saveRules').onclick=async()=>{try{await saveConfig('rules',{active:$('rulesActive').checked,title:$('rulesTitle').value.trim(),description:$('rulesDesc').value.trim()});toast('Rules saved');await load()}catch(e){toast(e.message)}};
-$('bannerForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('bannerUrl').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error('Use HTTPS URL');const {error}=await sb.from('banners').insert({title:$('bannerTitle').value.trim(),subtitle:$('bannerSubtitle').value.trim(),image_url:image_url||null,clean_image:$('bannerClean').checked,active:true,created_by:user.id});if(error)throw error;e.target.reset();toast('Banner added');await load()}catch(err){toast(err.message)}};
-$('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('promoImage').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error('Use HTTPS URL');const {error}=await sb.from('giveaway_posts').insert({title:$('promoTitle').value.trim(),image_url:image_url||null,description:$('promoDesc').value.trim(),active:$('promoActive').checked,pinned:$('promoPinned').checked,created_by:user.id});if(error)throw error;e.target.reset();toast('Post added');await load()}catch(err){toast(err.message)}};
-$('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();toast('Notification sent');await load()}catch(err){toast(err.message)}};
-$('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});toast('Store status saved');await load()}catch(e){toast(e.message)}};
-$('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error('Use HTTPS URL');await saveConfig('contacts',value);toast('Support links saved');await load()}catch(e){toast(e.message)}};
-$('oosForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('out_of_stock_packages').insert({game:$('oosGame').value,package_name:$('oosName').value.trim()});if(error)throw error;e.target.reset();toast('Marked out of stock');await load()}catch(err){toast(err.message)}};
-$('paymentForm').onsubmit=async e=>{
-  e.preventDefault();
-  try{
-    const method=$('payMethod').value,old=S.payments.find(x=>x.method===method)||{};
-    let qr_url=$('payQr').value.trim()||old.qr_url||null,logo_url=$('payLogo').value.trim()||old.logo_url||null;
-    const qf=$('payQrFile').files?.[0],lf=$('payLogoFile').files?.[0];
-    if(qf)qr_url=await uploadImage(qf,`payments/${method.toLowerCase()}/qr`);
-    if(lf)logo_url=await uploadImage(lf,`payments/${method.toLowerCase()}/logo`);
-    for(const u of [qr_url,logo_url])if(u&&!/^https:\/\//i.test(u))throw Error('Use HTTPS URL');
-    const {error}=await sb.from('payment_methods').upsert({method,account_name:$('payName').value.trim(),account_number:$('payNumber').value.trim(),qr_url,logo_url,active:$('payActive').checked,updated_at:new Date().toISOString()},{onConflict:'method'});
-    if(error)throw error;e.target.reset();toast('Payment display saved');await load()
-  }catch(err){toast(err.message)}
-};
+$('chatForm').onsubmit=async e=>{e.preventDefault();if(!selectedChat)return toast(t('selectCustToast'));const message=$('chatText').value.trim();if(!message)return;const {error}=await sb.from('chat_messages').insert({user_id:selectedChat,sender:'admin2',sender_id:user.id,message});if(error)return toast(error.message);$('chatText').value='';await load();showChat()};
+$('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
+$('saveRules').onclick=async()=>{try{await saveConfig('rules',{active:$('rulesActive').checked,title:$('rulesTitle').value.trim(),description:$('rulesDesc').value.trim()});toast(t('rulesSaved'));await load()}catch(e){toast(e.message)}};
+$('bannerForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('bannerUrl').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error(t('httpsErr'));const {error}=await sb.from('banners').insert({title:$('bannerTitle').value.trim(),subtitle:$('bannerSubtitle').value.trim(),image_url:image_url||null,clean_image:$('bannerClean').checked,active:true,created_by:user.id});if(error)throw error;e.target.reset();toast(t('bannerAdded'));await load()}catch(err){toast(err.message)}};
+$('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('promoImage').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error(t('httpsErr'));const {error}=await sb.from('giveaway_posts').insert({title:$('promoTitle').value.trim(),image_url:image_url||null,description:$('promoDesc').value.trim(),active:$('promoActive').checked,pinned:$('promoPinned').checked,created_by:user.id});if(error)throw error;e.target.reset();toast(t('promoAdded'));await load()}catch(err){toast(err.message)}};
+$('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();toast(t('alertSent'));await load()}catch(err){toast(err.message)}};
+$('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});toast(t('maintSaved'));await load()}catch(e){toast(e.message)}};
+$('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error(t('httpsErr'));await saveConfig('contacts',value);toast(t('contactsSaved'));await load()}catch(e){toast(e.message)}};
+$('oosForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('out_of_stock_packages').insert({game:$('oosGame').value,package_name:$('oosName').value.trim()});if(error)throw error;e.target.reset();toast(t('oosMarked'));await load()}catch(err){toast(err.message)}};
+$('paymentForm').onsubmit=async e=>{e.preventDefault();try{const method=$('payMethod').value,old=S.payments.find(x=>x.method===method)||{};let qr_url=$('payQr').value.trim()||old.qr_url||null,logo_url=$('payLogo').value.trim()||old.logo_url||null;const qf=$('payQrFile').files?.[0],lf=$('payLogoFile').files?.[0];if(qf)qr_url=await uploadImage(qf,`payments/${method.toLowerCase()}/qr`);if(lf)logo_url=await uploadImage(lf,`payments/${method.toLowerCase()}/logo`);for(const u of [qr_url,logo_url])if(u&&!/^https:\/\//i.test(u))throw Error(t('httpsErr'));const {error}=await sb.from('payment_methods').upsert({method,account_name:$('payName').value.trim(),account_number:$('payNumber').value.trim(),qr_url,logo_url,active:$('payActive').checked,updated_at:new Date().toISOString()},{onConflict:'method'});if(error)throw error;e.target.reset();toast(t('paySaved'));await load()}catch(err){toast(err.message)}};
 sb.auth.onAuthStateChange(e=>{if(e==='SIGNED_OUT')show(false)});
 boot().catch(e=>{$('loginError').textContent=e.message});
 </script>
