@@ -14,6 +14,8 @@
   box-sizing:border-box;
   min-width:0;
   -webkit-tap-highlight-color:transparent;
+}
+body :not(input):not(textarea):not(select){
   -webkit-user-select:none;
   -moz-user-select:none;
   -ms-user-select:none;
@@ -35,6 +37,8 @@ img{
 html,body{
   max-width:100%;
   overflow-x:hidden;
+  overflow-y:auto;
+  touch-action:pan-y;
   margin:0;
   min-height:100dvh;
   background:radial-gradient(circle at 50% 0%,#1c1338 0%,#090713 68%);
@@ -43,7 +47,7 @@ html,body{
   font-size:13px;
   line-height:1.55;
   -webkit-text-size-adjust:100%;
-  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
 }
 .panel,.item{background:linear-gradient(155deg,rgba(24,17,46,.97),rgba(14,10,29,.99));border:1px solid rgba(129,140,248,.25);box-shadow:0 12px 26px -14px rgba(79,70,229,.36)}
 .panel{border-radius:18px;padding:16px}
@@ -55,6 +59,7 @@ html,body{
 .topbar-inner{min-height:70px}
 .brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
 .logo-shield{
+  position:relative;
   width:46px;
   height:46px;
   flex:none;
@@ -65,8 +70,11 @@ html,body{
   border:1.5px solid rgba(165,180,252,.55);
   overflow:hidden;
   box-shadow:0 5px 16px rgba(99,102,241,.4);
+  font-weight:950;
+  color:#fff;
 }
-.logo-shield img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-shield img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block}
+.logo-fallback{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:15px;letter-spacing:.05em}
 .brand-name{font-weight:950;letter-spacing:.07em;font-size:14px;line-height:1.25}
 .brand-name span{color:#a5b4fc}
 .brand-sub{font-size:9px;letter-spacing:.12em;color:#a5a0c4;margin-top:2px}
@@ -101,7 +109,6 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
 .pill.status-active,.pill.status-approved{background:#064e3b!important;border-color:#10b981!important;color:#a7f3d0!important}
 .pill.status-pending{background:#78350f!important;border-color:#f59e0b!important;color:#fde68a!important}
 .pill.status-banned,.pill.status-rejected,.pill.status-paused{background:#7f1d1d!important;border-color:#ef4444!important;color:#fecaca!important}
-/* Persistent Bottom Navigation Dock */
 #app .smart-menu{position:fixed!important;left:50%!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(calc(100% - 16px),740px)!important;z-index:100!important;display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:6px!important;border:1px solid rgba(145,135,255,.38)!important;border-radius:20px!important;background:rgba(13,10,27,.96)!important;backdrop-filter:blur(18px)!important;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 22px rgba(99,102,241,.14)!important;overflow-x:auto!important;scrollbar-width:none!important}
 #app .smart-menu::-webkit-scrollbar{display:none!important}
 #app .smart-menu .menu-card{position:relative;display:flex;flex:1 0 64px;min-width:64px;min-height:58px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;border:1px solid transparent;border-radius:13px;background:transparent;color:#bcb5db;text-align:center;cursor:pointer;transition:.16s;outline:none}
@@ -120,14 +127,16 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   <div class="topbar-inner mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-3">
     <div class="brand-lockup">
       <div class="logo-shield">
-        <img src="12017.png" alt="SafeZone Admin Logo">
+        <span class="logo-fallback">SZ</span>
+        <img data-logo src="12017.png" alt="SafeZone Admin Logo">
       </div>
       <div>
         <div class="brand-name">SAFEZONE <span>ADMIN 2</span></div>
-        <div class="brand-sub">CUSTOMERS · STORE · SUPPORT</div>
+        <div id="brandSub" class="brand-sub">CUSTOMERS · STORE · SUPPORT</div>
       </div>
     </div>
     <div class="header-actions">
+      <button id="langToggle" type="button" class="btn soft">ENG</button>
       <span id="who" class="who-label hidden truncate sm:block"></span>
       <button id="refresh" class="btn soft hide">Refresh</button>
       <button id="logout" class="btn red hide">Logout</button>
@@ -136,49 +145,46 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
 </header>
 
 <main class="dashboard-main mx-auto max-w-6xl space-y-4 px-3">
-  <!-- Login Section -->
   <section id="login" class="panel login-shell mx-auto max-w-sm p-6">
     <div class="text-center mb-5">
       <div class="logo-shield mx-auto mb-3 !w-24 !h-24 !rounded-2xl">
-        <img src="12017.png" alt="SafeZone Admin Logo">
+        <span class="logo-fallback !text-2xl">SZ</span>
+        <img data-logo src="12017.png" alt="SafeZone Admin Logo">
       </div>
       <div class="text-[10px] font-black tracking-[.2em] text-indigo-300">SAFEZONE GAME STORE</div>
-      <h1 class="text-xl font-black mt-1">Admin 2 Login</h1>
-      <p class="text-xs muted mt-1">Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ</p>
+      <h1 id="loginTitle" class="text-xl font-black mt-1">Admin 2 Login</h1>
+      <p id="loginDesc" class="text-xs muted mt-1">Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ</p>
     </div>
     <form id="loginForm" class="space-y-3">
       <div><label class="block text-[10px] font-bold muted mb-1">Email</label><input id="email" type="email" required placeholder="admin2@safezone.com"></div>
       <div><label class="block text-[10px] font-bold muted mb-1">Password</label><input id="password" type="password" required placeholder="••••••••"></div>
-      <button class="btn primary w-full !min-h-[44px] !text-sm mt-2">Login ဝင်မည်</button>
+      <button id="loginBtn" class="btn primary w-full !min-h-[44px] !text-sm mt-2">Login ဝင်မည်</button>
       <p id="loginError" class="text-xs text-rose-400 text-center"></p>
     </form>
   </section>
 
-  <!-- Main App -->
   <section id="app" class="hide space-y-4">
     <div class="welcome-strip">
       <div>
         <div class="welcome-kicker">STORE OPERATIONS & SUPPORT</div>
-        <h1>SafeZone Admin 2 Dashboard</h1>
-        <p>Customer Management · Chat Support · Content · Display Settings</p>
+        <h1 id="dashTitle">SafeZone Admin 2 Dashboard</h1>
+        <p id="dashDesc">Customer Management · Chat Support · Content · Display Settings</p>
       </div>
       <div class="live-chip"><i></i><span>LIVE</span></div>
     </div>
 
-    <!-- Stats Grid -->
     <div class="stats-grid">
-      <div class="stat-card"><small class="stat-label">Customers</small><b id="kUsers" class="stat-value text-indigo-300">—</b></div>
-      <div class="stat-card"><small class="stat-label">Active</small><b id="kActive" class="stat-value text-emerald-300">—</b></div>
-      <div class="stat-card"><small class="stat-label">Banned</small><b id="kBanned" class="stat-value text-rose-300">—</b></div>
-      <div class="stat-card"><small class="stat-label">Requests</small><b id="kRequests" class="stat-value text-amber-300">—</b></div>
-      <div class="stat-card"><small class="stat-label">Chat Threads</small><b id="kChats" class="stat-value text-cyan-300">—</b></div>
-      <div class="stat-card"><small class="stat-label">Store Status</small><b id="kMaint" class="stat-value text-sm text-emerald-300">OPEN</b></div>
+      <div class="stat-card"><small class="stat-label" data-i18n="statUsers">Customers</small><b id="kUsers" class="stat-value text-indigo-300">—</b></div>
+      <div class="stat-card"><small class="stat-label" data-i18n="statActive">Active</small><b id="kActive" class="stat-value text-emerald-300">—</b></div>
+      <div class="stat-card"><small class="stat-label" data-i18n="statBanned">Banned</small><b id="kBanned" class="stat-value text-rose-300">—</b></div>
+      <div class="stat-card"><small class="stat-label" data-i18n="statRequests">Requests</small><b id="kRequests" class="stat-value text-amber-300">—</b></div>
+      <div class="stat-card"><small class="stat-label" data-i18n="statChats">Chat Threads</small><b id="kChats" class="stat-value text-cyan-300">—</b></div>
+      <div class="stat-card"><small class="stat-label" data-i18n="statStore">Store Status</small><b id="kMaint" class="stat-value text-sm text-emerald-300">OPEN</b></div>
     </div>
 
-    <!-- 1. Chat Support View -->
     <section id="view-chat" class="view grid gap-3 md:grid-cols-3">
       <div class="panel space-y-2">
-        <div class="section-heading"><span>💬</span><div><h2>Customer Chat</h2><p>Customer တစ်ဦးချင်းစီ ရွေးချယ်ပါ</p></div></div>
+        <div class="section-heading"><span>💬</span><div><h2 data-i18n="navChat">Customer Chat</h2><p data-i18n="chatHint">Customer တစ်ဦးချင်းစီ ရွေးချယ်ပါ</p></div></div>
         <input id="chatSearch" placeholder="Customer ရှာရန်...">
         <div id="chatUsers" class="max-h-[60vh] space-y-1.5 overflow-y-auto pr-1"></div>
       </div>
@@ -194,11 +200,10 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
-    <!-- 2. Customer Management View -->
     <section id="view-customers" class="view hide space-y-3">
       <div class="panel space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="section-heading"><span>👥</span><div><h2>Customer Management</h2><p>Account စာရင်း၊ Status စစ်ဆေးခြင်း၊ Approve/Reject/Ban/Unban</p></div></div>
+          <div class="section-heading"><span>👥</span><div><h2 data-i18n="navUsers">Customer Management</h2><p>Account စာရင်း၊ Status စစ်ဆေးခြင်း၊ Approve/Reject/Ban/Unban</p></div></div>
           <input id="userSearch" class="max-w-xs" placeholder="Name / Email / UID ရှာရန်">
         </div>
         <div id="users" class="grid gap-2.5 md:grid-cols-2"></div>
@@ -209,12 +214,11 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
-    <!-- 3. Game Package Management View -->
     <section id="view-packages" class="view hide space-y-3">
       <div class="panel">
-        <div class="section-heading"><span>🎮</span><div><h2>Game Package Management</h2><p id="syncInfo">Google Sheet Price Sync</p></div></div>
+        <div class="section-heading"><span>🎮</span><div><h2 data-i18n="navPackages">Game Package Management</h2><p id="syncInfo">Google Sheet Price Sync</p></div></div>
         <p class="mt-2 text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-xl p-2.5">
-          ⚠️ Selling Price ကို Google Sheet မှသာ ပြင်ဆင်နိုင်ပါသည်။ Admin 2 မှ ဈေးနှုန်း တိုက်ရိုက်ပြောင်းလဲ၍ မရပါ။ Package ပုံနှင့် Active/Pause ကိုသာ ပြင်ဆင်နိုင်ပါသည်။
+          Selling Price ကို Google Sheet မှသာ ပြင်ဆင်နိုင်ပါသည်။ Admin 2 မှ ဈေးနှုန်း တိုက်ရိုက်ပြောင်းလဲ၍ မရပါ။ Package ပုံနှင့် Active/Pause ကိုသာ ပြင်ဆင်နိုင်ပါသည်။
         </p>
       </div>
       <div class="panel space-y-2">
@@ -227,7 +231,6 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
-    <!-- 4. Store Content Management View -->
     <section id="view-content" class="view hide space-y-3">
       <div class="panel space-y-2">
         <div class="flex items-center justify-between">
@@ -278,17 +281,16 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
-    <!-- 5. Customer Notifications View -->
     <section id="view-alerts" class="view hide space-y-3">
       <div class="panel space-y-3">
-        <div class="section-heading"><span>🔔</span><div><h2>Customer Notifications</h2><p>Announcement, Promotion, Warning Notification ပို့ရန်</p></div></div>
+        <div class="section-heading"><span>🔔</span><div><h2 data-i18n="navAlerts">Customer Notifications</h2><p>Announcement, Promotion, Warning Notification ပို့ရန်</p></div></div>
         <form id="alertForm" class="space-y-2">
           <input id="alertTitle" placeholder="ခေါင်းစဉ် (Alert title)" required>
           <textarea id="alertBody" rows="3" placeholder="အကြောင်းအရာ (Alert message)" required></textarea>
           <select id="alertType">
-            <option value="info">📢 Announcement / Info</option>
-            <option value="promo">🎁 Promotion Notification</option>
-            <option value="warning">⚠️ Warning Notification</option>
+            <option value="info">Announcement / Info</option>
+            <option value="promo">Promotion Notification</option>
+            <option value="warning">Warning Notification</option>
           </select>
           <button class="btn primary w-full">Send Notification to Customers</button>
         </form>
@@ -296,7 +298,6 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
-    <!-- 6. Store Operation Control View -->
     <section id="view-ops" class="view hide space-y-3">
       <div class="panel space-y-2">
         <div class="flex items-center justify-between">
@@ -328,12 +329,11 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
-    <!-- 7. Payment Method Display Management View -->
     <section id="view-payments" class="view hide space-y-3">
       <div class="panel space-y-3">
         <div class="section-heading"><span>💳</span><div><h2>Payment Method Display</h2><p>KPay / WavePay ပြသ/ဖျောက်ခြင်း၊ QR နှင့် Logo တင်ခြင်း</p></div></div>
         <p class="text-[11px] text-cyan-300 bg-cyan-950/30 border border-cyan-500/30 rounded-xl p-2">
-          ℹ️ ဤအပိုင်းသည် Customer App တွင် ပြသရန် Display အတွက်သာ ဖြစ်သည်။ ငွေလွှဲစစ်ဆေးခြင်း၊ Wallet Balance ပြင်ခြင်း၊ ငွေထုတ်ခြင်း မပါဝင်ပါ။
+          ဤအပိုင်းသည် Customer App တွင် ပြသရန် Display အတွက်သာ ဖြစ်သည်။ ငွေလွှဲစစ်ဆေးခြင်း၊ Wallet Balance ပြင်ခြင်း၊ ငွေထုတ်ခြင်း မပါဝင်ပါ။
         </p>
         <form id="paymentForm" class="space-y-2">
           <select id="payMethod"><option value="KPAY">KPay</option><option value="WAVEPAY">WavePay</option></select>
@@ -352,15 +352,14 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
-    <!-- Bottom Navigation Dock -->
     <nav class="smart-menu">
-      <button class="menu-card active" data-view="chat"><span class="menu-icon">💬</span><span class="menu-copy"><strong>Chat</strong></span></button>
-      <button class="menu-card" data-view="customers"><span class="menu-icon">👥</span><span class="menu-copy"><strong>Users</strong></span></button>
-      <button class="menu-card" data-view="packages"><span class="menu-icon">🎮</span><span class="menu-copy"><strong>Packages</strong></span></button>
-      <button class="menu-card" data-view="content"><span class="menu-icon">🖼️</span><span class="menu-copy"><strong>Content</strong></span></button>
-      <button class="menu-card" data-view="alerts"><span class="menu-icon">🔔</span><span class="menu-copy"><strong>Alerts</strong></span></button>
-      <button class="menu-card" data-view="ops"><span class="menu-icon">🛠️</span><span class="menu-copy"><strong>Ops</strong></span></button>
-      <button class="menu-card" data-view="payments"><span class="menu-icon">💳</span><span class="menu-copy"><strong>Pay</strong></span></button>
+      <button class="menu-card active" data-view="chat"><span class="menu-icon">💬</span><span class="menu-copy"><strong data-i18n="tabChat">Chat</strong></span></button>
+      <button class="menu-card" data-view="customers"><span class="menu-icon">👥</span><span class="menu-copy"><strong data-i18n="tabUsers">Users</strong></span></button>
+      <button class="menu-card" data-view="packages"><span class="menu-icon">🎮</span><span class="menu-copy"><strong data-i18n="tabPackages">Packages</strong></span></button>
+      <button class="menu-card" data-view="content"><span class="menu-icon">🖼️</span><span class="menu-copy"><strong data-i18n="tabContent">Content</strong></span></button>
+      <button class="menu-card" data-view="alerts"><span class="menu-icon">🔔</span><span class="menu-copy"><strong data-i18n="tabAlerts">Alerts</strong></span></button>
+      <button class="menu-card" data-view="ops"><span class="menu-icon">🛠️</span><span class="menu-copy"><strong data-i18n="tabOps">Ops</strong></span></button>
+      <button class="menu-card" data-view="payments"><span class="menu-icon">💳</span><span class="menu-copy"><strong data-i18n="tabPay">Pay</strong></span></button>
     </nav>
   </section>
 </main>
@@ -374,8 +373,62 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>v?new Date(v).toLocaleString():'—';
 let user=null,profile=null,heartbeat=null,channels=[],selectedChat=null;
-let currentView='chat',lastBackPress=0;
+let currentView='chat',lastBackPress=0,lang=localStorage.getItem('sz_admin2_lang')||'my';
 const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promos:[],alerts:[],payments:[],oos:[],config:[]};
+
+const I18N={
+  my:{
+    toggle:'ENG',
+    brandSub:'CUSTOMERS · STORE · SUPPORT',
+    loginTitle:'Admin 2 Login',
+    loginDesc:'Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ',
+    loginBtn:'Login ဝင်မည်',
+    dashTitle:'SafeZone Admin 2 Dashboard',
+    dashDesc:'Customer Management · Chat Support · Content · Display Settings',
+    statUsers:'Customers',statActive:'Active',statBanned:'Banned',statRequests:'Requests',statChats:'Chat Threads',statStore:'Store Status',
+    navChat:'Customer Chat',chatHint:'Customer တစ်ဦးချင်းစီ ရွေးချယ်ပါ',
+    navUsers:'Customer Management',navPackages:'Game Package Management',navAlerts:'Customer Notifications',
+    tabChat:'Chat',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',
+    backToast:'ထွက်ရန် Back ခလုတ်ကို နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ'
+  },
+  en:{
+    toggle:'MYN',
+    brandSub:'CUSTOMERS · STORE · SUPPORT',
+    loginTitle:'Admin 2 Login',
+    loginDesc:'Sign in with an Admin 2 or Super Admin account',
+    loginBtn:'Sign In',
+    dashTitle:'SafeZone Admin 2 Dashboard',
+    dashDesc:'Customer Management · Chat Support · Content · Display Settings',
+    statUsers:'Customers',statActive:'Active',statBanned:'Banned',statRequests:'Requests',statChats:'Threads',statStore:'Store',
+    navChat:'Customer Chat',chatHint:'Select a customer to view messages',
+    navUsers:'Customer Management',navPackages:'Game Package Management',navAlerts:'Customer Notifications',
+    tabChat:'Chat',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',
+    backToast:'Press Back again to exit'
+  }
+};
+
+function applyLang(){
+  const t=I18N[lang]||I18N.my;
+  document.documentElement.lang=lang==='en'?'en':'my';
+  $('langToggle').textContent=t.toggle;
+  $('brandSub').textContent=t.brandSub;
+  $('loginTitle').textContent=t.loginTitle;
+  $('loginDesc').textContent=t.loginDesc;
+  $('loginBtn').textContent=t.loginBtn;
+  $('dashTitle').textContent=t.dashTitle;
+  $('dashDesc').textContent=t.dashDesc;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(t[k])el.textContent=t[k];
+  });
+}
+$('langToggle').onclick=()=>{lang=lang==='my'?'en':'my';localStorage.setItem('sz_admin2_lang',lang);applyLang()};
+applyLang();
+
+document.querySelectorAll('img[data-logo]').forEach(img=>{
+  img.addEventListener('error',()=>{img.style.display='none'});
+  img.addEventListener('load',()=>{img.style.display='block'});
+});
 
 function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
 function show(on){$('login').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);$('refresh').classList.toggle('hide',!on);$('logout').classList.toggle('hide',!on)}
@@ -388,7 +441,6 @@ function switchView(view,pushState=true){
   if(pushState)history.pushState({view},'','#'+view);
 }
 
-// ဖုန်း Back Key ကာကွယ်မှု (Sub-tab -> Chat -> ၂ စက္ကန့်အတွင်း ၂ ခါနှိပ်မှ ထွက်)
 history.replaceState({view:'chat'},'','#chat');
 window.addEventListener('popstate',()=>{
   if($('app').classList.contains('hide'))return;
@@ -402,7 +454,7 @@ window.addEventListener('popstate',()=>{
     }else{
       lastBackPress=now;
       history.pushState({view:'chat'},'','#chat');
-      toast('ထွက်ရန် Back ခလုတ်ကို နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ');
+      toast((I18N[lang]||I18N.my).backToast);
     }
   }
 });
@@ -413,7 +465,7 @@ async function boot(){
   user=session.user;
   const {data:p,error}=await sb.from('profiles').select('id,role,status,display_name,email').eq('id',user.id).single();
   if(error)throw error;
-  if(!p||!['admin2','super_admin'].includes(p.role)||p.status!=='active'){await sb.auth.signOut();throw Error('Admin 2 ခွင့်ပြုချက်မရှိပါ')}
+  if(!p||!['admin2','super_admin'].includes(p.role)||p.status!=='active'){await sb.auth.signOut();throw Error('Admin 2 permission required')}
   profile=p;$('who').textContent=p.display_name||p.email;show(true);
   await beat();if(heartbeat)clearInterval(heartbeat);heartbeat=setInterval(beat,30000);
   await load();subscribe()
@@ -472,13 +524,13 @@ function renderCustomers(){
         ${u.status==='pending'?`<button class="btn green" data-customer="active" data-id="${esc(u.id)}">Approve</button><button class="btn red" data-customer="rejected" data-id="${esc(u.id)}">Reject</button>`:''}
         ${['active','banned'].includes(u.status)?`<button class="btn ${u.status==='active'?'red':'green'}" data-customer="${u.status==='active'?'banned':'active'}" data-id="${esc(u.id)}">${u.status==='active'?'Ban':'Unban'}</button>`:''}
       </div>
-    </div>`).join('')||'<p class="muted">Customer မတွေ့ပါ။</p>';
+    </div>`).join('')||'<p class="muted">No customers found.</p>';
   $('requests').innerHTML=S.requests.map(r=>`
     <div class="item text-xs space-y-1.5">
       <div class="flex justify-between gap-2"><b>${esc(r.type)} · ${esc(r.user_name)}</b><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div>
       <p class="muted">${esc(r.detail)}</p>
       ${r.status==='pending'?`<div class="flex gap-2 pt-1"><button class="btn green" data-request="approved" data-id="${esc(r.id)}">Approve</button><button class="btn red" data-request="rejected" data-id="${esc(r.id)}">Reject</button></div>`:''}
-    </div>`).join('')||'<p class="muted">Request မရှိပါ။</p>'
+    </div>`).join('')||'<p class="muted">No requests.</p>'
 }
 
 function renderChat(){
@@ -503,7 +555,7 @@ function showChat(){
       <b>${esc(x.sender)}</b>
       <p class="mt-0.5">${esc(x.message)}</p>
       <small class="muted text-[9px]">${fmt(x.created_at)}</small>
-    </div>`).join('')||'<p class="muted text-xs">စာတိုမရှိသေးပါ။</p>';
+    </div>`).join('')||'<p class="muted text-xs">No messages yet.</p>';
   $('chatMessages').scrollTop=$('chatMessages').scrollHeight
 }
 
@@ -520,7 +572,7 @@ function renderPackages(){
         <input data-pkg-file="${esc(p.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="text-[10px] !w-auto flex-1">
         <button class="btn soft" data-pkg-upload="${esc(p.id)}">Upload Image</button>
       </div>
-    </div>`).join('')||'<p class="muted">Package မရှိပါ။</p>'
+    </div>`).join('')||'<p class="muted">No packages.</p>'
 }
 
 function renderGames(){
@@ -554,7 +606,7 @@ function renderContent(){
         <button class="btn soft" data-banner="${esc(b.id)}">${b.active?'Pause':'Show'}</button>
         <button class="btn red" data-banner-del="${esc(b.id)}">Delete</button>
       </div>
-    </div>`).join('')||'<p class="muted text-xs">Banner မရှိပါ။</p>';
+    </div>`).join('')||'<p class="muted text-xs">No banners.</p>';
   $('promos').innerHTML=S.promos.map(p=>`
     <div class="item space-y-2 text-xs">
       <div class="flex justify-between gap-2">
@@ -566,7 +618,7 @@ function renderContent(){
         <button class="btn ${p.active?'amber':'green'}" data-promo="${esc(p.id)}">${p.active?'Pause':'Active'}</button>
         <button class="btn red" data-promo-del="${esc(p.id)}">Delete</button>
       </div>
-    </div>`).join('')||'<p class="muted text-xs">Post မရှိပါ။</p>'
+    </div>`).join('')||'<p class="muted text-xs">No posts.</p>'
 }
 
 function renderAlerts(){
@@ -574,7 +626,7 @@ function renderAlerts(){
     <div class="item flex justify-between items-start gap-2 text-xs">
       <div><b>${esc(a.title)}</b> <span class="pill">${esc(a.type)}</span><p class="muted mt-1">${esc(a.body)}</p><small class="text-[9px] muted">${fmt(a.created_at)}</small></div>
       <button class="btn red shrink-0" data-alert-del="${esc(a.id)}">Delete</button>
-    </div>`).join('')||'<p class="muted text-xs">Notification မရှိသေးပါ။</p>'
+    </div>`).join('')||'<p class="muted text-xs">No notifications.</p>'
 }
 
 function renderOps(){
@@ -587,7 +639,7 @@ function renderOps(){
     <div class="item flex justify-between items-center gap-2 text-xs">
       <b>${esc(x.game)} · ${esc(x.package_name)}</b>
       <button class="btn green" data-restock="${esc(x.id)}">Restock</button>
-    </div>`).join('')||'<p class="muted text-xs">Out of Stock မရှိပါ။</p>'
+    </div>`).join('')||'<p class="muted text-xs">No out-of-stock items.</p>'
 }
 
 function renderPayments(){
@@ -598,12 +650,12 @@ function renderPayments(){
         <button class="btn ${x.active?'amber':'green'}" data-pay-toggle="${esc(x.method)}">${x.active?'Pause':'Active'}</button>
         <button class="btn soft" data-pay-edit="${esc(x.method)}">Edit</button>
       </div>
-    </div>`).join('')||'<p class="muted text-xs">Payment method မရှိပါ။</p>'
+    </div>`).join('')||'<p class="muted text-xs">No payment methods.</p>'
 }
 
 async function uploadImage(file,prefix){
   if(!file)return null;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024)throw Error('PNG/JPG/WEBP 10MB အောက်သာ တင်နိုင်ပါသည်');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024)throw Error('PNG/JPG/WEBP under 10MB only');
   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
   const path=`${prefix}/${crypto.randomUUID()}.${ext}`;
   const {error}=await sb.storage.from('store-media').upload(path,file,{contentType:file.type,upsert:false});
@@ -635,7 +687,7 @@ document.addEventListener('click',async e=>{
     }else if(b.dataset.pkgUpload){
       const id=b.dataset.pkgUpload,p=S.packages.find(x=>x.id===id);
       const f=document.querySelector(`[data-pkg-file="${CSS.escape(id)}"]`)?.files?.[0];
-      if(!f)throw Error('ပုံဖိုင်ရွေးပါ');
+      if(!f)throw Error('Choose an image file');
       const image_url=await uploadImage(f,`packages/${p.game_key}/${p.server_key||'global-server'}`);
       const {error}=await sb.from('game_packages').update({image_url}).eq('id',id);
       if(error)throw error;toast('Package image uploaded');await load()
@@ -646,7 +698,7 @@ document.addEventListener('click',async e=>{
     }else if(b.dataset.gameUpload){
       const id=b.dataset.gameUpload,g=S.games.find(x=>x.id===id);
       const f=document.querySelector(`[data-game-file="${CSS.escape(id)}"]`)?.files?.[0];
-      if(!f)throw Error('Logo ပုံရွေးပါ');
+      if(!f)throw Error('Choose a logo file');
       const image_url=await uploadImage(f,`games/${g.key.toLowerCase()}/logo`);
       const {error}=await sb.from('games').update({image_url}).eq('id',id);
       if(error)throw error;toast('Game logo uploaded');await load()
@@ -701,18 +753,18 @@ document.querySelectorAll('.menu-card').forEach(b=>b.onclick=()=>{
 $('userSearch').oninput=renderCustomers;
 $('chatSearch').oninput=renderChat;
 $('chatForm').onsubmit=async e=>{
-  e.preventDefault();if(!selectedChat)return toast('Customer ကိုရွေးပါ');
+  e.preventDefault();if(!selectedChat)return toast('Select a customer');
   const message=$('chatText').value.trim();if(!message)return;
   const {error}=await sb.from('chat_messages').insert({user_id:selectedChat,sender:'admin2',sender_id:user.id,message});
   if(error)return toast(error.message);$('chatText').value='';await load();showChat()
 };
 $('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});toast('Marquee saved');await load()}catch(e){toast(e.message)}};
 $('saveRules').onclick=async()=>{try{await saveConfig('rules',{active:$('rulesActive').checked,title:$('rulesTitle').value.trim(),description:$('rulesDesc').value.trim()});toast('Rules saved');await load()}catch(e){toast(e.message)}};
-$('bannerForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('bannerUrl').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error('HTTPS URL ထည့်ပါ');const {error}=await sb.from('banners').insert({title:$('bannerTitle').value.trim(),subtitle:$('bannerSubtitle').value.trim(),image_url:image_url||null,clean_image:$('bannerClean').checked,active:true,created_by:user.id});if(error)throw error;e.target.reset();toast('Banner added');await load()}catch(err){toast(err.message)}};
-$('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('promoImage').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error('HTTPS URL ထည့်ပါ');const {error}=await sb.from('giveaway_posts').insert({title:$('promoTitle').value.trim(),image_url:image_url||null,description:$('promoDesc').value.trim(),active:$('promoActive').checked,pinned:$('promoPinned').checked,created_by:user.id});if(error)throw error;e.target.reset();toast('Post added');await load()}catch(err){toast(err.message)}};
+$('bannerForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('bannerUrl').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error('Use HTTPS URL');const {error}=await sb.from('banners').insert({title:$('bannerTitle').value.trim(),subtitle:$('bannerSubtitle').value.trim(),image_url:image_url||null,clean_image:$('bannerClean').checked,active:true,created_by:user.id});if(error)throw error;e.target.reset();toast('Banner added');await load()}catch(err){toast(err.message)}};
+$('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('promoImage').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error('Use HTTPS URL');const {error}=await sb.from('giveaway_posts').insert({title:$('promoTitle').value.trim(),image_url:image_url||null,description:$('promoDesc').value.trim(),active:$('promoActive').checked,pinned:$('promoPinned').checked,created_by:user.id});if(error)throw error;e.target.reset();toast('Post added');await load()}catch(err){toast(err.message)}};
 $('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();toast('Notification sent');await load()}catch(err){toast(err.message)}};
 $('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});toast('Store status saved');await load()}catch(e){toast(e.message)}};
-$('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error('HTTPS URL ထည့်ပါ');await saveConfig('contacts',value);toast('Support links saved');await load()}catch(e){toast(e.message)}};
+$('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error('Use HTTPS URL');await saveConfig('contacts',value);toast('Support links saved');await load()}catch(e){toast(e.message)}};
 $('oosForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('out_of_stock_packages').insert({game:$('oosGame').value,package_name:$('oosName').value.trim()});if(error)throw error;e.target.reset();toast('Marked out of stock');await load()}catch(err){toast(err.message)}};
 $('paymentForm').onsubmit=async e=>{
   e.preventDefault();
@@ -722,7 +774,7 @@ $('paymentForm').onsubmit=async e=>{
     const qf=$('payQrFile').files?.[0],lf=$('payLogoFile').files?.[0];
     if(qf)qr_url=await uploadImage(qf,`payments/${method.toLowerCase()}/qr`);
     if(lf)logo_url=await uploadImage(lf,`payments/${method.toLowerCase()}/logo`);
-    for(const u of [qr_url,logo_url])if(u&&!/^https:\/\//i.test(u))throw Error('HTTPS URL ထည့်ပါ');
+    for(const u of [qr_url,logo_url])if(u&&!/^https:\/\//i.test(u))throw Error('Use HTTPS URL');
     const {error}=await sb.from('payment_methods').upsert({method,account_name:$('payName').value.trim(),account_number:$('payNumber').value.trim(),qr_url,logo_url,active:$('payActive').checked,updated_at:new Date().toISOString()},{onConflict:'method'});
     if(error)throw error;e.target.reset();toast('Payment display saved');await load()
   }catch(err){toast(err.message)}
