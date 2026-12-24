@@ -784,12 +784,11 @@ function renderPackages(){
   const game=$('oosGame').value;
   const server=$('oosServer').value;
 
-  const servers=[...new Set(
-    S.packages
-      .filter(p=>p.game_key===game)
-      .map(p=>p.server_key)
-      .filter(Boolean)
-  )].sort();
+const servers=[...new Set(
+  S.packages
+    .map(p=>String(p.server_key||'').trim())
+    .filter(Boolean)
+)].sort();
 
   $('oosServer').innerHTML=
     '<option value="">TEST SERVER LIST</option>'+
