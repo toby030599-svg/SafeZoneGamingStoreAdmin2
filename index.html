@@ -792,7 +792,7 @@ function renderPackages(){
   )].sort();
 
   $('oosServer').innerHTML=
-    '<option value="">Server ရွေးပါ</option>'+
+    `<option value="">${game} · Server ${servers.length} ခု</option>`+
     servers.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
   if(servers.includes(server)) $('oosServer').value=server;
