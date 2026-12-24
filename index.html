@@ -595,7 +595,7 @@ function applyLang(){
   syncInfoText();
   renderQuickReplies();
   setLiveStatus(!$('liveChip').classList.contains('reconnecting'));
-  if(user||S.customers.length||S.packages.length||S.config.length)render();
+  render();
 }
 $('langToggle').onclick=()=>{lang=lang==='my'?'en':'my';localStorage.setItem('sz_admin2_lang',lang);applyLang()};
 applyLang();
