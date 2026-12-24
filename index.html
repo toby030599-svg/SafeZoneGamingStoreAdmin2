@@ -647,7 +647,11 @@ $('modalConfirm').onclick=async()=>{
   const note=$('modalNote').value.trim();
   const fn=modalAction.onConfirm;
   closeModal();
+  try {
   await fn(note);
+} catch(err) {
+  toast(err.message || String(err));
+}
 };
 
 function downloadCsv(filename,rows){
