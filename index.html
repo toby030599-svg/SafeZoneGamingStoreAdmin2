@@ -1146,44 +1146,65 @@ $('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('prom
 $('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();addLog('Alert send',$('alertTitle').value.trim());toast(t('alertSent'));await load()}catch(err){toast(err.message)}};
 $('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});addLog('Maintenance save');toast(t('maintSaved'));await load()}catch(e){toast(e.message)}};
 $('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error(t('httpsErr'));await saveConfig('contacts',value);addLog('Contacts save');toast(t('contactsSaved'));await load()}catch(e){toast(e.message)}};
-$('oosForm').onsubmit=async e=>{
+
+$('oosForm').onsubmit = async e => {
   e.preventDefault();
-try{
-  const game=$('oosGame').value;
 
-  const server=$('oosServer').value.trim();
-  const name=$('oosName').value.trim();
+  try {
+    const game = normKey($('oosGame').value);
+    const server = $('oosServer').value.trim();
+    const name = $('oosName').value.trim();
 
-  
+    if(!server) throw Error('Server ရွေးချယ်ပါ။');
+    if(!name) throw Error('Package အမည် ရွေးချယ်ပါ။');
 
-  if(!server) throw Error('Server ရွေးချယ်ပါ');
-
-    const pkg=S.packages.find(p=>
-      p.game_key===game &&
-      p.server_key===server &&
-      p.name===name
+    const pkg = S.packages.find(p =>
+      normKey(p.game_key) === game &&
+      normKey(p.server_key) === normKey(server) &&
+      String(p.name || '').trim() === name
     );
 
-    if(!pkg) throw Error('ရွေးထားသော Server မှာ ဒီ Package မရှိပါ');
-    if(!pkg.active) throw Error('ဒီ Package က လက်ရှိပိတ်ထားပြီးသားပါ');
+    if(!pkg){
+      throw Error('ရွေးထားသော Server မှာ ဒီ Package မရှိပါ။');
+    }
 
-    const {error}=await sb.from('out_of_stock_packages').insert({
-      game,
-      server_key:server,
-      package_name:name
-    });
+    if(!pkg.active){
+      throw Error('ဒီ Package က လက်ရှိ Paused ဖြစ်နေပါတယ်။');
+    }
+
+    const duplicate = S.oos.some(x =>
+      normKey(x.game) === game &&
+      normKey(x.server_key) === normKey(server) &&
+      String(x.package_name || '').trim() === name
+    );
+
+    if(duplicate){
+      throw Error('ဒီ Package က Out of Stock သတ်မှတ်ပြီးသားပါ။');
+    }
+
+    const {error} = await sb
+      .from('out_of_stock_packages')
+      .insert({
+        game,
+        server_key: server,
+        package_name: name
+      });
 
     if(error) throw error;
 
-    addLog('OOS mark',`${game} · ${server} · ${name}`);
-    $('oosName').value='';
+    addLog('OOS mark', `${game} · ${server} · ${name}`);
+
+    $('oosName').value = '';
+
     toast(t('oosMarked'));
+
     await load();
 
-  }catch(err){
-    toast(err.message||String(err));
+  } catch(err) {
+    toast(err.message || String(err));
   }
 };
+
 $('paymentForm').onsubmit=async e=>{
   e.preventDefault();
   const btn=$('savePayBtn');btn.disabled=true;const oldTxt=btn.textContent;btn.textContent=t('uploading');
