@@ -1100,18 +1100,18 @@ $('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('m
 $('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error(t('httpsErr'));await saveConfig('contacts',value);addLog('Contacts save');toast(t('contactsSaved'));await load()}catch(e){toast(e.message)}};
 $('oosForm').onsubmit=async e=>{
   e.preventDefault();
-  try{
-    const game=$('oosGame').value;
-    const server=$('oosServer').value.trim();
+try{
+  const game=$('oosGame').value;
+  const server=$('oosServer').value.trim();
+  const name=$('oosName').value.trim();
 
-console.log('OOS CHECK:', {
-  game: game,
-  server: server,
-  name: name
-});
-    const name=$('oosName').value.trim();
+  console.log('OOS CHECK:', {
+    game: game,
+    server: server,
+    name: name
+  });
 
-    if(!server) throw Error('Server ရွေးချယ်ပါ');
+  if(!server) throw Error('Server ရွေးချယ်ပါ');
 
     const pkg=S.packages.find(p=>
       p.game_key===game &&
