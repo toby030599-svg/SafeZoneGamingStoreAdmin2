@@ -884,9 +884,12 @@ function renderOps(){
   const m=c.maintenance||{};$('maintActive').checked=!!m.active;$('maintMessage').value=m.message||'';
   const co=c.contacts||{};$('tgChannel').value=co.tgChannel||'';$('tgAdmin').value=co.tgAccount||'';$('viber').value=co.viberNumber||'';$('facebook').value=co.fbPage||'';$('tiktok').value=co.tiktokLink||'';
   syncInfoText();
-  $('oos').innerHTML=S.oos.map(x=>`
-    <div class="item flex justify-between items-center gap-2 text-xs"><b>${esc(x.game)} · ${esc(x.package_name)}</b><button class="btn green" data-restock="${esc(x.id)}">${t('restockBtn')}</button></div>`).join('')||`<p class="muted text-xs">${t('noOos')}</p>`
-}
+$('oos').innerHTML=S.oos.map(x=>`
+  <div class="item flex justify-between items-center gap-2 text-xs">
+    <b>${esc(x.game)} · ${esc(x.server_key)} · ${esc(x.package_name)}</b>
+    <button class="btn green" data-restock="${esc(x.id)}">${t('restockBtn')}</button>
+  </div>
+`).join('')||`<p class="muted text-xs">${t('noOos')}</p>`;}
 
 function renderPayments(){
   $('payments').innerHTML=S.payments.map(x=>`
