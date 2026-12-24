@@ -777,8 +777,36 @@ function showChat(){
 }
 
 function renderPackages(){
-  const list=pkgGameFilter==='ALL'?S.packages:S.packages.filter(p=>p.game_key===pkgGameFilter);
-  $('pkgNameList').innerHTML=[...new Set(S.packages.map(p=>p.name).filter(Boolean))].map(n=>`<option value="${esc(n)}"></option>`).join('');
+  const list=pkgGameFilter==='ALL'
+    ?S.packages
+    :S.packages.filter(p=>p.game_key===pkgGameFilter);
+
+  const game=$('oosGame').value;
+  const server=$('oosServer').value;
+
+  const servers=[...new Set(
+    S.packages
+      .filter(p=>p.game_key===game)
+      .map(p=>p.server_key)
+      .filter(Boolean)
+  )].sort();
+
+  $('oosServer').innerHTML=
+    '<option value="">Server ရွေးပါ</option>'+
+    servers.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+  if(servers.includes(server)) $('oosServer').value=server;
+
+  const names=[...new Set(
+    S.packages
+      .filter(p=>p.game_key===game && p.server_key===$('oosServer').value)
+      .map(p=>p.name)
+      .filter(Boolean)
+  )];
+
+  $('pkgNameList').innerHTML=
+    names.map(n=>`<option value="${esc(n)}"></option>`).join('');
+
   $('packages').innerHTML=list.map(p=>`
     <div class="item space-y-2">
       <div class="flex justify-between gap-2"><b>${esc(p.game_key)} · ${esc(p.server_key||'global')} · ${esc(p.name)}</b><span class="pill ${p.active?'status-active':'status-paused'}">${p.active?t('active'):t('paused')}</span></div>
@@ -788,9 +816,8 @@ function renderPackages(){
         <input data-pkg-file="${esc(p.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="text-[10px] !w-auto flex-1">
         <button class="btn soft" data-pkg-upload="${esc(p.id)}">${t('uploadImage')}</button>
       </div>
-    </div>`).join('')||`<p class="muted">${t('noPackages')}</p>`
+    </div>`).join('')||`<p class="muted">${t('noPackages')}</p>`;
 }
-
 function renderGames(){
   $('games').innerHTML=S.games.map(g=>`
     <div class="item flex flex-wrap items-center justify-between gap-2">
