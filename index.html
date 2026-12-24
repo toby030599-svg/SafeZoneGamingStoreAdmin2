@@ -789,6 +789,7 @@ const servers=[...new Set(
     .map(p=>String(p.server_key||'').trim())
     .filter(Boolean)
 )].sort();
+  toast('Packages: '+S.packages.length+' | Servers: '+servers.length);
 
   $('oosServer').innerHTML=
     '<option value="">TEST SERVER LIST</option>'+
