@@ -818,6 +818,16 @@ function renderPackages(){
       </div>
     </div>`).join('')||`<p class="muted">${t('noPackages')}</p>`;
 }
+  $('oosGame').onchange=()=>{
+  $('oosServer').value='';
+  $('oosName').value='';
+  renderPackages();
+};
+
+$('oosServer').onchange=()=>{
+  $('oosName').value='';
+  renderPackages();
+};
 function renderGames(){
   $('games').innerHTML=S.games.map(g=>`
     <div class="item flex flex-wrap items-center justify-between gap-2">
