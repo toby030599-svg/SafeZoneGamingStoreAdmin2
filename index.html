@@ -792,7 +792,7 @@ const servers=[...new Set(
   toast('Packages: '+S.packages.length+' | Servers: '+servers.length);
 
   $('oosServer').innerHTML=
-    '<option value="">TEST SERVER LIST</option>'+
+    '<option value="">Server ရွေးပါ</option>'+
     servers.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
   if(servers.includes(server)) $('oosServer').value=server;
