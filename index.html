@@ -1102,7 +1102,13 @@ $('oosForm').onsubmit=async e=>{
   e.preventDefault();
   try{
     const game=$('oosGame').value;
-    const server=$('oosServer').value;
+    const server=$('oosServer').value.trim();
+
+console.log('OOS CHECK:', {
+  game: game,
+  server: server,
+  name: name
+});
     const name=$('oosName').value.trim();
 
     if(!server) throw Error('Server ရွေးချယ်ပါ');
