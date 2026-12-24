@@ -667,7 +667,10 @@ async function boot(){
   if(!p||!['admin2','super_admin'].includes(p.role)||p.status!=='active'){await sb.auth.signOut();throw Error(t('permErr'))}
   profile=p;$('who').textContent=p.display_name||p.email;show(true);
   await beat();if(heartbeat)clearInterval(heartbeat);heartbeat=setInterval(beat,30000);
-  await load();subscribe()
+  alert('BEFORE LOAD');
+await load();
+alert('AFTER LOAD');
+subscribe()
 }
 
 async function load(){
