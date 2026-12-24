@@ -686,7 +686,7 @@ async function load(){
   };
   const entries=await Promise.all(Object.entries(q).map(async([k,fn])=>[k,await fn()]));
   for(const [k,r] of entries){if(r.error)throw r.error;S[k]=r.data||[]}
-  alert('Packages loaded: '+S.packages.length+' | First server: '+(S.packages[0]?.server_key||'EMPTY'));
+  
   render()
 }
 
