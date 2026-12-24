@@ -777,58 +777,105 @@ function showChat(){
   $('chatMessages').scrollTop=$('chatMessages').scrollHeight
 }
 function renderPackages(){
-  const list=pkgGameFilter==='ALL'
-    ?S.packages
-    :S.packages.filter(p=>p.game_key===pkgGameFilter);
 
-  const game=$('oosGame').value;
-  const server=$('oosServer').value;
-
-const servers=[...new Set(
-  S.packages
-    .filter(p=>String(p.game_key).trim().toUpperCase()===game)
-    .map(p=>String(p.server_key||'').trim())
-    .filter(Boolean)
-)].sort();
-  toast('Packages: '+S.packages.length+' | Servers: '+servers.length);
-alert('Packages: '+S.packages.length+' | Servers: '+servers.length);
-  $('oosServer').innerHTML=
-    '<option value="">Server ရွေးပါ</option>'+
-    servers.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
-
-  if(servers.includes(server)) $('oosServer').value=server;
-
-  const names=[...new Set(
-    S.packages
-      .filter(p=>p.game_key===game && p.server_key===$('oosServer').value)
-      .map(p=>p.name)
-      .filter(Boolean)
-  )];
-
-  $('pkgNameList').innerHTML=
-    names.map(n=>`<option value="${esc(n)}"></option>`).join('');
-
-  $('packages').innerHTML=list.map(p=>`
-    <div class="item space-y-2">
-      <div class="flex justify-between gap-2"><b>${esc(p.game_key)} · ${esc(p.server_key||'global')} · ${esc(p.name)}</b><span class="pill ${p.active?'status-active':'status-paused'}">${p.active?t('active'):t('paused')}</span></div>
-      <div class="text-xs font-bold text-cyan-300">${t('sellingPrice')}${Number(p.price||0).toLocaleString()} Ks <span class="text-[10px] muted font-normal">${t('readOnly')}</span></div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button class="btn ${p.active?'amber':'green'}" data-pkg-toggle="${esc(p.id)}">${p.active?t('paused'):t('active')}</button>
-        <input data-pkg-file="${esc(p.id)}" type="file" accept="image/png,image/jpeg,image/webp" class="text-[10px] !w-auto flex-1">
-        <button class="btn soft" data-pkg-upload="${esc(p.id)}">${t('uploadImage')}</button>
-      </div>
-    </div>`).join('')||`<p class="muted">${t('noPackages')}</p>`;
+function normKey(v){
+  return String(v ?? '').trim().toUpperCase();
 }
-  $('oosGame').onchange=()=>{
-  $('oosServer').value='';
-  $('oosName').value='';
+
+function renderPackages(){
+  const list = pkgGameFilter === 'ALL'
+    ? S.packages
+    : S.packages.filter(p => normKey(p.game_key) === normKey(pkgGameFilter));
+
+  const game = normKey($('oosGame').value);
+  const previousServer = $('oosServer').value;
+
+  // Selected game ရဲ့ Server စာရင်း
+  const servers = [...new Set(
+    S.packages
+      .filter(p => normKey(p.game_key) === game)
+      .map(p => String(p.server_key || '').trim())
+      .filter(Boolean)
+  )].sort((a,b) => a.localeCompare(b));
+
+  $('oosServer').innerHTML =
+    '<option value="">Server ရွေးပါ</option>' +
+    servers.map(s =>
+      `<option value="${esc(s)}">${esc(s)}</option>`
+    ).join('');
+
+  // ယခင် Server ရှိနေသေးလျှင် ဆက်ရွေးထားမည်
+  if(servers.includes(previousServer)){
+    $('oosServer').value = previousServer;
+  }
+
+  const selectedServer = $('oosServer').value;
+
+  // ရွေးထားတဲ့ Server ရဲ့ Package အမည်များ
+  const names = [...new Set(
+    S.packages
+      .filter(p =>
+        normKey(p.game_key) === game &&
+        normKey(p.server_key) === normKey(selectedServer)
+      )
+      .map(p => String(p.name || '').trim())
+      .filter(Boolean)
+  )].sort();
+
+  $('pkgNameList').innerHTML = names.map(n =>
+    `<option value="${esc(n)}"></option>`
+  ).join('');
+
+  $('packages').innerHTML = list.map(p => `
+    <div class="item space-y-2">
+      <div class="flex justify-between gap-2">
+        <b>${esc(p.game_key)} · ${esc(p.server_key || 'global')} · ${esc(p.name)}</b>
+        <span class="pill ${p.active?'status-active':'status-paused'}">
+          ${p.active?t('active'):t('paused')}
+        </span>
+      </div>
+
+      <div class="text-xs font-bold text-cyan-300">
+        ${t('sellingPrice')}${Number(p.price||0).toLocaleString()} Ks
+        <span class="text-[10px] muted font-normal">${t('readOnly')}</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button class="btn ${p.active?'amber':'green'}"
+          data-pkg-toggle="${esc(p.id)}">
+          ${p.active?t('paused'):t('active')}
+        </button>
+
+        <input data-pkg-file="${esc(p.id)}"
+          type="file" accept="image/png,image/jpeg,image/webp"
+          class="text-[10px] !w-auto flex-1">
+
+        <button class="btn soft" data-pkg-upload="${esc(p.id)}">
+          ${t('uploadImage')}
+        </button>
+      </div>
+    </div>
+  `).join('') || `<p class="muted">${t('noPackages')}</p>`;
+
+  // Server မရှိခြင်းကို UI မှာ ပြသမည်
+  if(S.packages.length === 0){
+    $('pkgNameList').innerHTML = '';
+  }
+}
+
+// Game ပြောင်းလျှင် Server နဲ့ Package ရွေးချယ်မှုကို Reset လုပ်မည်
+$('oosGame').onchange = () => {
+  $('oosServer').value = '';
+  $('oosName').value = '';
   renderPackages();
 };
 
-$('oosServer').onchange=()=>{
-  $('oosName').value='';
+// Server ပြောင်းလျှင် Package အမည်ကို Reset လုပ်မည်
+$('oosServer').onchange = () => {
+  $('oosName').value = '';
   renderPackages();
 };
+
 function renderGames(){
   $('games').innerHTML=S.games.map(g=>`
     <div class="item flex flex-wrap items-center justify-between gap-2">
