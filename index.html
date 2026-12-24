@@ -785,6 +785,7 @@ function renderPackages(){
 
 const servers=[...new Set(
   S.packages
+    .filter(p=>String(p.game_key).trim().toUpperCase()===game)
     .map(p=>String(p.server_key||'').trim())
     .filter(Boolean)
 )].sort();
