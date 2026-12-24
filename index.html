@@ -1030,7 +1030,14 @@ $('paymentForm').onsubmit=async e=>{
     if(qf)qr_url=await uploadImage(qf,`payments/${method.toLowerCase()}/qr`);
     if(lf)logo_url=await uploadImage(lf,`payments/${method.toLowerCase()}/logo`);
     for(const u of [qr_url,logo_url])if(u&&!/^https:\/\//i.test(u))throw Error(t('httpsErr'));
-    const {error}=await sb.from('payment_methods').upsert({method,account_name:$('payName').value.trim(),account_number:$('payNumber').value.trim(),qr_url,logo_url,active:$('payActive').checked,updated_at:new Date().toISOString()},{onConflict:'method'});
+    const {error}=await sb.rpc('admin2_save_payment_method',{
+  p_method:method,
+  p_account_name:$('payName').value.trim(),
+  p_account_number:$('payNumber').value.trim(),
+  p_qr_url:qr_url,
+  p_logo_url:logo_url,
+  p_active:$('payActive').checked
+});
     if(error)throw error;e.target.reset();renderPayPreview();addLog('Payment save',method);toast(t('paySaved'));await load()
   }catch(err){toast(err.message)}finally{btn.disabled=false;btn.textContent=oldTxt}
 };
