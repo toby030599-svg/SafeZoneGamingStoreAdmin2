@@ -791,7 +791,7 @@ const servers=[...new Set(
     .filter(Boolean)
 )].sort();
   toast('Packages: '+S.packages.length+' | Servers: '+servers.length);
-
+alert('Packages: '+S.packages.length+' | Servers: '+servers.length);
   $('oosServer').innerHTML=
     '<option value="">Server ရွေးပါ</option>'+
     servers.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
