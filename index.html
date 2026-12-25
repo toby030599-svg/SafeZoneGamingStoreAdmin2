@@ -823,7 +823,12 @@ function renderPackages(){
       .map(p => String(p.server_key || '').trim())
       .filter(Boolean)
   )].sort((a,b) => a.localeCompare(b));
-
+alert(
+  'Game: '+game+
+  '\nPackages: '+S.packages.length+
+  '\nServers: '+servers.length+
+  '\nServer list: '+servers.join(', ')
+);
   $('oosServer').innerHTML =
     '<option value="">Server ရွေးပါ</option>' +
     servers.map(s =>
