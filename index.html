@@ -689,20 +689,6 @@ async function boot(){
   $('who').textContent=p.display_name||p.email;
   show(true);
 
-  // TEMPORARY PACKAGE CHECK
-  const {data:packageData,error:packageError}=await sb
-    .from('game_packages')
-    .select('id,game_key,server_key,name,price,active')
-    .limit(500);
-
-  if(packageError){
-    alert('PACKAGE ERROR: '+packageError.message);
-  }else{
-    alert('LOGIN: '+user.email+
-      '\nROLE: '+p.role+
-      '\nPACKAGES: '+(packageData?.length||0));
-  }
-
   await beat();
 
   if(heartbeat) clearInterval(heartbeat);
