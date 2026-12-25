@@ -739,12 +739,7 @@ async function load(){
     S[k]=r.data||[];
   }
 
-  // 4. Package အရေအတွက် အတည်ပြုမယ်
-  alert(
-    'Packages: '+S.packages.length+
-    '\nMLBB: '+S.packages.filter(p=>normKey(p.game_key)==='MLBB').length+
-    '\nPUBG: '+S.packages.filter(p=>normKey(p.game_key)==='PUBG').length
-  );
+
 
   // 5. Dashboard ပြန်ပြမယ်
   render();
