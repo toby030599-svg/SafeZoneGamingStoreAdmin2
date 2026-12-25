@@ -673,7 +673,17 @@ async function boot(){
   await beat();if(heartbeat)clearInterval(heartbeat);heartbeat=setInterval(beat,30000);
 await load();subscribe()
 }
+const { data: authData } = await sb.auth.getUser();
+console.log('ADMIN2 USER:', authData?.user?.id);
+console.log('ADMIN2 EMAIL:', authData?.user?.email);
 
+const { data: packageData, error: packageError } = await sb
+  .from('game_packages')
+  .select('id,game_key,server_key,name,price,active')
+  .limit(500);
+
+console.log('PACKAGE COUNT:', packageData?.length);
+console.log('PACKAGE ERROR:', packageError);
 async function load(){
   const q={
     customers:()=>sb.from('profiles').select('id,email,display_name,status,created_at').eq('role','customer').order('created_at',{ascending:false}).limit(500),
