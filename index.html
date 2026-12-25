@@ -711,24 +711,26 @@ async function load(){
     oos:()=>sb.from('out_of_stock_packages').select('*').order('created_at',{ascending:false}),
     config:()=>sb.from('store_config').select('*')
   };
-  const entries=await Promise.all(Object.entries(q).map(async([k,fn])=>[k,await fn()]));
+
+  const entries=await Promise.all(
+    Object.entries(q).map(async([k,fn])=>[k,await fn()])
+  );
+
   for(const [k,r] of entries){
-  if(r.error) throw r.error;
-  S[k]=r.data||[];
-}
+    if(r.error) throw r.error;
+    S[k]=r.data||[];
+  }
 
-const {data:pkgData,error:pkgError}=await sb
-  .from('game_packages')
-  .select('id,game_key,server_key,name,price,image_url,active,sort_order,source_managed')
-  .limit(500);
+  // Package Data ကို အတည်ပြုခြင်း
+  S.packages = S.packages || [];
 
-if(pkgError) throw pkgError;
+  alert(
+    'Package Count: '+S.packages.length+
+    '\nMLBB: '+S.packages.filter(p=>normKey(p.game_key)==='MLBB').length+
+    '\nPUBG: '+S.packages.filter(p=>normKey(p.game_key)==='PUBG').length
+  );
 
-alert('S.packages = '+S.packages.length);
-
-console.log('S.PACKAGES:',S.packages.length);
-  
-  render()
+  render();
 }
 
 function subscribe(){
