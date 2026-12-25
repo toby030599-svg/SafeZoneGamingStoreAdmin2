@@ -712,7 +712,21 @@ async function load(){
     config:()=>sb.from('store_config').select('*')
   };
   const entries=await Promise.all(Object.entries(q).map(async([k,fn])=>[k,await fn()]));
-  for(const [k,r] of entries){if(r.error)throw r.error;S[k]=r.data||[]}
+  for(const [k,r] of entries){
+  if(r.error) throw r.error;
+  S[k]=r.data||[];
+}
+
+const {data:pkgData,error:pkgError}=await sb
+  .from('game_packages')
+  .select('id,game_key,server_key,name,price,image_url,active,sort_order,source_managed')
+  .limit(500);
+
+if(pkgError) throw pkgError;
+
+S.packages=pkgData||[];
+
+console.log('S.PACKAGES:',S.packages.length);
   
   render()
 }
@@ -823,12 +837,7 @@ function renderPackages(){
       .map(p => String(p.server_key || '').trim())
       .filter(Boolean)
   )].sort((a,b) => a.localeCompare(b));
-alert(
-  'Game: '+game+
-  '\nPackages: '+S.packages.length+
-  '\nServers: '+servers.length+
-  '\nServer list: '+servers.join(', ')
-);
+
   $('oosServer').innerHTML =
     '<option value="">Server ရွေးပါ</option>' +
     servers.map(s =>
