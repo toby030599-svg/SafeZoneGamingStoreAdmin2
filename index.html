@@ -698,12 +698,30 @@ async function boot(){
   subscribe();
 }
 async function load(){
+
+  // 1. Packages ကို အရင်သီးခြားဖတ်မယ်
+  const {data:pkgData,error:pkgError}=await sb
+    .from('game_packages')
+    .select('id,game_key,server_key,name,price,image_url,active,sort_order,source_managed')
+    .order('sort_order')
+    .limit(500);
+
+  if(pkgError){
+    alert('PACKAGE ERROR: '+pkgError.message);
+    throw pkgError;
+  }
+
+  S.packages=pkgData||[];
+
+  // 2. Package Data စစ်ဆေးမယ်
+  console.log('PACKAGES:',S.packages.length);
+
+  // 3. ကျန်တဲ့ Data တွေ ဖတ်မယ်
   const q={
     customers:()=>sb.from('profiles').select('id,email,display_name,status,created_at').eq('role','customer').order('created_at',{ascending:false}).limit(500),
     chats:()=>sb.from('chat_messages').select('*').order('created_at').limit(1500),
     requests:()=>sb.from('account_requests').select('*').order('created_at',{ascending:false}).limit(300),
     games:()=>sb.from('games').select('*').order('sort_order'),
-    packages:()=>sb.from('game_packages').select('id,game_key,server_key,name,price,image_url,active,sort_order,source_managed').order('sort_order').limit(500),
     banners:()=>sb.from('banners').select('*').order('created_at',{ascending:false}),
     promos:()=>sb.from('giveaway_posts').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}),
     alerts:()=>sb.from('alerts').select('*').order('created_at',{ascending:false}),
@@ -721,15 +739,14 @@ async function load(){
     S[k]=r.data||[];
   }
 
-  // Package Data ကို အတည်ပြုခြင်း
-  S.packages = S.packages || [];
-
+  // 4. Package အရေအတွက် အတည်ပြုမယ်
   alert(
-    'Package Count: '+S.packages.length+
+    'Packages: '+S.packages.length+
     '\nMLBB: '+S.packages.filter(p=>normKey(p.game_key)==='MLBB').length+
     '\nPUBG: '+S.packages.filter(p=>normKey(p.game_key)==='PUBG').length
   );
 
+  // 5. Dashboard ပြန်ပြမယ်
   render();
 }
 
