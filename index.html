@@ -780,9 +780,9 @@ async function load(){
     alerts:()=>sb.from('alerts').select('*').order('created_at',{ascending:false}),
     payments:()=>sb.from('payment_methods').select('*').order('method'),
     oos:()=>sb.from('out_of_stock_packages').select('*').order('created_at',{ascending:false}),
-    config:()=>sb.from('store_config').select('*')
+        config:()=>sb.from('store_config').select('*'),
     tickets:()=>sb.from('support_tickets').select('*').order('created_at',{ascending:false}).limit(500),
-ticketMessages:()=>sb.from('support_ticket_messages').select('*').order('created_at').limit(2000)
+    ticketMessages:()=>sb.from('support_ticket_messages').select('*').order('created_at').limit(2000)
   };
 
   const entries=await Promise.all(
@@ -815,10 +815,10 @@ function subscribe(){
     'alerts',
     'payment_methods',
     'out_of_stock_packages',
-    'store_config',
-    'notifications'
+      'store_config',
+    'notifications',
     'support_tickets',
-'support_ticket_messages'
+    'support_ticket_messages'
   ]){
     channels.push(
       sb.channel('admin2-'+tname)
