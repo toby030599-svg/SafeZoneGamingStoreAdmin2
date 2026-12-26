@@ -977,8 +977,10 @@ function renderTickets(){
       <p class="whitespace-pre-wrap break-words">${esc(ticket.description)}</p>
     </div>
     ${messages.map(m=>`
-      <div class="rounded-xl p-3 text-xs ${
+      <div class="ticket-chat-message ${
         m.sender_role==='customer'
+  ?'customer'
+  :'admin'
           ?'bg-[#21183d] mr-6'
           :'bg-indigo-900/70 ml-6 border border-indigo-400/20'
       }">
