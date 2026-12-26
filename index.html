@@ -164,6 +164,53 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
     </section>
 
+    
+<!-- SUPPORT TICKETS -->
+<section id="view-tickets" class="view hide grid gap-3 md:grid-cols-3">
+  <div class="panel space-y-2">
+    <div class="section-heading">
+      <span>🎫</span>
+      <div>
+        <h2>Support Tickets</h2>
+        <p class="muted text-xs">Customer အကူအညီတောင်းခံမှုများ</p>
+      </div>
+    </div>
+    <div id="ticketList" class="max-h-[65vh] space-y-2 overflow-y-auto"></div>
+  </div>
+
+  <div class="panel space-y-3 md:col-span-2">
+    <div>
+      <b id="ticketTitle">Ticket ကိုရွေးပါ</b>
+      <p id="ticketInfo" class="muted text-[10px] break-all"></p>
+    </div>
+
+    <div id="ticketMessages"
+      class="min-h-[220px] max-h-[48vh] overflow-y-auto space-y-2"></div>
+
+    <div class="border-t border-indigo-400/20 pt-3 space-y-2">
+      <label class="text-xs muted">Ticket Status</label>
+      <div class="flex gap-2">
+        <select id="ticketStatus" class="flex-1">
+          <option value="open">Open</option>
+          <option value="in_progress">In Progress</option>
+          <option value="waiting_customer">Waiting Customer</option>
+          <option value="resolved">Resolved</option>
+          <option value="closed">Closed</option>
+        </select>
+        <button type="button" class="btn amber"
+          data-ticket-save>Save</button>
+      </div>
+
+      <form id="ticketReplyForm" class="flex gap-2">
+        <input id="ticketReply" class="flex-1"
+          placeholder="Customer ထံ Reply ပြန်ရန်...">
+        <button class="btn primary shrink-0">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
     <!-- CUSTOMERS -->
     <section id="view-customers" class="view hide space-y-3">
       <div class="panel space-y-3">
@@ -372,6 +419,12 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
 
     <nav class="smart-menu">
       <button class="menu-card active" data-view="chat"><span class="menu-icon">💬</span><span class="menu-copy"><strong data-i18n="tabChat">Chat</strong></span></button>
+     
+<button class="menu-card" data-view="tickets">
+  <span class="menu-icon">🎫</span>
+  <span class="menu-copy"><strong>Tickets</strong></span>
+</button>
+      
       <button class="menu-card" data-view="customers"><span class="menu-icon">👥</span><span class="menu-copy"><strong data-i18n="tabUsers">Users</strong></span></button>
       <button class="menu-card" data-view="packages"><span class="menu-icon">🎮</span><span class="menu-copy"><strong data-i18n="tabPackages">Packages</strong></span></button>
       <button class="menu-card" data-view="content"><span class="menu-icon">🖼️</span><span class="menu-copy"><strong data-i18n="tabContent">Content</strong></span></button>
@@ -413,8 +466,8 @@ const fmt=v=>v?new Date(v).toLocaleString():'—';
 let user=null,profile=null,heartbeat=null,channels=[],selectedChat=null;
 let currentView='chat',lastBackPress=0,lang=localStorage.getItem('sz_admin2_lang')||'my';
 let userFilter='all',pkgGameFilter='ALL',modalAction=null;
-const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promos:[],alerts:[],payments:[],oos:[],config:[],logs:[]};
-
+const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promos:[],alerts:[],payments:[],oos:[],config:[],logs:[],tickets:[],ticketMessages:[]};
+let selectedTicket=null;
 const QUICK_REPLIES={
   my:[
     'ငွေလွှဲပြီးပါက Screenshot ပို့ပေးပါ။',
@@ -728,6 +781,8 @@ async function load(){
     payments:()=>sb.from('payment_methods').select('*').order('method'),
     oos:()=>sb.from('out_of_stock_packages').select('*').order('created_at',{ascending:false}),
     config:()=>sb.from('store_config').select('*')
+    tickets:()=>sb.from('support_tickets').select('*').order('created_at',{ascending:false}).limit(500),
+ticketMessages:()=>sb.from('support_ticket_messages').select('*').order('created_at').limit(2000)
   };
 
   const entries=await Promise.all(
@@ -762,6 +817,8 @@ function subscribe(){
     'out_of_stock_packages',
     'store_config',
     'notifications'
+    'support_tickets',
+'support_ticket_messages'
   ]){
     channels.push(
       sb.channel('admin2-'+tname)
@@ -809,7 +866,7 @@ function render(){
   $('kChats').textContent=new Set(S.chats.filter(x=>x.sender==='customer').map(x=>x.user_id)).size;
   $('kMaint').textContent=isMaint?t('closed'):t('open');
   $('kMaint').className='stat-value text-sm '+(isMaint?'text-rose-300':'text-emerald-300');
-  renderCustomers();renderChat();renderPackages();renderGames();renderContent();renderAlerts();renderOps();renderPayments();renderLogs()
+  renderCustomers();renderChat();renderPackages();renderTickets();renderGames();renderContent();renderAlerts();renderOps();renderPayments();renderLogs()
 }
 
 function renderCustomers(){
@@ -869,6 +926,68 @@ function showChat(){
       <small class="muted text-[9px]">${fmt(x.created_at)}</small>
     </div>`).join('')||`<p class="muted text-xs">${t('noMessages')}</p>`;
   $('chatMessages').scrollTop=$('chatMessages').scrollHeight
+}
+
+function renderTickets(){
+  const list=$('ticketList');
+  const tickets=S.tickets||[];
+
+  if(selectedTicket&&!tickets.some(x=>x.id===selectedTicket)){
+    selectedTicket=null;
+  }
+
+  if(!selectedTicket&&tickets.length){
+    selectedTicket=tickets[0].id;
+  }
+
+  list.innerHTML=tickets.map(t=>`
+    <button type="button"
+      class="item w-full text-left space-y-1 ${selectedTicket===t.id?'border-indigo-400 bg-indigo-950/50':''}"
+      data-ticket="${esc(t.id)}">
+      <div class="flex justify-between gap-2">
+        <b>#${esc(t.ticket_number)}</b>
+        <span class="pill">${esc(t.status)}</span>
+      </div>
+      <div class="text-xs">${esc(t.subject)}</div>
+      <div class="muted text-[10px]">${esc(t.category)} · ${fmt(t.created_at)}</div>
+    </button>
+  `).join('')||'<p class="muted text-xs">Ticket မရှိသေးပါ။</p>';
+
+  const ticket=tickets.find(x=>x.id===selectedTicket);
+  if(!ticket){
+    $('ticketTitle').textContent='Ticket ကိုရွေးပါ';
+    $('ticketInfo').textContent='';
+    $('ticketMessages').innerHTML='';
+    return;
+  }
+
+  $('ticketTitle').textContent='#'+ticket.ticket_number+' · '+ticket.subject;
+  $('ticketInfo').textContent=
+    'Customer UID: '+ticket.user_id+
+    ' | '+ticket.category+
+    ' | '+fmt(ticket.created_at);
+
+  $('ticketStatus').value=ticket.status;
+
+  const messages=S.ticketMessages.filter(x=>x.ticket_id===ticket.id);
+
+  $('ticketMessages').innerHTML=`
+    <div class="item text-xs space-y-2">
+      <b>Customer Description</b>
+      <p class="whitespace-pre-wrap break-words">${esc(ticket.description)}</p>
+    </div>
+    ${messages.map(m=>`
+      <div class="rounded-xl p-3 text-xs ${
+        m.sender_role==='customer'
+          ?'bg-[#21183d] mr-6'
+          :'bg-indigo-900/70 ml-6 border border-indigo-400/20'
+      }">
+        <b>${m.sender_role==='customer'?'Customer':'Admin 2'}</b>
+        <p class="mt-1 whitespace-pre-wrap break-words">${esc(m.message)}</p>
+        <small class="muted">${fmt(m.created_at)}</small>
+      </div>
+    `).join('')}
+  `;
 }
 
 function normKey(v){
@@ -1180,6 +1299,28 @@ document.addEventListener('click',async e=>{
         }
       });
     }
+      
+else if(b.dataset.ticket){
+  selectedTicket=b.dataset.ticket;
+  renderTickets();
+}
+else if(b.dataset.ticketSave!==undefined){
+  if(!selectedTicket)throw Error('Ticket ရွေးချယ်ပါ။');
+
+  const status=$('ticketStatus').value;
+  const {error}=await sb.from('support_tickets')
+    .update({
+      status,
+      updated_at:new Date().toISOString()
+    })
+    .eq('id',selectedTicket);
+
+  if(error)throw error;
+  toast('Ticket Status သိမ်းပြီးပါပြီ။');
+  addLog('Ticket status',selectedTicket+' → '+status);
+  await load();
+}
+
     else if(b.dataset.chat){selectedChat=b.dataset.chat;renderChat()}
     else if(b.dataset.pkgToggle){const p=S.packages.find(x=>x.id===b.dataset.pkgToggle);const {error}=await sb.from('game_packages').update({active:!p.active}).eq('id',p.id);if(error)throw error;addLog('Package toggle',p.name);await load()}
     else if(b.dataset.pkgUpload){
@@ -1232,7 +1373,37 @@ document.querySelectorAll('.menu-card').forEach(b=>b.onclick=()=>switchView(b.da
 $('userSearch').oninput=renderCustomers;
 $('chatSearch').oninput=renderChat;
 $('chatForm').onsubmit=async e=>{e.preventDefault();if(!selectedChat)return toast(t('selectCustToast'));const message=$('chatText').value.trim();if(!message)return;const {error}=await sb.from('chat_messages').insert({user_id:selectedChat,sender:'admin2',sender_id:user.id,message});if(error)return toast(error.message);$('chatText').value='';addLog('Chat reply',selectedChat);await load();showChat()};
-$('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee save');toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
+
+$('ticketReplyForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  try{
+    const ticket=S.tickets.find(x=>x.id===selectedTicket);
+    const message=$('ticketReply').value.trim();
+
+    if(!ticket)return toast('Ticket ရွေးချယ်ပါ။');
+    if(!message)return;
+
+    const {error}=await sb.from('support_ticket_messages').insert({
+      ticket_id:ticket.id,
+      user_id:ticket.user_id,
+      sender_role:'admin2',
+      sender_id:user.id,
+      message
+    });
+
+    if(error)throw error;
+
+    $('ticketReply').value='';
+    addLog('Ticket reply','#'+ticket.ticket_number);
+    toast('Reply ပို့ပြီးပါပြီ။');
+    await load();
+  }catch(err){
+    toast(err.message||String(err));
+  }
+};
+
+  $('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee save');toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
 $('saveRules').onclick=async()=>{try{await saveConfig('rules',{active:$('rulesActive').checked,title:$('rulesTitle').value.trim(),description:$('rulesDesc').value.trim()});addLog('Rules save');toast(t('rulesSaved'));await load()}catch(e){toast(e.message)}};
 $('bannerForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('bannerUrl').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error(t('httpsErr'));const {error}=await sb.from('banners').insert({title:$('bannerTitle').value.trim(),subtitle:$('bannerSubtitle').value.trim(),image_url:image_url||null,clean_image:$('bannerClean').checked,active:true,created_by:user.id});if(error)throw error;e.target.reset();updBannerPrev();addLog('Banner add',$('bannerTitle').value.trim());toast(t('bannerAdded'));await load()}catch(err){toast(err.message)}};
 $('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('promoImage').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error(t('httpsErr'));const {error}=await sb.from('giveaway_posts').insert({title:$('promoTitle').value.trim(),image_url:image_url||null,description:$('promoDesc').value.trim(),active:$('promoActive').checked,pinned:$('promoPinned').checked,created_by:user.id});if(error)throw error;e.target.reset();updPromoPrev();addLog('Promo add',$('promoTitle').value.trim());toast(t('promoAdded'));await load()}catch(err){toast(err.message)}};
