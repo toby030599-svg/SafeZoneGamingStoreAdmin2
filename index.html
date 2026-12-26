@@ -82,6 +82,66 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
 #toast{max-width:calc(100vw - 28px);text-align:center;border:1px solid rgba(129,140,248,.35);background:#21183d!important;box-shadow:0 12px 30px #0008;line-height:1.5}
 @media(max-width:760px){.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.who-label{display:none!important}}
 @media(max-width:420px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ADMIN 2 SUPPORT TICKET UI */
+.ticket-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+  gap: 14px;
+}
+.ticket-panel {
+  background: #15102b;
+  border: 1px solid #514779;
+  border-radius: 17px;
+  padding: 15px;
+  min-width: 0;
+}
+.ticket-list-card {
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  border: 1px solid #514779;
+  border-radius: 13px;
+  background: #100d22;
+  color: #fff;
+}
+.ticket-list-card.selected {
+  background: #29204b;
+  border-color: #a78bfa;
+}
+.ticket-chat-message {
+  padding: 13px;
+  border-radius: 13px;
+  border: 1px solid #514779;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ticket-chat-message.customer {
+  margin-right: 18px;
+  background: #29204b;
+}
+.ticket-chat-message.admin {
+  margin-left: 18px;
+  background: #123047;
+  border-color: #28718b;
+}
+.ticket-panel label {
+  display: block;
+  margin-bottom: 6px;
+  color: #ddd6fe;
+  font-weight: 800;
+  font-size: 13px;
+}
+.ticket-panel input,
+.ticket-panel select {
+  min-height: 44px;
+  font-size: 14px !important;
+  border-color: #7165b8 !important;
+}
+@media(max-width:760px) {
+  .ticket-layout { grid-template-columns: 1fr; }
+  .ticket-panel { padding: 13px; }
+}
 </style>
 </head>
 <body>
@@ -166,51 +226,64 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
 
     
 <!-- SUPPORT TICKETS -->
-<section id="view-tickets" class="view hide grid gap-3 md:grid-cols-3">
-  <div class="panel space-y-2">
-    <div class="section-heading">
-      <span>🎫</span>
-      <div>
-        <h2>Support Tickets</h2>
-        <p class="muted text-xs">Customer အကူအညီတောင်းခံမှုများ</p>
-      </div>
+<section id="view-tickets" class="view hide space-y-3">
+  <div class="section-heading">
+    <span>🎧</span>
+    <div>
+      <h2>Support Center</h2>
+      <p class="muted text-xs">Customer Support Tickets များကို စီမံရန်</p>
     </div>
-    <div id="ticketList" class="max-h-[65vh] space-y-2 overflow-y-auto"></div>
   </div>
 
-  <div class="panel space-y-3 md:col-span-2">
-    <div>
-      <b id="ticketTitle">Ticket ကိုရွေးပါ</b>
-      <p id="ticketInfo" class="muted text-[10px] break-all"></p>
+  <div class="ticket-layout">
+    <div class="ticket-panel space-y-3">
+      <h3 class="font-black text-violet-200 text-base">
+        📋 Ticket List
+      </h3>
+      <div id="ticketList"
+        class="max-h-[70vh] space-y-2 overflow-y-auto"></div>
     </div>
 
-    <div id="ticketMessages"
-      class="min-h-[220px] max-h-[48vh] overflow-y-auto space-y-2"></div>
-
-    <div class="border-t border-indigo-400/20 pt-3 space-y-2">
-      <label class="text-xs muted">Ticket Status</label>
-      <div class="flex gap-2">
-        <select id="ticketStatus" class="flex-1">
-          <option value="open">Open</option>
-          <option value="in_progress">In Progress</option>
-          <option value="waiting_customer">Waiting Customer</option>
-          <option value="resolved">Resolved</option>
-          <option value="closed">Closed</option>
-        </select>
-        <button type="button" class="btn amber"
-          data-ticket-save>Save</button>
+    <div class="ticket-panel space-y-4">
+      <div>
+        <b id="ticketTitle" class="text-base text-white">
+          Ticket ကိုရွေးပါ
+        </b>
+        <p id="ticketInfo"
+          class="muted text-xs mt-2 break-all leading-6"></p>
       </div>
 
-      <form id="ticketReplyForm" class="flex gap-2">
-        <input id="ticketReply" class="flex-1"
-          placeholder="Customer ထံ Reply ပြန်ရန်...">
-        <button class="btn primary shrink-0">Send</button>
-      </form>
+      <div id="ticketMessages"
+        class="min-h-[220px] max-h-[48vh] overflow-y-auto space-y-3"></div>
+
+      <div class="border-t border-violet-400/30 pt-4 space-y-3">
+        <div>
+          <label for="ticketStatus">Ticket Status</label>
+          <div class="flex gap-2">
+            <select id="ticketStatus" class="flex-1">
+              <option value="open">Open</option>
+              <option value="in_progress">In Progress</option>
+              <option value="waiting_customer">Waiting Customer</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+            <button type="button" class="btn amber"
+              data-ticket-save>Save</button>
+          </div>
+        </div>
+
+        <form id="ticketReplyForm" class="space-y-2">
+          <label for="ticketReply">Reply to Customer</label>
+          <input id="ticketReply"
+            placeholder="Customer ထံ Reply ပြန်ရန်...">
+          <button class="btn primary w-full min-h-[44px]">
+            Send Reply
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 </section>
-
-
     <!-- CUSTOMERS -->
     <section id="view-customers" class="view hide space-y-3">
       <div class="panel space-y-3">
@@ -421,7 +494,7 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       <button class="menu-card active" data-view="chat"><span class="menu-icon">💬</span><span class="menu-copy"><strong data-i18n="tabChat">Chat</strong></span></button>
      
 <button class="menu-card" data-view="tickets">
-  <span class="menu-icon">🎫</span>
+  <span class="menu-icon">🎧</span>
   <span class="menu-copy"><strong>Tickets</strong></span>
 </button>
       
@@ -838,7 +911,43 @@ function subscribe(){
               );
             }
 
-            load().catch(e=>toast(e.message));
+            if(tname==='support_tickets'){
+  const row=payload.new||payload.old;
+
+  if(row){
+    if(payload.eventType==='DELETE'){
+      S.tickets=S.tickets.filter(x=>x.id!==row.id);
+    }else{
+      const index=S.tickets.findIndex(x=>x.id===row.id);
+      if(index>=0){
+        S.tickets[index]={...S.tickets[index],...row};
+      }else{
+        S.tickets.unshift(row);
+      }
+    }
+    renderTickets();
+  }
+  return;
+}
+
+if(tname==='support_ticket_messages'){
+  const row=payload.new||payload.old;
+
+  if(row){
+    if(payload.eventType==='DELETE'){
+      S.ticketMessages=S.ticketMessages.filter(x=>x.id!==row.id);
+    }else if(!S.ticketMessages.some(x=>x.id===row.id)){
+      S.ticketMessages.push(row);
+      S.ticketMessages.sort(
+        (a,b)=>new Date(a.created_at)-new Date(b.created_at)
+      );
+    }
+    renderTickets();
+  }
+  return;
+}
+
+load().catch(e=>toast(e.message));
           }
         )
         .subscribe(status=>{
@@ -967,7 +1076,9 @@ function renderTickets(){
     ' | '+ticket.category+
     ' | '+fmt(ticket.created_at);
 
+  if(document.activeElement!==$('ticketStatus')){
   $('ticketStatus').value=ticket.status;
+  }
 
   const messages=S.ticketMessages.filter(x=>x.ticket_id===ticket.id);
 
@@ -1309,18 +1420,37 @@ else if(b.dataset.ticket){
 else if(b.dataset.ticketSave!==undefined){
   if(!selectedTicket)throw Error('Ticket ရွေးချယ်ပါ။');
 
+  const id=selectedTicket;
   const status=$('ticketStatus').value;
-  const {error}=await sb.from('support_tickets')
-    .update({
-      status,
-      updated_at:new Date().toISOString()
-    })
-    .eq('id',selectedTicket);
+  const oldText=b.textContent;
 
-  if(error)throw error;
-  toast('Ticket Status သိမ်းပြီးပါပြီ။');
-  addLog('Ticket status',selectedTicket+' → '+status);
-  await load();
+  b.disabled=true;
+  b.textContent='Saving...';
+
+  try{
+    const {data,error}=await sb.from('support_tickets')
+      .update({
+        status,
+        updated_at:new Date().toISOString()
+      })
+      .eq('id',id)
+      .select('*')
+      .single();
+
+    if(error)throw error;
+
+    const index=S.tickets.findIndex(x=>x.id===id);
+    if(index>=0)S.tickets[index]={...S.tickets[index],...data};
+
+    renderTickets();
+    $('ticketStatus').value=status;
+
+    toast('Ticket Status သိမ်းပြီးပါပြီ။');
+    addLog('Ticket status',id+' → '+status);
+  }finally{
+    b.disabled=false;
+    b.textContent=oldText;
+  }
 }
 
     else if(b.dataset.chat){selectedChat=b.dataset.chat;renderChat()}
@@ -1386,20 +1516,28 @@ $('ticketReplyForm').onsubmit=async e=>{
     if(!ticket)return toast('Ticket ရွေးချယ်ပါ။');
     if(!message)return;
 
-    const {error}=await sb.from('support_ticket_messages').insert({
-      ticket_id:ticket.id,
-      user_id:ticket.user_id,
-      sender_role:'admin2',
-      sender_id:user.id,
-      message
-    });
+    const {data,error}=await sb.from('support_ticket_messages')
+  .insert({
+    ticket_id:ticket.id,
+    user_id:ticket.user_id,
+    sender_role:'admin2',
+    sender_id:user.id,
+    message
+  })
+  .select('*')
+  .single();
 
     if(error)throw error;
 
     $('ticketReply').value='';
-    addLog('Ticket reply','#'+ticket.ticket_number);
-    toast('Reply ပို့ပြီးပါပြီ။');
-    await load();
+
+if(!S.ticketMessages.some(x=>x.id===data.id)){
+  S.ticketMessages.push(data);
+}
+
+renderTickets();
+addLog('Ticket reply','#'+ticket.ticket_number);
+toast('Reply ပို့ပြီးပါပြီ။');
   }catch(err){
     toast(err.message||String(err));
   }
