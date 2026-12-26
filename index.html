@@ -745,17 +745,56 @@ async function load(){
   render();
 }
 
+
 function subscribe(){
   if(channels.length)return;
-  for(const tname of ['profiles','chat_messages','account_requests','games','game_packages','banners','giveaway_posts','alerts','payment_methods','out_of_stock_packages','store_config']){
+
+  for(const tname of [
+    'profiles',
+    'chat_messages',
+    'account_requests',
+    'games',
+    'game_packages',
+    'banners',
+    'giveaway_posts',
+    'alerts',
+    'payment_methods',
+    'out_of_stock_packages',
+    'store_config',
+    'notifications'
+  ]){
     channels.push(
       sb.channel('admin2-'+tname)
-        .on('postgres_changes',{event:'*',schema:'public',table:tname},()=>load().catch(e=>toast(e.message)))
+        .on(
+          'postgres_changes',
+          {event:'*',schema:'public',table:tname},
+          payload=>{
+            if(
+              tname==='notifications' &&
+              payload.eventType==='INSERT'
+            ){
+              const n=payload.new||{};
+              toast(
+                (n.title||'New Notification')+
+                ': '+
+                (n.body||'')
+              );
+            }
+
+            load().catch(e=>toast(e.message));
+          }
+        )
         .subscribe(status=>{
           if(status==='SUBSCRIBED')setLiveStatus(true);
-          if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')setLiveStatus(false);
+          if(
+            status==='CHANNEL_ERROR' ||
+            status==='TIMED_OUT' ||
+            status==='CLOSED'
+          ){
+            setLiveStatus(false);
+          }
         })
-    )
+    );
   }
 }
 
