@@ -910,7 +910,14 @@ function subscribe(){
                 (n.body||'')
               );
             }
-
+if(
+  tname==='chat_messages' &&
+  payload.eventType==='INSERT' &&
+  payload.new?.sender==='customer'
+){
+  const msg=payload.new;
+  toast('💬 New Customer Chat · '+(msg.message||'').slice(0,100));
+}
             if(tname==='support_tickets'){
   const row=payload.new||payload.old;
 
