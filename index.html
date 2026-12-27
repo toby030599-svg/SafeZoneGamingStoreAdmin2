@@ -964,8 +964,18 @@ if(tname==='support_ticket_messages'){
 load().catch(e=>toast(e.message));
           }
         )
-        .subscribe(status=>{
+                .subscribe(status=>{
+          if(
+            tname==='support_tickets' ||
+            tname==='notifications'
+          ){
+            toast(
+              tname+' Realtime: '+status
+            );
+          }
+
           if(status==='SUBSCRIBED')setLiveStatus(true);
+
           if(
             status==='CHANNEL_ERROR' ||
             status==='TIMED_OUT' ||
