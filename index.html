@@ -964,26 +964,37 @@ if(tname==='support_ticket_messages'){
 load().catch(e=>toast(e.message));
           }
         )
-                .subscribe(status=>{
-          if(
-            tname==='support_tickets' ||
-            tname==='notifications'
-          ){
-            toast(
-              tname+' Realtime: '+status
-            );
-          }
+                .subscribe((status, err)=>{
+  if(
+    tname==='support_tickets' ||
+    tname==='notifications'
+  ){
+    const detail=err?.message || (
+      err ? JSON.stringify(err) : 'No error detail'
+    );
 
-          if(status==='SUBSCRIBED')setLiveStatus(true);
+    toast(
+      tname+' Realtime: '+status+
+      ' · '+detail
+    );
 
-          if(
-            status==='CHANNEL_ERROR' ||
-            status==='TIMED_OUT' ||
-            status==='CLOSED'
-          ){
-            setLiveStatus(false);
-          }
-        })
+    if(err) console.error(
+      'SafeZone Realtime Error:',
+      tname,
+      err
+    );
+  }
+
+  if(status==='SUBSCRIBED')setLiveStatus(true);
+
+  if(
+    status==='CHANNEL_ERROR' ||
+    status==='TIMED_OUT' ||
+    status==='CLOSED'
+  ){
+    setLiveStatus(false);
+  }
+})
     );
   }
     channels.push(
