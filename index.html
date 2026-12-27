@@ -1064,7 +1064,7 @@ function render(){
   $('kChats').textContent=new Set(S.chats.filter(x=>x.sender==='customer').map(x=>x.user_id)).size;
   $('kMaint').textContent=isMaint?t('closed'):t('open');
   $('kMaint').className='stat-value text-sm '+(isMaint?'text-rose-300':'text-emerald-300');
-  renderCustomers();renderChat();renderPackages();renderTickets();renderGames();renderContent();renderAlerts();renderOps();renderPayments();renderLogs()
+  renderCustomers();renderChat();renderPackages();renderTickets();renderGames();renderContent();renderAlerts();renderOps();renderPayments();renderLogs();renderUnreadBadges()
 }
 
 function renderCustomers(){
