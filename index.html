@@ -923,7 +923,11 @@ if(
 }
             if(tname==='support_tickets'){
   const row=payload.new||payload.old;
-
+if(
+  payload.eventType==='INSERT'
+){
+  toast('🎫 New Support Ticket Received');
+}
   if(row){
     if(payload.eventType==='DELETE'){
       S.tickets=S.tickets.filter(x=>x.id!==row.id);
