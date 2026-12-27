@@ -1126,19 +1126,54 @@ function showChat(){
   $('chatMessages').scrollTop=$('chatMessages').scrollHeight
 }
 
-function renderTickets(){
-  const list=$('ticketList');
-  const tickets=S.tickets||[];
 
-  if(selectedTicket&&!tickets.some(x=>x.id===selectedTicket)){
-    selectedTicket=null;
+const ticketImageCache = new Map();
+
+async function getTicketImageUrl(path) {
+  if (!path) return null;
+
+  const cached = ticketImageCache.get(path);
+  if (cached && cached.expires > Date.now()) {
+    return cached.url;
   }
 
-  if(!selectedTicket&&tickets.length){
-    selectedTicket=tickets[0].id;
+  const { data, error } = await sb.storage
+    .from('support-attachments')
+    .createSignedUrl(path, 3600);
+
+  if (error) {
+    console.error('Ticket image error:', error);
+    return null;
   }
 
-  list.innerHTML=tickets.map(t=>`
+  const url = data?.signedUrl || null;
+
+  if (url) {
+    ticketImageCache.set(path, {
+      url,
+      expires: Date.now() + 3000000
+    });
+  }
+
+  return url;
+}
+
+let ticketRenderVersion = 0;
+
+async function renderTickets() {
+  const version = ++ticketRenderVersion;
+  const list = $('ticketList');
+  const tickets = S.tickets || [];
+
+  if (selectedTicket && !tickets.some(x => x.id === selectedTicket)) {
+    selectedTicket = null;
+  }
+
+  if (!selectedTicket && tickets.length) {
+    selectedTicket = tickets[0].id;
+  }
+
+  list.innerHTML = tickets.map(t => `
     <button type="button"
       class="item w-full text-left space-y-1 ${selectedTicket===t.id?'border-indigo-400 bg-indigo-950/50':''}"
       data-ticket="${esc(t.id)}">
@@ -1149,34 +1184,67 @@ function renderTickets(){
       <div class="text-xs">${esc(t.subject)}</div>
       <div class="muted text-[10px]">${esc(t.category)} · ${fmt(t.created_at)}</div>
     </button>
-  `).join('')||'<p class="muted text-xs">Ticket မရှိသေးပါ။</p>';
+  `).join('') || '<p class="muted text-xs">Ticket မရှိသေးပါ။</p>';
 
-  const ticket=tickets.find(x=>x.id===selectedTicket);
-  if(!ticket){
-    $('ticketTitle').textContent='Ticket ကိုရွေးပါ';
-    $('ticketInfo').textContent='';
-    $('ticketMessages').innerHTML='';
+  const ticket = tickets.find(x => x.id === selectedTicket);
+
+  if (!ticket) {
+    $('ticketTitle').textContent = 'Ticket ကိုရွေးပါ';
+    $('ticketInfo').textContent = '';
+    $('ticketMessages').innerHTML = '';
     return;
   }
 
-  $('ticketTitle').textContent='#'+ticket.ticket_number+' · '+ticket.subject;
-  $('ticketInfo').textContent=
-    'Customer UID: '+ticket.user_id+
-    ' | '+ticket.category+
-    ' | '+fmt(ticket.created_at);
+  $('ticketTitle').textContent =
+    '#' + ticket.ticket_number + ' · ' + ticket.subject;
 
-  if(document.activeElement!==$('ticketStatus')){
-  $('ticketStatus').value=ticket.status;
+  $('ticketInfo').textContent =
+    'Customer UID: ' + ticket.user_id +
+    ' | ' + ticket.category +
+    ' | ' + fmt(ticket.created_at);
+
+  if (document.activeElement !== $('ticketStatus')) {
+    $('ticketStatus').value = ticket.status;
   }
 
-  const messages=S.ticketMessages.filter(x=>x.ticket_id===ticket.id);
+  const imageUrl = ticket.screenshot_path
+    ? await getTicketImageUrl(ticket.screenshot_path)
+    : null;
 
-  $('ticketMessages').innerHTML=`
+  if (version !== ticketRenderVersion) return;
+
+  const messages = S.ticketMessages.filter(
+    x => x.ticket_id === ticket.id
+  );
+
+  $('ticketMessages').innerHTML = `
     <div class="item text-xs space-y-2">
       <b>Customer Description</b>
       <p class="whitespace-pre-wrap break-words">${esc(ticket.description)}</p>
+
+      ${ticket.screenshot_path ? `
+        <div class="mt-3 space-y-2">
+          <b>📷 Customer Attachment</b>
+          ${imageUrl ? `
+            <a href="${esc(imageUrl)}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="block">
+              <img src="${esc(imageUrl)}"
+                   alt="Customer Support Attachment"
+                   style="width:100%;max-width:420px;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid #7165b8;display:block;">
+            </a>
+            <small class="muted">ပုံကိုနှိပ်ပြီး အကြီးကြည့်နိုင်သည်။</small>
+          ` : `
+            <p class="text-amber-300 text-xs">
+              ပုံဖတ်မရပါ။ Permission သို့မဟုတ် Storage Path စစ်ဆေးပါ။
+            </p>
+          `}
+        </div>
+      ` : ''}
     </div>
-    ${messages.map(m=>`
+
+    ${messages.map(m => `
       <div class="ticket-chat-message ${m.sender_role === 'customer' ? 'customer' : 'admin'}">
         <b>${m.sender_role==='customer'?'Customer':'Admin 2'}</b>
         <p class="mt-1 whitespace-pre-wrap break-words">${esc(m.message)}</p>
@@ -1185,6 +1253,7 @@ function renderTickets(){
     `).join('')}
   `;
 }
+
 
 function normKey(v){
   return String(v ?? '').trim().toUpperCase();
