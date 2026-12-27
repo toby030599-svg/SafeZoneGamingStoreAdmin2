@@ -491,11 +491,16 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     </section>
 
     <nav class="smart-menu">
-      <button class="menu-card active" data-view="chat"><span class="menu-icon">💬</span><span class="menu-copy"><strong data-i18n="tabChat">Chat</strong></span></button>
-     
+      <button class="menu-card active" data-view="chat">
+  <span class="menu-icon">💬</span>
+  <span class="menu-copy"><strong data-i18n="tabChat">Chat</strong></span>
+  <span id="chatUnreadBadge" class="badge-new hide">0</span>
+</button>
+
 <button class="menu-card" data-view="tickets">
   <span class="menu-icon">🎧</span>
   <span class="menu-copy"><strong>Tickets</strong></span>
+  <span id="ticketUnreadBadge" class="badge-new hide">0</span>
 </button>
       
       <button class="menu-card" data-view="customers"><span class="menu-icon">👥</span><span class="menu-copy"><strong data-i18n="tabUsers">Users</strong></span></button>
@@ -539,7 +544,7 @@ const fmt=v=>v?new Date(v).toLocaleString():'—';
 let user=null,profile=null,heartbeat=null,channels=[],selectedChat=null;
 let currentView='chat',lastBackPress=0,lang=localStorage.getItem('sz_admin2_lang')||'my';
 let userFilter='all',pkgGameFilter='ALL',modalAction=null;
-const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promos:[],alerts:[],payments:[],oos:[],config:[],logs:[],tickets:[],ticketMessages:[]};
+const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promos:[],alerts:[],payments:[],oos:[],config:[],logs:[],tickets:[],ticketMessages:[],notifications:[],notificationReads:[]};
 let selectedTicket=null;
 const QUICK_REPLIES={
   my:[
@@ -855,7 +860,9 @@ async function load(){
     oos:()=>sb.from('out_of_stock_packages').select('*').order('created_at',{ascending:false}),
         config:()=>sb.from('store_config').select('*'),
     tickets:()=>sb.from('support_tickets').select('*').order('created_at',{ascending:false}).limit(500),
-    ticketMessages:()=>sb.from('support_ticket_messages').select('*').order('created_at').limit(2000)
+    ticketMessages:()=>sb.from('support_ticket_messages').select('*').order('created_at').limit(2000),
+    notifications:()=>sb.from('notifications').select('id,title,body,created_at').in('title',['New Customer Chat','New Support Ticket','New Support Ticket Message']).order('created_at',{ascending:false}).limit(1000),
+notificationReads:()=>sb.from('notification_reads').select('notification_id').eq('user_id',user.id)
   };
 
   const entries=await Promise.all(
