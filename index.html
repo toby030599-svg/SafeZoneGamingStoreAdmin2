@@ -900,16 +900,19 @@ function subscribe(){
           {event:'*',schema:'public',table:tname},
           payload=>{
             if(
-              tname==='notifications' &&
-              payload.eventType==='INSERT'
-            ){
-              const n=payload.new||{};
-              toast(
-                (n.title||'New Notification')+
-                ': '+
-                (n.body||'')
-              );
-            }
+  tname==='notifications' &&
+  payload.eventType==='INSERT'
+){
+  const n=payload.new||{};
+
+  if(n.title!=='New Customer Chat'){
+    toast(
+      (n.title||'New Notification')+
+      ': '+
+      (n.body||'')
+    );
+  }
+  }
 if(
   tname==='chat_messages' &&
   payload.eventType==='INSERT' &&
