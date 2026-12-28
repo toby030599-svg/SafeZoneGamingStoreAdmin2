@@ -2687,7 +2687,8 @@ else if(b.dataset.ticketSave!==undefined){
   $('promoPinned').checked=!!p.pinned;
 
   updPromoPrev();
-
+$('promoSubmitBtn').textContent='Giveaway ပြင်ဆင်မည်';
+$('promoCancelBtn').classList.remove('hide');
   $('promoForm').scrollIntoView({
     behavior:'smooth',
     block:'center'
