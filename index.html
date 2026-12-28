@@ -1488,6 +1488,7 @@ function bindImagePreview(inputEl,previewEl,labelKey=''){
   return update;
 }
 const updBannerPrev=bindImagePreview($('bannerUrl'),$('bannerPreview'));
+  const updBannerFilePrev=bindImagePreview($('bannerFile'),$('bannerPreview'));
 const updPromoPrev=bindImagePreview($('promoImage'),$('promoPreview'));
 
 function renderPayPreview(){
@@ -1760,7 +1761,8 @@ $('bannerForm').onsubmit=async e=>{
     if(error)throw error;
 
     e.target.reset();
-    updBannerPrev();
+updBannerPrev();
+updBannerFilePrev();
     addLog('Banner add',title);
     toast(t('bannerAdded'));
     await load();
