@@ -2281,7 +2281,44 @@ const ctaText=$('bannerCtaText').value.trim();
 });
 
 renderBannerLivePreview();
-const updPromoPrev=bindImagePreview($('promoImage'),$('promoPreview'));
+
+let promoPreviewObjectUrl='';
+let promoPreviewFile=null;
+
+const updPromoPrev=()=>{
+  const file=$('promoImageFile').files?.[0]||null;
+  const rawUrl=$('promoImage').value.trim();
+
+  if(file!==promoPreviewFile){
+    if(promoPreviewObjectUrl){
+      URL.revokeObjectURL(promoPreviewObjectUrl);
+    }
+    promoPreviewObjectUrl=file
+      ? URL.createObjectURL(file)
+      : '';
+    promoPreviewFile=file;
+  }
+
+  const src=promoPreviewObjectUrl||
+    (/^https:\/\//i.test(rawUrl)?rawUrl:'');
+
+  if(src){
+    $('promoPreview').innerHTML=`
+      <img src="${esc(src)}"
+        style="width:100%;max-height:220px;object-fit:contain;border-radius:12px">
+    `;
+    $('promoPreview').classList.remove('hide');
+  }else{
+    $('promoPreview').innerHTML='';
+    $('promoPreview').classList.add('hide');
+  }
+};
+
+['promoImage','promoImageFile'].forEach(id=>{
+  $(id).addEventListener('input',updPromoPrev);
+  $(id).addEventListener('change',updPromoPrev);
+});
+
 function toLocalDateTimeInput(value){
   if(!value)return '';
   const d=new Date(value);
