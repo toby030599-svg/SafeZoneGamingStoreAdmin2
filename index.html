@@ -1753,6 +1753,7 @@ toast('Reply ပို့ပြီးပါပြီ။');
   $('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee save');toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
 $('saveRules').onclick=async()=>{try{await saveConfig('rules',{active:$('rulesActive').checked,title:$('rulesTitle').value.trim(),description:$('rulesDesc').value.trim()});addLog('Rules save');toast(t('rulesSaved'));await load()}catch(e){toast(e.message)}};
 
+
 $('bannerForm').onsubmit=async e=>{
   e.preventDefault();
   try{
@@ -1768,29 +1769,45 @@ $('bannerForm').onsubmit=async e=>{
       throw Error(t('httpsErr'));
     }
 
-    const {error}=await sb.from('banners').insert({
+    const data={
       title,
       subtitle:$('bannerSubtitle').value.trim(),
       highlight_label:$('bannerHighlight').value.trim(),
       design_preset:$('bannerPreset').value,
       image_url:image_url||null,
-      clean_image:$('bannerClean').checked,
-      active:true,
-      created_by:user.id
-    });
+      clean_image:$('bannerClean').checked
+    };
 
-    if(error)throw error;
+    let result;
 
+    if(editingBannerId){
+      result=await sb.from('banners')
+        .update(data)
+        .eq('id',editingBannerId);
+    }else{
+      result=await sb.from('banners').insert({
+        ...data,
+        active:true,
+        created_by:user.id
+      });
+    }
+
+    if(result.error)throw result.error;
+
+    const wasEditing=!!editingBannerId;
+    editingBannerId=null;
     e.target.reset();
-updBannerPrev();
-updBannerFilePrev();
-    addLog('Banner add',title);
-    toast(t('bannerAdded'));
+    updBannerPrev();
+    updBannerFilePrev();
+
+    addLog(wasEditing?'Banner update':'Banner add',title);
+    toast(wasEditing?'Banner ပြင်ဆင်ပြီးပါပြီ':t('bannerAdded'));
     await load();
   }catch(err){
     toast(err.message);
   }
 };
+
 
   $('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('promoImage').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error(t('httpsErr'));const {error}=await sb.from('giveaway_posts').insert({title:$('promoTitle').value.trim(),image_url:image_url||null,description:$('promoDesc').value.trim(),active:$('promoActive').checked,pinned:$('promoPinned').checked,created_by:user.id});if(error)throw error;e.target.reset();updPromoPrev();addLog('Promo add',$('promoTitle').value.trim());toast(t('promoAdded'));await load()}catch(err){toast(err.message)}};
 $('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();addLog('Alert send',$('alertTitle').value.trim());toast(t('alertSent'));await load()}catch(err){toast(err.message)}};
