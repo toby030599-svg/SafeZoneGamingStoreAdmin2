@@ -865,6 +865,69 @@ body:has(#app:not(.hide)) .dashboard-main{
     padding:13px;
   }
 }
+  
+/* SAFEZONE PACKAGE CARD VISUAL UPGRADE */
+#packages .item {
+  transition: transform .2s ease, border-color .2s ease,
+              box-shadow .2s ease;
+  min-width: 0;
+}
+
+#packages .item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34,211,238,.48);
+  box-shadow: 0 12px 28px rgba(0,0,0,.32),
+              0 0 18px rgba(139,92,246,.10);
+}
+
+#packages .item > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#packages .item .pill {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+
+#packages .item .status-active {
+  border: 1px solid rgba(52,211,153,.35);
+  background: rgba(16,185,129,.12);
+  color: #6ee7b7;
+}
+
+#packages .item .status-paused {
+  border: 1px solid rgba(251,191,36,.35);
+  background: rgba(245,158,11,.12);
+  color: #fcd34d;
+}
+
+#packages .item .text-cyan-300 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 800;
+}
+
+#packages .item button {
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+@media(max-width:600px) {
+  #packages .item:hover {
+    transform: none;
+  }
+}
+
 </style>
 </head>
 <body>
