@@ -1455,7 +1455,9 @@ function renderContent(){
   const m=c.marquee||{};$('marqueeActive').checked=m.active!==false;$('marqueeText').value=m.text||'';
   $('marqueeSavedPreview').textContent=t('savedCurrent')+(m.text||'—');
   const r=c.rules||{};$('rulesActive').checked=r.active!==false;$('rulesTitle').value=r.title||'';$('rulesDesc').value=r.description||'';
-$('banners').innerHTML = S.banners.map(b => {
+$('banners').innerHTML = [...S.banners]
+.sort((a,b)=>(Number(b.priority)||0)-(Number(a.priority)||0))
+.map(b => {
   const image = b.image_url
     ? '<img src="' + esc(b.image_url) + '" alt="Banner" style="width:88px;height:64px;object-fit:cover;border-radius:10px">'
     : '<div class="preview-box flex items-center justify-center" style="width:88px;height:64px">🖼️</div>';
