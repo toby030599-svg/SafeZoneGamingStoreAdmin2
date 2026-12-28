@@ -806,7 +806,65 @@ body:has(#app:not(.hide)) .dashboard-main{
     min-height: 38px;
   }
 }
+/* SAFEZONE PREMIUM PACKAGE CARDS */
+#packages{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
 
+#packages .item{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:15px;
+  border:1px solid rgba(167,139,250,.28);
+  border-radius:18px;
+  background:
+    radial-gradient(circle at top right,rgba(34,211,238,.07),transparent 45%),
+    linear-gradient(145deg,#1c1534,#100c20);
+  box-shadow:0 8px 22px rgba(0,0,0,.24);
+}
+
+#packages .item > div:first-child{
+  align-items:flex-start;
+}
+
+#packages .item b{
+  color:#f5f3ff;
+  font-size:12px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+#packages .item .text-cyan-300{
+  padding:9px 11px;
+  border:1px solid rgba(34,211,238,.2);
+  border-radius:11px;
+  background:rgba(8,145,178,.08);
+  font-size:13px;
+}
+
+#packages .item button{
+  min-height:40px;
+  border-radius:11px;
+}
+
+#packages .item input[type="file"]{
+  font-size:10px!important;
+  padding:8px!important;
+}
+
+@media(max-width:600px){
+  #packages{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  #packages .item{
+    padding:13px;
+  }
+}
 </style>
 </head>
 <body>
