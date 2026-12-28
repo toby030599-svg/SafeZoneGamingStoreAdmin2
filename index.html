@@ -896,33 +896,87 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
       </div>
 
 
-      <div class="panel space-y-3">
-        <div class="section-heading"><span>🎁</span><div><h2 data-i18n="promoTitleHead">Giveaway / Promotion ပို့စ်များ</h2><p data-i18n="promoHint">Post တင်ခြင်း၊ Pin လုပ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
-        <form id="promoForm" class="space-y-2">
-          <input id="promoTitle" data-i18n-ph="postTitlePh" placeholder="ပို့စ်ခေါင်းစဉ်" required>
-          <input id="promoImage" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (မထည့်လည်းရ)">
-          <textarea id="promoDesc" rows="2" data-i18n-ph="descPh" placeholder="အကြောင်းအရာ"></textarea>
-          <div id="promoPreview" class="preview-box hide"></div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex gap-4">
-              <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="promoActive" type="checkbox" checked class="!w-auto"> <span data-i18n="runNow">ချက်ချင်းပြမည်</span></label>
-              <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="promoPinned" type="checkbox" class="!w-auto"> <span data-i18n="pinPost">ထိပ်ဆုံးတင် (Pin)</span></label>
-            </div>
-            <button class="btn primary" data-i18n="addPost">ပို့စ်တင်မည်</button>
-          </div>
-        </form>
-        <div id="promos" class="grid gap-2 sm:grid-cols-2"></div>
-      </div>
+      
+<div class="panel space-y-3">
+  <div class="section-heading">
+    <span>🎁</span>
+    <div>
+      <h2>Giveaway / Promotion</h2>
+      <p>ပို့စ်၊ ပုံ၊ စတင်ချိန်နှင့် ပြီးဆုံးချိန် စီမံရန်</p>
+    </div>
+  </div>
 
-      <div class="panel space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="section-heading"><span>📜</span><div><h2 data-i18n="rulesTitleHead">ဆိုင်စည်းကမ်းနှင့် အချက်အလက်</h2><p data-i18n="rulesHint">ဆိုင်စည်းကမ်းနှင့် အချက်အလက်များ</p></div></div>
-          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="rulesActive" type="checkbox" class="!w-auto"> <span data-i18n="activeLabel">ဖွင့်ထားမည်</span></label>
-        </div>
-        <input id="rulesTitle" data-i18n-ph="rulesTitlePh" placeholder="စည်းကမ်းခေါင်းစဉ်">
-        <textarea id="rulesDesc" rows="3" data-i18n-ph="rulesDescPh" placeholder="ဆိုင်စည်းကမ်း အသေးစိတ်"></textarea>
-        <button id="saveRules" class="btn primary" data-i18n="saveRules">စည်းကမ်း သိမ်းမည်</button>
+  <form id="promoForm" class="space-y-2">
+    <input id="promoTitle" placeholder="ပို့စ်ခေါင်းစဉ်" required>
+
+    <input id="promoImage" placeholder="HTTPS Image URL (Optional)">
+
+    <label class="text-xs muted">သို့မဟုတ် ပုံ Upload လုပ်ပါ</label>
+    <input id="promoImageFile" type="file"
+      accept="image/png,image/jpeg,image/webp">
+
+    <div id="promoPreview" class="preview-box hide"></div>
+
+    <textarea id="promoDesc" rows="2"
+      placeholder="အကြောင်းအရာ"></textarea>
+
+    <label class="text-xs muted">စတင်မည့် ရက်စွဲ / အချိန်</label>
+    <input id="promoStartsAt" type="datetime-local">
+
+    <label class="text-xs muted">ပြီးဆုံးမည့် ရက်စွဲ / အချိန်</label>
+    <input id="promoEndsAt" type="datetime-local">
+
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex gap-4">
+        <label class="flex items-center gap-2 text-xs">
+          <input id="promoActive" type="checkbox" checked class="!w-auto">
+          ဖွင့်ထားမည်
+        </label>
+        <label class="flex items-center gap-2 text-xs">
+          <input id="promoPinned" type="checkbox" class="!w-auto">
+          Pin
+        </label>
       </div>
+      <button class="btn primary">Giveaway တင်မည်</button>
+    </div>
+  </form>
+
+  <div id="promos" class="grid gap-2 sm:grid-cols-2"></div>
+</div>
+
+<div class="panel space-y-3">
+  <div class="section-heading">
+    <span>📜</span>
+    <div>
+      <h2>Store Rules</h2>
+      <p>စည်းကမ်းချက်များ အများအပြား ထည့်သွင်းစီမံရန်</p>
+    </div>
+  </div>
+
+  <input id="rulesEditingId" type="hidden">
+
+  <input id="rulesTitle" placeholder="စည်းကမ်းခေါင်းစဉ်">
+
+  <textarea id="rulesDesc" rows="3"
+    placeholder="စည်းကမ်း အသေးစိတ်"></textarea>
+
+  <label class="flex items-center gap-2 text-xs">
+    <input id="rulesActive" type="checkbox" checked class="!w-auto">
+    ဖွင့်ထားမည်
+  </label>
+
+  <div class="flex gap-2">
+    <button id="saveRules" type="button" class="btn primary">
+      စည်းကမ်း သိမ်းမည်
+    </button>
+    <button id="cancelRulesEdit" type="button" class="btn soft hide">
+      မပြင်တော့ပါ
+    </button>
+  </div>
+
+  <div id="storeRulesList" class="grid gap-2"></div>
+</div>
+
     </section>
     <!-- BANNER STUDIO -->
 <section id="view-bannerstudio" class="view hide space-y-3">
