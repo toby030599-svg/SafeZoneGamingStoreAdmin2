@@ -998,6 +998,124 @@ body:has(#app:not(.hide)) .dashboard-main{
   }
 }
 
+/* SAFEZONE GAME & PACKAGE FILTER PREMIUM UI */
+
+#view-packages > .panel {
+  border-color: rgba(139,92,246,.3);
+  background:
+    radial-gradient(circle at top right,rgba(139,92,246,.08),transparent 45%),
+    linear-gradient(150deg,#19132f,#100c20);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+/* GAME CARDS */
+#games {
+  gap: 12px !important;
+}
+
+#games > .item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(139,92,246,.3);
+  border-radius: 17px;
+  background: linear-gradient(145deg,#21183d,#100c20);
+  transition: .2s ease;
+}
+
+#games > .item:hover {
+  border-color: rgba(34,211,238,.45);
+  box-shadow: 0 8px 22px rgba(0,0,0,.25);
+}
+
+#games > .item img {
+  border-radius: 11px;
+}
+
+#games > .item b {
+  color: #f5d77b;
+  font-size: 13px;
+}
+
+#games > .item button {
+  min-height: 40px;
+  border-radius: 11px;
+}
+
+/* PACKAGE SEARCH & FILTER */
+#pkgSearch,
+#pkgServerFilter,
+#pkgStatusFilter {
+  min-height: 45px;
+  border: 1px solid rgba(139,92,246,.38) !important;
+  border-radius: 13px !important;
+  background: rgba(8,6,20,.8) !important;
+  color: #f5f3ff !important;
+}
+
+#pkgSearch:focus,
+#pkgServerFilter:focus,
+#pkgStatusFilter:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 3px rgba(34,211,238,.12) !important;
+}
+
+/* GAME FILTER TABS */
+#pkgGameFilter {
+  padding: 4px;
+  border: 1px solid rgba(139,92,246,.25);
+  border-radius: 13px;
+  background: rgba(8,6,20,.55);
+}
+
+#pkgGameFilter .chip-btn {
+  min-width: 48px;
+  min-height: 34px;
+  border-radius: 10px;
+}
+
+#pkgCount {
+  padding: 8px 11px;
+  border: 1px solid rgba(34,211,238,.2);
+  border-radius: 10px;
+  background: rgba(8,145,178,.07);
+  color: #67e8f9;
+  font-weight: 800;
+}
+
+@media(max-width:480px) {
+  #games > .item {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  #games > .item > div:last-child {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  #games > .item button {
+    width: 100%;
+  }
+
+  #view-packages > .panel {
+    padding: 12px;
+  }
+
+  #pkgGameFilter {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  #pkgGameFilter .chip-btn {
+    flex: 1;
+  }
+}
+
 </style>
 </head>
 <body>
