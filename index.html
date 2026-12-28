@@ -2101,6 +2101,7 @@ $('banners').innerHTML = [...S.banners]
       <div class="flex justify-between gap-2"><b>${p.pinned?'📌 ':''}${esc(p.title)}</b><span class="pill ${p.active?'status-active':'status-paused'}">${p.active?t('active'):t('paused')}</span></div>
       <div class="flex flex-wrap gap-1.5">
         <button class="btn soft" data-promo-pin="${esc(p.id)}">${p.pinned?t('unpinBtn'):t('pinBtn')}</button>
+        <button class="btn soft" data-promo-edit="${esc(p.id)}">✏️ Edit</button>
         <button class="btn ${p.active?'amber':'green'}" data-promo="${esc(p.id)}">${p.active?t('paused'):t('active')}</button>
         <button class="btn red" data-promo-del="${esc(p.id)}">${t('deleteBtn')}</button>
       </div>
