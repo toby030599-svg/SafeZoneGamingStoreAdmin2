@@ -2870,7 +2870,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>v?new Date(v).toLocaleString():'—';
 let user=null,profile=null,heartbeat=null,channels=[],selectedChat=null;
-let currentView='chat',lastBackPress=0,lang=localStorage.getItem('sz_admin2_lang')||'my';
+let currentView='dashboard',lastBackPress=0,lang=localStorage.getItem('sz_admin2_lang')||'my';
 let userFilter='all',pkgGameFilter='ALL',modalAction=null;
   let editingBannerId=null;
 const S={
