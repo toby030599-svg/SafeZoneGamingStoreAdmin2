@@ -216,6 +216,69 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     border-radius: 17px;
   }
 }
+  /* BANNER FORM LAYOUT */
+
+#bannerForm {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+#bannerForm > input,
+#bannerForm > select,
+#bannerForm > label,
+#bannerForm > details,
+#bannerForm > div {
+  min-width: 0;
+}
+
+#bannerForm > input#bannerTitle,
+#bannerForm > input#bannerSubtitle,
+#bannerForm > input#bannerHighlight,
+#bannerForm > details,
+#bannerForm > #bannerPreview,
+#bannerForm > #bannerLivePreview,
+#bannerForm > div:last-child {
+  grid-column: 1 / -1;
+}
+
+#bannerForm > label {
+  align-self: center;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+#bannerForm button {
+  min-height: 44px;
+  border-radius: 13px;
+  font-weight: 900;
+}
+
+#bannerSubmitBtn {
+  background: linear-gradient(135deg,#d6a642,#f5d77b);
+  color: #24162e;
+  border: 1px solid #f5d77b;
+}
+
+#bannerDraftBtn {
+  background: linear-gradient(135deg,#31205c,#4c1d95);
+  border: 1px solid #8b5cf6;
+}
+
+#bannerCancelBtn {
+  background: #291323;
+  border: 1px solid #be5678;
+}
+
+@media(max-width:480px) {
+  #bannerForm {
+    grid-template-columns: 1fr;
+  }
+
+  #bannerForm > * {
+    grid-column: 1 / -1;
+  }
+       }
 </style>
 </head>
 <body>
