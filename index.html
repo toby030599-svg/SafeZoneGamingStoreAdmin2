@@ -1722,6 +1722,19 @@ $('bannerCancelBtn').classList.remove('hide');
   $('bannerPreset').value=x.design_preset||'gold';
   $('bannerUrl').value=x.image_url||'';
   $('bannerClean').checked=!!x.clean_image;
+      $('bannerCtaText').value=x.cta_text||'';
+$('bannerCtaUrl').value=x.cta_url||'';
+
+$('bannerStartsAt').value=x.starts_at
+  ? new Date(x.starts_at).toISOString().slice(0,16)
+  : '';
+
+$('bannerEndsAt').value=x.ends_at
+  ? new Date(x.ends_at).toISOString().slice(0,16)
+  : '';
+
+$('bannerPriority').value=x.priority??0;
+$('bannerVisibility').value=x.visibility||'all';
   $('bannerFile').value='';
   updBannerPrev();
   
