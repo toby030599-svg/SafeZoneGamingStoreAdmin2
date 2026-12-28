@@ -1483,6 +1483,26 @@ $('banners').innerHTML = S.banners.map(b => {
         label +
         '<span class="pill">' + esc(b.design_preset || 'gold') + '</span>' +
       '</div>' +
+          '<div class="muted space-y-1">' +
+        '<div>Priority: ' + (Number(b.priority)||0) + '</div>' +
+        '<div>Visibility: ' +
+          esc(b.visibility||'all') + '</div>' +
+        '<div>Schedule: ' +
+          (b.starts_at
+            ? esc(new Date(b.starts_at).toLocaleString())
+            : 'အခုမှစ') +
+          ' → ' +
+          (b.ends_at
+            ? esc(new Date(b.ends_at).toLocaleString())
+            : 'သတ်မှတ်ရက်မရှိ') +
+        '</div>' +
+        (b.cta_text
+          ? '<div>CTA: ' + esc(b.cta_text) + '</div>'
+          : '') +
+        (b.cta_url
+          ? '<div class="break-all">Link: ' + esc(b.cta_url) + '</div>'
+          : '') +
+      '</div>' +
       '<div class="flex flex-wrap gap-1.5 pt-1">' +
         (b.is_draft
   ? '<button class="btn primary" data-banner-publish="' + esc(b.id) + '">🚀 Publish</button>'
