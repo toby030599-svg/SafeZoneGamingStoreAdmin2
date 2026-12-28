@@ -2601,7 +2601,9 @@ function switchView(view,pushState=true){
   currentView=view;
   document.querySelectorAll('.menu-card').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hide',x.id!=='view-'+view));
-  if(pushState)history.pushState({view},'','#'+view);
+  const nav = document.querySelector('#app .smart-menu');
+  if (nav) nav.classList.remove('mobile-more-open');
+if (pushState)history.pushState({view},'','#'+view);
   if(view==='chat'||view==='tickets')markNotificationsRead(view).catch(e=>toast(e.message));
 }
   function renderUnreadBadges(){
@@ -3908,7 +3910,17 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent
 $('refresh').onclick=()=>load().then(()=>toast(t('refreshed'))).catch(e=>toast(e.message));
 $('logout').onclick=async()=>{if(heartbeat)clearInterval(heartbeat);channels.forEach(c=>sb.removeChannel(c));channels=[];await sb.auth.signOut();show(false)};
 document.querySelectorAll('.menu-card').forEach(b=>b.onclick=()=>switchView(b.dataset.view,true));
-$('userSearch').oninput=renderCustomers;
+const mobileMoreBtn = $('mobileMoreBtn');
+
+if (mobileMoreBtn) {
+  mobileMoreBtn.onclick = () => {
+    const menu = document.querySelector('#app .smart-menu');
+    if (menu) {
+      menu.classList.toggle('mobile-more-open');
+    }
+  };
+}
+  $('userSearch').oninput=renderCustomers;
 $('chatSearch').oninput=renderChat;
 $('chatForm').onsubmit=async e=>{e.preventDefault();if(!selectedChat)return toast(t('selectCustToast'));const message=$('chatText').value.trim();if(!message)return;const {error}=await sb.from('chat_messages').insert({user_id:selectedChat,sender:'admin2',sender_id:user.id,message});if(error)return toast(error.message);$('chatText').value='';addLog('Chat reply',selectedChat);await load();showChat()};
 
