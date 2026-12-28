@@ -1941,18 +1941,39 @@ async function saveBanner(active){
 
     if(image_url&&!/^https:\/\//i.test(image_url))
       throw Error(t('httpsErr'));
+const startsValue=$('bannerStartsAt').value;
+const endsValue=$('bannerEndsAt').value;
 
-    const data={
-      title,
-      subtitle:$('bannerSubtitle').value.trim(),
-      highlight_label:$('bannerHighlight').value.trim(),
-      design_preset:$('bannerPreset').value,
-      image_url:image_url||null,
-      clean_image:$('bannerClean').checked,
-            active,
-      is_draft: !active
-    };
+if(startsValue && endsValue &&
+   new Date(endsValue)<=new Date(startsValue)){
+  throw Error('End Date သည် Start Date ထက် နောက်ကျရပါမည်');
+}
 
+const ctaUrl=$('bannerCtaUrl').value.trim();
+if(ctaUrl && !/^https:\/\//i.test(ctaUrl)){
+  throw Error('CTA Link သည် HTTPS URL ဖြစ်ရပါမည်');
+}
+
+const data={
+  title,
+  subtitle:$('bannerSubtitle').value.trim(),
+  highlight_label:$('bannerHighlight').value.trim(),
+  design_preset:$('bannerPreset').value,
+  image_url:image_url||null,
+  clean_image:$('bannerClean').checked,
+  cta_text:$('bannerCtaText').value.trim(),
+  cta_url:ctaUrl,
+  starts_at:startsValue
+    ? new Date(startsValue).toISOString()
+    : null,
+  ends_at:endsValue
+    ? new Date(endsValue).toISOString()
+    : null,
+  priority:Number($('bannerPriority').value)||0,
+  visibility:$('bannerVisibility').value,
+  active,
+  is_draft:!active
+};
     let result;
 
     if(editingBannerId){
