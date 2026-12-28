@@ -1533,7 +1533,8 @@ notificationReads:()=>sb.from('notification_reads').select('notification_id').eq
   render();
 }
 
-
+const realtimeChannelStates={};
+const realtimeChannelCount=14;
 function subscribe(){
   if(channels.length)return;
 
@@ -1645,15 +1646,15 @@ load().catch(e=>toast(e.message));
     );
   }
 
-  if(status==='SUBSCRIBED')setLiveStatus(true);
+  realtimeChannelStates[tname]=status;
 
-  if(
-    status==='CHANNEL_ERROR' ||
-    status==='TIMED_OUT' ||
-    status==='CLOSED'
-  ){
-    setLiveStatus(false);
-  }
+const allRealtimeReady=
+  Object.keys(realtimeChannelStates).length===realtimeChannelCount &&
+  Object.values(realtimeChannelStates).every(
+    s=>s==='SUBSCRIBED'
+  );
+
+setLiveStatus(allRealtimeReady);
 })
     );
   }
