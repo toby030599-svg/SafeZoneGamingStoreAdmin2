@@ -577,6 +577,7 @@ const fmt=v=>v?new Date(v).toLocaleString():'—';
 let user=null,profile=null,heartbeat=null,channels=[],selectedChat=null;
 let currentView='chat',lastBackPress=0,lang=localStorage.getItem('sz_admin2_lang')||'my';
 let userFilter='all',pkgGameFilter='ALL',modalAction=null;
+  let editingBannerId=null;
 const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promos:[],alerts:[],payments:[],oos:[],config:[],logs:[],tickets:[],ticketMessages:[],notifications:[],notificationReads:[]};
 let selectedTicket=null;
 const QUICK_REPLIES={
@@ -1412,6 +1413,7 @@ function renderContent(){
       <div class="truncate"><b>${esc(b.title||'Banner')}</b> <span class="pill ${b.active?'status-active':'status-paused'}">${b.active?t('active'):t('paused')}</span></div>
       <div class="flex gap-1.5 shrink-0">
         <button class="btn soft" data-banner="${esc(b.id)}">${b.active?t('paused'):t('showBtn')}</button>
+        <button class="btn soft" data-banner-edit="${esc(b.id)}">✏️ Edit</button>
         <button class="btn red" data-banner-del="${esc(b.id)}">${t('deleteBtn')}</button>
       </div>
     </div>`).join('')||`<p class="muted text-xs">${t('noBanners')}</p>`;
