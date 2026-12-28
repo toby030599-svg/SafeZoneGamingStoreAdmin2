@@ -2096,16 +2096,69 @@ $('banners').innerHTML = [...S.banners]
     '</div>' +
   '</div>';
 }).join('') || '<p class="muted text-xs">' + t('noBanners') + '</p>';
-  $('promos').innerHTML=S.promos.map(p=>`
-    <div class="item space-y-2 text-xs">
-      <div class="flex justify-between gap-2"><b>${p.pinned?'📌 ':''}${esc(p.title)}</b><span class="pill ${p.active?'status-active':'status-paused'}">${p.active?t('active'):t('paused')}</span></div>
-      <div class="flex flex-wrap gap-1.5">
-        <button class="btn soft" data-promo-pin="${esc(p.id)}">${p.pinned?t('unpinBtn'):t('pinBtn')}</button>
-        <button class="btn soft" data-promo-edit="${esc(p.id)}">✏️ Edit</button>
-        <button class="btn ${p.active?'amber':'green'}" data-promo="${esc(p.id)}">${p.active?t('paused'):t('active')}</button>
-        <button class="btn red" data-promo-del="${esc(p.id)}">${t('deleteBtn')}</button>
-      </div>
-    </div>`).join('')||`<p class="muted text-xs">${t('noPosts')}</p>`
+  
+const now=Date.now();
+
+const activePromos=S.promos.filter(p=>
+  p.active && (!p.ends_at || new Date(p.ends_at).getTime()>now)
+);
+
+const archivedPromos=S.promos.filter(p=>
+  p.ends_at && new Date(p.ends_at).getTime()<=now
+);
+
+const upcomingPromos=activePromos.filter(p=>
+  p.starts_at && new Date(p.starts_at).getTime()>now
+);
+
+const currentPromos=activePromos.filter(p=>
+  !p.starts_at || new Date(p.starts_at).getTime()<=now
+);
+
+const promoCard=p=>`
+  <div class="item space-y-2 text-xs">
+    ${p.image_url?`
+      <img src="${esc(p.image_url)}"
+        style="width:100%;max-height:180px;object-fit:contain;border-radius:12px">
+    `:''}
+    <div class="flex justify-between gap-2">
+      <b>${p.pinned?'📌 ':''}${esc(p.title)}</b>
+      <span class="pill ${p.active?'status-active':'status-paused'}">
+        ${p.active?t('active'):t('paused')}
+      </span>
+    </div>
+    <p class="muted whitespace-pre-wrap">${esc(p.description||'')}</p>
+    <p class="muted">
+      စတင်ချိန်: ${p.starts_at?fmt(p.starts_at):'မသတ်မှတ်ထား'}
+      <br>
+      ပြီးဆုံးချိန်: ${p.ends_at?fmt(p.ends_at):'မသတ်မှတ်ထား'}
+    </p>
+    <div class="flex flex-wrap gap-1.5">
+      <button class="btn soft" data-promo-pin="${esc(p.id)}">
+        ${p.pinned?t('unpinBtn'):t('pinBtn')}
+      </button>
+      <button class="btn soft" data-promo-edit="${esc(p.id)}">✏️ Edit</button>
+      <button class="btn ${p.active?'amber':'green'}" data-promo="${esc(p.id)}">
+        ${p.active?t('paused'):t('active')}
+      </button>
+      <button class="btn red" data-promo-del="${esc(p.id)}">${t('deleteBtn')}</button>
+    </div>
+  </div>
+`;
+
+$('promos').innerHTML=`
+  <h3 class="font-bold mb-2">လက်ရှိ Giveaway</h3>
+  ${currentPromos.map(promoCard).join('')||'<p class="muted text-xs">လက်ရှိ Giveaway မရှိသေးပါ။</p>'}
+
+  <h3 class="font-bold mt-4 mb-2">စတင်ရန် စောင့်နေသော Giveaway</h3>
+  ${upcomingPromos.map(promoCard).join('')||'<p class="muted text-xs">မရှိသေးပါ။</p>'}
+
+  <h3 class="font-bold mt-4 mb-2 opacity-60">📦 Expired Giveaway Archive</h3>
+  <div style="opacity:.5">
+    ${archivedPromos.map(promoCard).join('')||'<p class="muted text-xs">Archive မရှိသေးပါ။</p>'}
+  </div>
+`;
+
     $('storeRulesList').innerHTML=S.storeRules.map(r=>`
     <div class="item space-y-2 text-xs">
       <div class="flex justify-between items-start gap-2">
