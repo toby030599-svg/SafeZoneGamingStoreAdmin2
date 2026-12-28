@@ -1433,8 +1433,9 @@ $('banners').innerHTML = S.banners.map(b => {
     '<div class="min-w-0 flex-1 space-y-1">' +
       '<div class="flex flex-wrap items-center gap-1">' +
         '<b>' + esc(b.title || 'Banner') + '</b>' +
-        '<span class="pill ' + (b.active ? 'status-active' : 'status-paused') + '">' +
-          (b.active ? t('active') : t('paused')) +
+        '<span class="pill ' + (b.is_draft ? 'status-paused' : b.active ? 'status-active' : 'status-paused') + '">' +
+  (b.is_draft ? 'Draft' : b.active ? 'Published' : 'Paused') +
+'</span>' +
         '</span>' +
       '</div>' +
       subtitle +
@@ -1443,9 +1444,11 @@ $('banners').innerHTML = S.banners.map(b => {
         '<span class="pill">' + esc(b.design_preset || 'gold') + '</span>' +
       '</div>' +
       '<div class="flex flex-wrap gap-1.5 pt-1">' +
-        '<button class="btn soft" data-banner="' + esc(b.id) + '">' +
-          (b.active ? t('paused') : t('showBtn')) +
-        '</button>' +
+        (b.is_draft
+  ? '<button class="btn primary" data-banner-publish="' + esc(b.id) + '">🚀 Publish</button>'
+  : '<button class="btn soft" data-banner="' + esc(b.id) + '">' +
+      (b.active ? t('paused') : t('showBtn')) +
+    '</button>') +
         '<button class="btn soft" data-banner-edit="' + esc(b.id) + '">✏️ Edit</button>' +
         '<button class="btn red" data-banner-del="' + esc(b.id) + '">' +
           t('deleteBtn') +
