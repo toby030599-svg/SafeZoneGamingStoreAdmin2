@@ -349,18 +349,6 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
         <button id="saveMarquee" class="btn primary" data-i18n="saveMarquee">ပြေးစာတန်း သိမ်းမည်</button>
       </div>
 
-      <div class="panel space-y-3">
-        <div class="section-heading"><span>🖼️</span><div><h2 data-i18n="bannerTitleHead">Banner Slides</h2><p data-i18n="bannerHint">Banner အသစ်တင်ခြင်း၊ ဖွင့်/ပိတ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
-        <form id="bannerForm" class="grid gap-2 sm:grid-cols-2">
-          <input id="bannerTitle" data-i18n-ph="bannerTitlePh" placeholder="Banner ခေါင်းစဉ်">
-          <input id="bannerSubtitle" data-i18n-ph="bannerSubPh" placeholder="ခေါင်းစဉ်ခွဲ">
-          <input id="bannerUrl" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (မထည့်လည်းရ)">
-          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> <span data-i18n="cleanImg">ပုံသီးသန့် (စာသားမပါ)</span></label>
-          <div id="bannerPreview" class="preview-box sm:col-span-2 hide"></div>
-          <button class="btn primary sm:col-span-2" data-i18n="addBanner">Banner အသစ်ထည့်မည်</button>
-        </form>
-        <div id="banners" class="grid gap-2 sm:grid-cols-2"></div>
-      </div>
 
       <div class="panel space-y-3">
         <div class="section-heading"><span>🎁</span><div><h2 data-i18n="promoTitleHead">Giveaway / Promotion ပို့စ်များ</h2><p data-i18n="promoHint">Post တင်ခြင်း၊ Pin လုပ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
@@ -400,8 +388,20 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
         <p>Premium Gaming Banner Management</p>
       </div>
     </div>
-    <div id="bannerStudioRoot"></div>
+      <div class="panel space-y-3">
+        <div class="section-heading"><span>🖼️</span><div><h2 data-i18n="bannerTitleHead">Banner Slides</h2><p data-i18n="bannerHint">Banner အသစ်တင်ခြင်း၊ ဖွင့်/ပိတ်ခြင်း၊ ဖျက်ခြင်း</p></div></div>
+        <form id="bannerForm" class="grid gap-2 sm:grid-cols-2">
+          <input id="bannerTitle" data-i18n-ph="bannerTitlePh" placeholder="Banner ခေါင်းစဉ်">
+          <input id="bannerSubtitle" data-i18n-ph="bannerSubPh" placeholder="ခေါင်းစဉ်ခွဲ">
+          <input id="bannerUrl" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (မထည့်လည်းရ)">
+          <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> <span data-i18n="cleanImg">ပုံသီးသန့် (စာသားမပါ)</span></label>
+          <div id="bannerPreview" class="preview-box sm:col-span-2 hide"></div>
+          <button class="btn primary sm:col-span-2" data-i18n="addBanner">Banner အသစ်ထည့်မည်</button>
+        </form>
+        <div id="banners" class="grid gap-2 sm:grid-cols-2"></div>
+      </div>
   </div>
+
 </section>
 
     <!-- ALERTS -->
