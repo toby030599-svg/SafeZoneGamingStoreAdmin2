@@ -3125,20 +3125,19 @@ async function markNotificationsRead(view){
   renderUnreadBadges();
 }
 
-history.replaceState({view:'chat'},'','#chat');
+history.replaceState({view:'dashboard'},'','#dashboard');
 window.addEventListener('popstate',()=>{
   if(!modalAction?.onCancel&&!$('actionModal').classList.contains('hide')){closeModal();return}
   if($('app').classList.contains('hide'))return;
-  if(currentView!=='chat'){
-    switchView('chat',false);
-    history.pushState({view:'chat'},'','#chat');
+  if(currentView!=='dashboard'){
+    switchView('dashboard',false);
+    history.pushState({view:'dashboard'},'','#dashboard');
   }else{
     const now=Date.now();
     if(now-lastBackPress<2000){history.back()}
-    else{lastBackPress=now;history.pushState({view:'chat'},'','#chat');toast(t('backToast'))}
+    else{lastBackPress=now;history.pushState({view:'dashboard'},'','#dashboard');toast(t('backToast'))}
   }
 });
-
 function openModal({title,bodyHtml='',showNote=false,confirmClass='primary',onConfirm}){
   modalAction={onConfirm};
   $('modalTitle').textContent=title;
