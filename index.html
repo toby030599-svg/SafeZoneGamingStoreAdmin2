@@ -1529,7 +1529,18 @@ function bindImagePreview(inputEl,previewEl,labelKey=''){
 const updBannerPrev=bindImagePreview($('bannerUrl'),$('bannerPreview'));
   const updBannerFilePrev=bindImagePreview($('bannerFile'),$('bannerPreview'));
 const updPromoPrev=bindImagePreview($('promoImage'),$('promoPreview'));
+function resetBannerForm(){
+  editingBannerId=null;
+  $('bannerForm').reset();
+  $('bannerUrl').value='';
+  $('bannerFile').value='';
+  $('bannerSubmitBtn').textContent='Banner အသစ်ထည့်မည်';
+  $('bannerCancelBtn').classList.add('hide');
+  updBannerPrev();
+  updBannerFilePrev();
+}
 
+$('bannerCancelBtn').onclick=resetBannerForm;
 function renderPayPreview(){
   const method=$('payMethod').value;
   const old=S.payments.find(x=>x.method===method)||{};
@@ -1592,7 +1603,7 @@ document.addEventListener('click',async e=>{
   $('bannerClean').checked=!!x.clean_image;
   $('bannerFile').value='';
   updBannerPrev();
-  updBannerFilePrev();
+  
 
   $('bannerForm').scrollIntoView({behavior:'smooth',block:'center'});
   toast('Banner ကို ပြင်ဆင်နိုင်ပါပြီ');
