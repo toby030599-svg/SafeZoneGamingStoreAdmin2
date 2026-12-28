@@ -1760,6 +1760,39 @@ html, body {
 
 /* END SAFEZONE ADMIN 2 DESIGN */
 
+/* SAFEZONE ADMIN 2 — MOBILE NAVIGATION REFINEMENT */
+
+@media (max-width: 640px) {
+  #app .smart-menu {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 9px 7px !important;
+  }
+
+  #app .smart-menu .menu-card {
+    min-width: 0 !important;
+    min-height: 58px !important;
+    padding: 7px 2px !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  #app .smart-menu .menu-copy strong {
+    font-size: 9px !important;
+    white-space: nowrap !important;
+  }
+
+  #app .smart-menu .menu-icon {
+    font-size: 19px !important;
+  }
+
+  #app .smart-menu .menu-card:nth-child(n+5) {
+    display: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
