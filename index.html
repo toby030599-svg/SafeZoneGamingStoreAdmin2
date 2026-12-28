@@ -1774,11 +1774,11 @@ $('bannerCancelBtn').classList.remove('hide');
 $('bannerCtaUrl').value=x.cta_url||'';
 
 $('bannerStartsAt').value=x.starts_at
-  ? new Date(x.starts_at).toISOString().slice(0,16)
+  ? toLocalDateTimeInput(x.starts_at)
   : '';
 
 $('bannerEndsAt').value=x.ends_at
-  ? new Date(x.ends_at).toISOString().slice(0,16)
+  ? toLocalDateTimeInput(x.ends_at)
   : '';
 
 $('bannerPriority').value=x.priority??0;
