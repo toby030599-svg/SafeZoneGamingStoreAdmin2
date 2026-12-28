@@ -3196,7 +3196,7 @@ async function boot(){
   profile=p;
   $('who').textContent=p.display_name||p.email;
   show(true);
-
+switchView('dashboard',false);
   await beat();
 
   if(heartbeat) clearInterval(heartbeat);
