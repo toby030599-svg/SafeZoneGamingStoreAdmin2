@@ -1570,6 +1570,7 @@ async function load(){
     games:()=>sb.from('games').select('*').order('sort_order'),
     banners:()=>sb.from('banners').select('*').order('created_at',{ascending:false}),
     promos:()=>sb.from('giveaway_posts').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}),
+   storeRules:()=>sb.from('store_rules').select('*').order('sort_order').order('created_at'),
     alerts:()=>sb.from('alerts').select('*').order('created_at',{ascending:false}),
     payments:()=>sb.from('payment_methods').select('*').order('method'),
     oos:()=>sb.from('out_of_stock_packages').select('*').order('created_at',{ascending:false}),
