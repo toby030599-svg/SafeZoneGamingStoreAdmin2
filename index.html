@@ -393,7 +393,21 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
         <form id="bannerForm" class="grid gap-2 sm:grid-cols-2">
           <input id="bannerTitle" data-i18n-ph="bannerTitlePh" placeholder="Banner ခေါင်းစဉ်">
           <input id="bannerSubtitle" data-i18n-ph="bannerSubPh" placeholder="ခေါင်းစဉ်ခွဲ">
+         <input id="bannerHighlight"
+  placeholder="Highlight Label (ဥပမာ SPECIAL PROMOTION)">
+
+<select id="bannerPreset">
+  <option value="gold">Gold Design</option>
+  <option value="neon">Neon Design</option>
+  <option value="elite">Elite Design</option>
+  <option value="emerald">Emerald Design</option>
+</select>
+
+<label class="text-xs muted">Banner Image Upload</label>
+<input id="bannerFile" type="file"
+  accept="image/jpeg,image/png,image/webp">
           <input id="bannerUrl" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (မထည့်လည်းရ)">
+         
           <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> <span data-i18n="cleanImg">ပုံသီးသန့် (စာသားမပါ)</span></label>
           <div id="bannerPreview" class="preview-box sm:col-span-2 hide"></div>
           <button class="btn primary sm:col-span-2" data-i18n="addBanner">Banner အသစ်ထည့်မည်</button>
