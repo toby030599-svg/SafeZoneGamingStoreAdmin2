@@ -2564,6 +2564,37 @@ else if(b.dataset.ticketSave!==undefined){
       }
     else if(b.dataset.banner){const x=S.banners.find(i=>i.id===b.dataset.banner);const {error}=await sb.from('banners').update({active:!x.active}).eq('id',x.id);if(error)throw error;addLog('Banner toggle',x.title||x.id);await load()}
     else if(b.dataset.bannerDel){if(!confirm(t('confirmDel')))return;const {error}=await sb.from('banners').delete().eq('id',b.dataset.bannerDel);if(error)throw error;addLog('Banner delete',b.dataset.bannerDel);toast(t('bannerDeleted'));await load()}
+   else if(b.dataset.promoEdit){
+  const p=S.promos.find(x=>x.id===b.dataset.promoEdit);
+  if(!p)return;
+
+  editingPromoId=p.id;
+
+  $('promoTitle').value=p.title||'';
+  $('promoImage').value=p.image_url||'';
+  $('promoImageFile').value='';
+  $('promoDesc').value=p.description||'';
+
+  $('promoStartsAt').value=p.starts_at
+    ? toLocalDateTimeInput(p.starts_at)
+    : '';
+
+  $('promoEndsAt').value=p.ends_at
+    ? toLocalDateTimeInput(p.ends_at)
+    : '';
+
+  $('promoActive').checked=!!p.active;
+  $('promoPinned').checked=!!p.pinned;
+
+  updPromoPrev();
+
+  $('promoForm').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+  toast('Giveaway ကို ပြင်ဆင်နိုင်ပါပြီ။');
+   }
     else if(b.dataset.promo){const x=S.promos.find(i=>i.id===b.dataset.promo);const {error}=await sb.from('giveaway_posts').update({active:!x.active}).eq('id',x.id);if(error)throw error;addLog('Promo toggle',x.title);await load()}
     else if(b.dataset.promoPin){const x=S.promos.find(i=>i.id===b.dataset.promoPin);const {error}=await sb.from('giveaway_posts').update({pinned:!x.pinned}).eq('id',x.id);if(error)throw error;addLog('Promo pin',x.title);toast(x.pinned?t('promoUnpinned'):t('promoPinned'));await load()}
     else if(b.dataset.promoDel){if(!confirm(t('confirmDel')))return;const {error}=await sb.from('giveaway_posts').delete().eq('id',b.dataset.promoDel);if(error)throw error;addLog('Promo delete',b.dataset.promoDel);toast(t('promoDeleted'));await load()}
