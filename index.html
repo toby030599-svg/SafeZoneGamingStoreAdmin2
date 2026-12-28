@@ -3079,12 +3079,25 @@ async function beat(){if(!user)return;const {error}=await sb.from('admin_presenc
 
 function switchView(view,pushState=true){
   currentView=view;
-  document.querySelectorAll('.menu-card').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
-  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hide',x.id!=='view-'+view));
-  const nav = document.querySelector('#app .smart-menu');
-  if (nav) nav.classList.remove('mobile-more-open');
-if (pushState)history.pushState({view},'','#'+view);
-  if(view==='chat'||view==='tickets')markNotificationsRead(view).catch(e=>toast(e.message));
+
+  document.querySelectorAll('.menu-card').forEach(x=>
+    x.classList.toggle('active',x.dataset.view===view)
+  );
+
+  document.querySelectorAll('.view').forEach(x=>
+    x.classList.toggle('hide',x.id!=='view-'+view)
+  );
+
+  $('dashboardWelcome').classList.toggle('hide',view!=='dashboard');
+  $('dashboardStats').classList.toggle('hide',view!=='dashboard');
+
+  const nav=document.querySelector('#app .smart-menu');
+  if(nav)nav.classList.remove('mobile-more-open');
+
+  if(pushState)history.pushState({view},'','#'+view);
+
+  if(view==='chat'||view==='tickets')
+    markNotificationsRead(view).catch(e=>toast(e.message));
 }
   function renderUnreadBadges(){
   const read=new Set(S.notificationReads.map(x=>x.notification_id));
