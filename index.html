@@ -1225,7 +1225,15 @@ let user=null,profile=null,heartbeat=null,channels=[],selectedChat=null;
 let currentView='chat',lastBackPress=0,lang=localStorage.getItem('sz_admin2_lang')||'my';
 let userFilter='all',pkgGameFilter='ALL',modalAction=null;
   let editingBannerId=null;
-const S={customers:[],chats:[],requests:[],games:[],packages:[],banners:[],promos:[],alerts:[],payments:[],oos:[],config:[],logs:[],tickets:[],ticketMessages:[],notifications:[],notificationReads:[]};
+const S={
+  customers:[],chats:[],requests:[],
+  games:[],packages:[],banners:[],
+  promos:[],storeRules:[],
+  alerts:[],payments:[],oos:[],
+  config:[],logs:[],tickets:[],
+  ticketMessages:[],notifications:[],
+  notificationReads:[]
+};
 let selectedTicket=null;
 const QUICK_REPLIES={
   my:[
