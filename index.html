@@ -2171,6 +2171,138 @@ html, body {
     font-size: 18px;
   }
 }
+  /* SAFEZONE PREMIUM SECTION & FORM FINISH */
+
+#app .view > .panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(139,92,246,.09),transparent 42%),
+    linear-gradient(150deg,#1b1433,#100c20) !important;
+  border: 1px solid rgba(167,139,250,.25) !important;
+  border-radius: 19px !important;
+  box-shadow:
+    0 12px 28px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+
+#app .section-heading {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(139,92,246,.16);
+}
+
+#app .section-heading > span {
+  background: linear-gradient(145deg,#6d28d9,#31205c) !important;
+  border: 1px solid rgba(245,215,123,.3) !important;
+  box-shadow: 0 5px 16px rgba(109,40,217,.22);
+}
+
+#app .section-heading h2,
+#app .section-heading h3 {
+  color: #fff4d6;
+}
+
+#app .view .item {
+  background:
+    radial-gradient(circle at 100% 0%,rgba(34,211,238,.055),transparent 45%),
+    linear-gradient(145deg,#19132e,#100c20) !important;
+  border: 1px solid rgba(139,92,246,.24) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 7px 18px rgba(0,0,0,.18);
+}
+
+#app .view .item:hover {
+  border-color: rgba(245,215,123,.4) !important;
+}
+
+#app .view label {
+  color: #d8cef5;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+#app .view input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#app .view textarea,
+#app .view select {
+  min-height: 42px;
+  border: 1px solid rgba(167,139,250,.3) !important;
+  border-radius: 12px !important;
+  background: #0d091b !important;
+}
+
+#app .view textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#app .view input:focus,
+#app .view textarea:focus,
+#app .view select:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 3px rgba(34,211,238,.11) !important;
+}
+
+#app .view input[type="checkbox"],
+#app .view input[type="radio"] {
+  accent-color: #a78bfa;
+}
+
+#app .view button:not(.menu-card):not(.mobile-more-btn) {
+  border-radius: 11px;
+  font-weight: 850;
+  transition: filter .16s,transform .16s;
+}
+
+#app .view button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+#app .view button:disabled {
+  opacity: .55;
+}
+
+#app .view .primary,
+#app .view button.primary {
+  background: linear-gradient(135deg,#7c3aed,#4f46e5) !important;
+  border: 1px solid rgba(196,181,253,.45) !important;
+  color: white !important;
+}
+
+#app .view .green {
+  background: linear-gradient(135deg,#059669,#065f46) !important;
+  border: 1px solid rgba(110,231,183,.35) !important;
+}
+
+#app .view .amber {
+  background: linear-gradient(135deg,#d6a642,#92400e) !important;
+  border: 1px solid rgba(245,215,123,.4) !important;
+  color: #fff8e5 !important;
+}
+
+#app .view .red {
+  background: linear-gradient(135deg,#be123c,#881337) !important;
+  border: 1px solid rgba(253,164,175,.35) !important;
+}
+
+#app .view .soft {
+  background: #241a3d !important;
+  border: 1px solid rgba(167,139,250,.28) !important;
+  color: #e9ddff !important;
+}
+
+@media(max-width:760px) {
+  #app .view > .panel {
+    padding: 13px !important;
+    border-radius: 16px !important;
+  }
+
+  #app .view .item {
+    padding: 11px !important;
+  }
+
+  #app .view button {
+    min-height: 36px;
+  }
+}
 </style>
 </head>
 <body>
