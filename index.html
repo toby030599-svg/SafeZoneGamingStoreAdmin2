@@ -1409,6 +1409,8 @@ function renderContent(){
   $('marqueeSavedPreview').textContent=t('savedCurrent')+(m.text||'—');
   const r=c.rules||{};$('rulesActive').checked=r.active!==false;$('rulesTitle').value=r.title||'';$('rulesDesc').value=r.description||'';
   $('banners').innerHTML=S.banners.map(b=>`
+  DIL1
+`).join('')||`DIL2`;
     <div class="item flex items-center justify-between gap-2 text-xs">
       <div class="truncate"><b>${esc(b.title||'Banner')}</b> <span class="pill ${b.active?'status-active':'status-paused'}">${b.active?t('active'):t('paused')}</span></div>
       <div class="flex gap-1.5 shrink-0">
