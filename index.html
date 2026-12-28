@@ -1542,6 +1542,25 @@ async function saveConfig(key,value){const {error}=await sb.from('store_config')
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   try{
+    if(b.dataset.bannerEdit){
+  const x=S.banners.find(i=>i.id===b.dataset.bannerEdit);
+  if(!x)return;
+
+  editingBannerId=x.id;
+  $('bannerTitle').value=x.title||'';
+  $('bannerSubtitle').value=x.subtitle||'';
+  $('bannerHighlight').value=x.highlight_label||'';
+  $('bannerPreset').value=x.design_preset||'gold';
+  $('bannerUrl').value=x.image_url||'';
+  $('bannerClean').checked=!!x.clean_image;
+  $('bannerFile').value='';
+  updBannerPrev();
+  updBannerFilePrev();
+
+  $('bannerForm').scrollIntoView({behavior:'smooth',block:'center'});
+  toast('Banner ကို ပြင်ဆင်နိုင်ပါပြီ');
+  return;
+    }
     if(b.dataset.ufilter){
       userFilter=b.dataset.ufilter;
       document.querySelectorAll('[data-ufilter]').forEach(x=>x.classList.toggle('active',x.dataset.ufilter===userFilter));
