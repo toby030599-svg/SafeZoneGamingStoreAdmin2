@@ -1760,7 +1760,11 @@ html, body {
 
 /* END SAFEZONE ADMIN 2 DESIGN */
 
-/* SAFEZONE ADMIN 2 — MOBILE NAVIGATION REFINEMENT */
+/* SAFEZONE ADMIN 2 — MOBILE MORE MENU */
+
+.mobile-more-btn {
+  display: none;
+}
 
 @media (max-width: 640px) {
   #app .smart-menu {
@@ -1768,6 +1772,7 @@ html, body {
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 5px !important;
     padding: 9px 7px !important;
+    max-height: 78px !important;
   }
 
   #app .smart-menu .menu-card {
@@ -1779,6 +1784,10 @@ html, body {
     gap: 4px !important;
   }
 
+  #app .smart-menu .menu-card:nth-child(n+5) {
+    display: none !important;
+  }
+
   #app .smart-menu .menu-copy strong {
     font-size: 9px !important;
     white-space: nowrap !important;
@@ -1788,8 +1797,35 @@ html, body {
     font-size: 19px !important;
   }
 
-  #app .smart-menu .menu-card:nth-child(n+5) {
-    display: none !important;
+  #app .smart-menu .mobile-more-btn {
+    display: flex !important;
+    order: 5;
+    min-width: 0;
+    min-height: 58px;
+    padding: 7px 2px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid rgba(129,140,248,.25);
+    border-radius: 13px;
+    background: #21183d;
+    color: #ddd6fe;
+  }
+
+  #app .smart-menu.mobile-more-open {
+    max-height: calc(100dvh - 120px) !important;
+    overflow-y: auto !important;
+  }
+
+  #app .smart-menu.mobile-more-open .menu-card:nth-child(n+5) {
+    display: flex !important;
+    order: 6;
+  }
+
+  #app .smart-menu.mobile-more-open .mobile-more-btn {
+    background: linear-gradient(135deg,#6366f1,#4f46e5);
+    color: #fff;
   }
 }
 
@@ -2318,6 +2354,10 @@ html, body {
       <button class="menu-card" data-view="ops"><span class="menu-icon">🛠️</span><span class="menu-copy"><strong data-i18n="tabOps">Ops</strong></span></button>
       <button class="menu-card" data-view="payments"><span class="menu-icon">💳</span><span class="menu-copy"><strong data-i18n="tabPay">Pay</strong></span></button>
       <button class="menu-card" data-view="logs"><span class="menu-icon">🧾</span><span class="menu-copy"><strong data-i18n="tabLogs">Logs</strong></span></button>
+   <button id="mobileMoreBtn" type="button" class="mobile-more-btn">
+  <span class="menu-icon">☰</span>
+  <span class="menu-copy"><strong>More</strong></span>
+   </button>
     </nav>
   </section>
 </main>
