@@ -1534,6 +1534,82 @@ function bindImagePreview(inputEl,previewEl,labelKey=''){
 }
 const updBannerPrev=bindImagePreview($('bannerUrl'),$('bannerPreview'));
   const updBannerFilePrev=bindImagePreview($('bannerFile'),$('bannerPreview'));
+  let bannerLiveObjectUrl='';
+let bannerLiveFile=null;
+
+function renderBannerLivePreview(){
+  const file=$('bannerFile').files?.[0]||null;
+  const rawUrl=$('bannerUrl').value.trim();
+
+  if(file!==bannerLiveFile){
+    if(bannerLiveObjectUrl) URL.revokeObjectURL(bannerLiveObjectUrl);
+    bannerLiveObjectUrl=file?URL.createObjectURL(file):'';
+    bannerLiveFile=file;
+  }
+
+  const img=bannerLiveObjectUrl||
+    (/^https:\/\//i.test(rawUrl)?rawUrl:'');
+
+  const title=$('bannerTitle').value.trim();
+  const subtitle=$('bannerSubtitle').value.trim();
+  const highlight=$('bannerHighlight').value.trim();
+  const preset=$('bannerPreset').value;
+
+  const themes={
+    gold:['#3b2600','#f5c451'],
+    neon:['#160b3b','#00eaff'],
+    elite:['#111827','#d6b4ff'],
+    emerald:['#052e24','#34d399']
+  };
+
+  const color=themes[preset]||themes.gold;
+  const preview=$('bannerLivePreview');
+
+  preview.innerHTML=`
+    <div style="
+      position:relative;
+      min-height:180px;
+      overflow:hidden;
+      border-radius:16px;
+      background:linear-gradient(120deg,${color[0]},#111827);
+      border:1px solid ${color[1]};
+      display:flex;
+      align-items:center;
+      padding:20px;
+      color:white;
+    ">
+      ${img?`<img src="${esc(img)}"
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48">`:''}
+      <div style="position:relative;z-index:1;max-width:85%">
+        ${highlight?`<div style="
+          display:inline-block;
+          padding:5px 10px;
+          border-radius:20px;
+          background:${color[1]};
+          color:#111;
+          font-size:10px;
+          font-weight:900;
+          margin-bottom:10px;
+        ">${esc(highlight)}</div>`:''}
+        <div style="font-size:23px;font-weight:900">
+          ${esc(title||'BANNER TITLE')}
+        </div>
+        <div style="font-size:13px;margin-top:6px">
+          ${esc(subtitle||'Banner Subtitle')}
+        </div>
+      </div>
+    </div>
+    <p class="muted text-xs mt-2">Customer Banner Preview</p>
+  `;
+}
+
+['bannerTitle','bannerSubtitle','bannerHighlight',
+ 'bannerPreset','bannerUrl','bannerFile'].forEach(id=>{
+  $(id).addEventListener('input',renderBannerLivePreview);
+  $(id).addEventListener('change',renderBannerLivePreview);
+});
+
+renderBannerLivePreview();
 const updPromoPrev=bindImagePreview($('promoImage'),$('promoPreview'));
 function resetBannerForm(){
   editingBannerId=null;
