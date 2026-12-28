@@ -142,6 +142,80 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   .ticket-layout { grid-template-columns: 1fr; }
   .ticket-panel { padding: 13px; }
 }
+  /* SAFEZONE BANNER STUDIO PREMIUM DESIGN */
+
+#view-bannerstudio {
+  gap: 16px;
+}
+
+#view-bannerstudio > .panel {
+  background:
+    radial-gradient(ellipse at top right,
+      rgba(124,58,237,.16), transparent 55%),
+    linear-gradient(145deg,#17112e,#0e0b1d);
+  border: 1px solid rgba(167,139,250,.28);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.25);
+}
+
+#view-bannerstudio .section-heading > span {
+  background: linear-gradient(145deg,#6d28d9,#31205c);
+  border: 1px solid rgba(192,132,252,.55);
+  box-shadow: 0 0 18px rgba(139,92,246,.2);
+}
+
+#view-bannerstudio .section-heading h2 {
+  color: #f5f3ff;
+  letter-spacing: .02em;
+}
+
+#view-bannerstudio .section-heading p {
+  color: #aaa1c9;
+}
+
+#view-bannerstudio input,
+#view-bannerstudio select {
+  min-height: 44px;
+  border-radius: 13px !important;
+  border-color: rgba(139,92,246,.35) !important;
+}
+
+#view-bannerstudio input:focus,
+#view-bannerstudio select:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 3px rgba(34,211,238,.12) !important;
+}
+
+#view-bannerstudio details {
+  padding: 12px;
+  border: 1px solid rgba(167,139,250,.28);
+  border-radius: 15px;
+  background: rgba(8,6,20,.55);
+}
+
+#view-bannerstudio details summary {
+  color: #fbbf24;
+  font-weight: 900;
+}
+
+#view-bannerstudio .preview-box {
+  border-color: rgba(34,211,238,.35);
+  border-radius: 15px;
+  background: #0b0918;
+}
+
+#view-bannerstudio #banners {
+  display: grid;
+  gap: 12px;
+}
+
+@media(max-width:480px) {
+  #view-bannerstudio > .panel {
+    padding: 12px;
+    border-radius: 17px;
+  }
+}
 </style>
 </head>
 <body>
