@@ -1626,25 +1626,11 @@ load().catch(e=>toast(e.message));
           }
         )
                 .subscribe((status, err)=>{
-  if(
-    tname==='support_tickets' ||
-    tname==='notifications'
-  ){
-    const detail=err?.message || (
-      err ? JSON.stringify(err) : 'No error detail'
-    );
-
-    toast(
-      tname+' Realtime: '+status+
-      ' · '+detail
-    );
-
-    if(err) console.error(
-      'SafeZone Realtime Error:',
-      tname,
-      err
-    );
-  }
+  if(err) console.error(
+  'SafeZone Realtime Error:',
+  tname,
+  err
+);
 
   realtimeChannelStates[tname]=status;
 
