@@ -2319,7 +2319,7 @@ const updPromoPrev=()=>{
   $(id).addEventListener('input',updPromoPrev);
   $(id).addEventListener('change',updPromoPrev);
 });
-
+let editingPromoId=null;
 function toLocalDateTimeInput(value){
   if(!value)return '';
   const d=new Date(value);
