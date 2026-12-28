@@ -2845,6 +2845,7 @@ $('bannerDraftBtn').onclick=()=>{
     
 
   
+
 $('promoForm').onsubmit=async e=>{
   e.preventDefault();
 
@@ -2884,29 +2885,47 @@ $('promoForm').onsubmit=async e=>{
         ? new Date(endsValue).toISOString()
         : null,
       active:$('promoActive').checked,
-      pinned:$('promoPinned').checked,
-      created_by:user.id
+      pinned:$('promoPinned').checked
     };
 
-    const {error}=await sb.from('giveaway_posts').insert(data);
-    if(error)throw error;
+    let result;
+
+    if(editingPromoId){
+      result=await sb.from('giveaway_posts')
+        .update(data)
+        .eq('id',editingPromoId);
+    }else{
+      result=await sb.from('giveaway_posts')
+        .insert({...data,created_by:user.id});
+    }
+
+    if(result.error)throw result.error;
+
+    const wasEditing=!!editingPromoId;
+    editingPromoId=null;
 
     e.target.reset();
+
     promoPreviewFile=null;
     if(promoPreviewObjectUrl){
       URL.revokeObjectURL(promoPreviewObjectUrl);
       promoPreviewObjectUrl='';
     }
+
     updPromoPrev();
 
-    addLog('Promo add',title);
-    toast('Giveaway သိမ်းပြီးပါပြီ။');
+    addLog(wasEditing?'Promo edit':'Promo add',title);
+    toast(wasEditing
+      ? 'Giveaway ပြင်ဆင်ပြီးပါပြီ။'
+      : 'Giveaway သိမ်းပြီးပါပြီ။');
+
     await load();
 
   }catch(err){
     toast(err.message||String(err));
   }
 };
+
 
   $('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();addLog('Alert send',$('alertTitle').value.trim());toast(t('alertSent'));await load()}catch(err){toast(err.message)}};
 $('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});addLog('Maintenance save');toast(t('maintSaved'));await load()}catch(e){toast(e.message)}};
