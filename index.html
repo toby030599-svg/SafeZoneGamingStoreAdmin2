@@ -1803,8 +1803,7 @@ toast('Reply ပို့ပြီးပါပြီ။');
   $('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee save');toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
 $('saveRules').onclick=async()=>{try{await saveConfig('rules',{active:$('rulesActive').checked,title:$('rulesTitle').value.trim(),description:$('rulesDesc').value.trim()});addLog('Rules save');toast(t('rulesSaved'));await load()}catch(e){toast(e.message)}};
 
-async function saveBanner(active,
-is_draft: !active){
+async function saveBanner(active){
   try{
     const title=$('bannerTitle').value.trim();
     const file=$('bannerFile').files[0];
@@ -1822,7 +1821,8 @@ is_draft: !active){
       design_preset:$('bannerPreset').value,
       image_url:image_url||null,
       clean_image:$('bannerClean').checked,
-      active
+            active,
+      is_draft: !active
     };
 
     let result;
