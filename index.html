@@ -2118,10 +2118,38 @@ function normKey(v){
 }
 
 function renderPackages(){
-  const list = pkgGameFilter === 'ALL'
+    const gameList = pkgGameFilter === 'ALL'
     ? S.packages
     : S.packages.filter(p => normKey(p.game_key) === normKey(pkgGameFilter));
 
+  const serverSelect = $('pkgServerFilter');
+  const previousPkgServer = serverSelect.value || 'ALL';
+
+  const pkgServers = [...new Set(
+    gameList.map(p => String(p.server_key || '').trim()).filter(Boolean)
+  )].sort((a,b) => a.localeCompare(b));
+
+  serverSelect.innerHTML =
+    '<option value="ALL">Server အားလုံး</option>' +
+    pkgServers.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+  serverSelect.value = pkgServers.includes(previousPkgServer)
+    ? previousPkgServer : 'ALL';
+
+  const searchTerm = $('pkgSearch').value.trim().toLowerCase();
+  const selectedPkgServer = serverSelect.value;
+  const selectedPkgStatus = $('pkgStatusFilter').value;
+
+  const list = gameList.filter(p =>
+    (!searchTerm || String(p.name || '').toLowerCase().includes(searchTerm)) &&
+    (selectedPkgServer === 'ALL' ||
+      normKey(p.server_key) === normKey(selectedPkgServer)) &&
+    (selectedPkgStatus === 'ALL' ||
+      (selectedPkgStatus === 'ACTIVE' ? !!p.active : !p.active))
+  );
+
+  $('pkgCount').textContent =
+    `${list.length} / ${gameList.length} Packages`;
   const game = normKey($('oosGame').value);
   const previousServer = $('oosServer').value;
 
@@ -2197,7 +2225,10 @@ function renderPackages(){
     $('pkgNameList').innerHTML = '';
   }
 }
-
+// Package Search & Filter Events
+$('pkgSearch').addEventListener('input', renderPackages);
+$('pkgServerFilter').addEventListener('change', renderPackages);
+$('pkgStatusFilter').addEventListener('change', renderPackages);
 // Game ပြောင်းလျှင် Server နဲ့ Package ရွေးချယ်မှုကို Reset လုပ်မည်
 $('oosGame').onchange = () => {
   $('oosServer').value = '';
