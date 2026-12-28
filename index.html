@@ -1056,7 +1056,21 @@ body:has(#app:not(.hide)) .dashboard-main{
             <button type="button" class="chip-btn" data-gfilter="PUBG">PUBG</button>
           </div>
         </div>
-        <div id="packages" class="grid gap-2.5 md:grid-cols-2"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+  <input id="pkgSearch" type="search"
+    placeholder="Package နာမည် ရှာရန်..."
+    class="w-full">
+  <select id="pkgServerFilter" class="w-full">
+    <option value="ALL">Server အားလုံး</option>
+  </select>
+  <select id="pkgStatusFilter" class="w-full sm:col-span-2">
+    <option value="ALL">Status အားလုံး</option>
+    <option value="ACTIVE">Active သာ</option>
+    <option value="PAUSED">Paused သာ</option>
+  </select>
+</div>
+<div id="pkgCount" class="text-xs muted"></div>
+<div id="packages" class="grid gap-2.5 md:grid-cols-2"></div>
       </div>
     </section>
 
