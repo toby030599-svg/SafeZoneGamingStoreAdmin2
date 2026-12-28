@@ -1408,17 +1408,45 @@ function renderContent(){
   const m=c.marquee||{};$('marqueeActive').checked=m.active!==false;$('marqueeText').value=m.text||'';
   $('marqueeSavedPreview').textContent=t('savedCurrent')+(m.text||'—');
   const r=c.rules||{};$('rulesActive').checked=r.active!==false;$('rulesTitle').value=r.title||'';$('rulesDesc').value=r.description||'';
-  $('banners').innerHTML=S.banners.map(b=>`
-  DIL1
-`).join('')||`DIL2`;
-    <div class="item flex items-center justify-between gap-2 text-xs">
-      <div class="truncate"><b>${esc(b.title||'Banner')}</b> <span class="pill ${b.active?'status-active':'status-paused'}">${b.active?t('active'):t('paused')}</span></div>
-      <div class="flex gap-1.5 shrink-0">
-        <button class="btn soft" data-banner="${esc(b.id)}">${b.active?t('paused'):t('showBtn')}</button>
-        <button class="btn soft" data-banner-edit="${esc(b.id)}">✏️ Edit</button>
-        <button class="btn red" data-banner-del="${esc(b.id)}">${t('deleteBtn')}</button>
-      </div>
-    </div>`).join('')||`<p class="muted text-xs">${t('noBanners')}</p>`;
+$('banners').innerHTML = S.banners.map(b => {
+  const image = b.image_url
+    ? '<img src="' + esc(b.image_url) + '" alt="Banner" style="width:88px;height:64px;object-fit:cover;border-radius:10px">'
+    : '<div class="preview-box flex items-center justify-center" style="width:88px;height:64px">🖼️</div>';
+
+  const subtitle = b.subtitle
+    ? '<div class="muted">' + esc(b.subtitle) + '</div>'
+    : '';
+
+  const label = b.highlight_label
+    ? '<span class="pill">' + esc(b.highlight_label) + '</span>'
+    : '';
+
+  return '<div class="item flex gap-3 items-start text-xs">' +
+    '<div class="shrink-0">' + image + '</div>' +
+    '<div class="min-w-0 flex-1 space-y-1">' +
+      '<div class="flex flex-wrap items-center gap-1">' +
+        '<b>' + esc(b.title || 'Banner') + '</b>' +
+        '<span class="pill ' + (b.active ? 'status-active' : 'status-paused') + '">' +
+          (b.active ? t('active') : t('paused')) +
+        '</span>' +
+      '</div>' +
+      subtitle +
+      '<div class="flex flex-wrap gap-1">' +
+        label +
+        '<span class="pill">' + esc(b.design_preset || 'gold') + '</span>' +
+      '</div>' +
+      '<div class="flex flex-wrap gap-1.5 pt-1">' +
+        '<button class="btn soft" data-banner="' + esc(b.id) + '">' +
+          (b.active ? t('paused') : t('showBtn')) +
+        '</button>' +
+        '<button class="btn soft" data-banner-edit="' + esc(b.id) + '">✏️ Edit</button>' +
+        '<button class="btn red" data-banner-del="' + esc(b.id) + '">' +
+          t('deleteBtn') +
+        '</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}).join('') || '<p class="muted text-xs">' + t('noBanners') + '</p>';
   $('promos').innerHTML=S.promos.map(p=>`
     <div class="item space-y-2 text-xs">
       <div class="flex justify-between gap-2"><b>${p.pinned?'📌 ':''}${esc(p.title)}</b><span class="pill ${p.active?'status-active':'status-paused'}">${p.active?t('active'):t('paused')}</span></div>
