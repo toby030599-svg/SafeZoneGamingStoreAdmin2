@@ -509,6 +509,185 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   font-weight: 800;
   letter-spacing: .04em;
 }
+  
+/* =====================================
+   SAFEZONE BANNER STUDIO FINAL PREMIUM
+   ===================================== */
+
+/* STATUS BADGES */
+#banners .pill {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .03em;
+  border: 1px solid rgba(167,139,250,.25);
+  background: rgba(109,40,217,.15);
+  color: #d8b4fe;
+}
+
+#banners .status-active {
+  background: rgba(16,185,129,.14);
+  border-color: rgba(52,211,153,.4);
+  color: #6ee7b7;
+}
+
+#banners .status-paused {
+  background: rgba(245,158,11,.12);
+  border-color: rgba(251,191,36,.35);
+  color: #fcd34d;
+}
+
+/* BANNER LIST BUTTONS */
+#banners .btn {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 900;
+  border-radius: 11px;
+  transition: .2s ease;
+}
+
+#banners .btn.primary {
+  background: linear-gradient(135deg,#d6a642,#f5d77b);
+  color: #24162e;
+  border: 1px solid #f5d77b;
+}
+
+#banners .btn.soft {
+  background: linear-gradient(135deg,#31205c,#4c1d95);
+  color: #f5f3ff;
+  border: 1px solid rgba(167,139,250,.4);
+}
+
+#banners .btn.red {
+  background: rgba(127,29,29,.3);
+  color: #fda4af;
+  border: 1px solid rgba(251,113,133,.4);
+}
+
+#banners .btn:hover {
+  filter: brightness(1.15);
+}
+
+/* BANNER LIST EMPTY STATE */
+#banners > p {
+  padding: 24px 14px;
+  text-align: center;
+  border: 1px dashed rgba(167,139,250,.35);
+  border-radius: 16px;
+  background: rgba(15,10,35,.65);
+  color: #aaa1c9;
+}
+
+/* BANNER CARD INFORMATION */
+#banners > .item .muted {
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#banners > .item .space-y-1 {
+  min-width: 0;
+}
+
+#banners > .item img {
+  border: 1px solid rgba(167,139,250,.3);
+}
+
+/* ADVANCED SETTINGS */
+#bannerForm details {
+  border: 1px solid rgba(212,175,55,.38);
+  background: linear-gradient(145deg,rgba(49,32,83,.65),rgba(12,9,27,.95));
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+#bannerForm details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px;
+  color: #f5d77b;
+  cursor: pointer;
+  list-style: none;
+}
+
+#bannerForm details summary::-webkit-details-marker {
+  display: none;
+}
+
+#bannerForm details[open] summary {
+  border-bottom: 1px solid rgba(212,175,55,.2);
+}
+
+#bannerForm details > div {
+  padding: 14px;
+  gap: 10px;
+}
+
+#bannerForm details label {
+  color: #c4b5fd;
+  font-weight: 800;
+}
+
+/* IMAGE UPLOAD */
+#bannerFile {
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed rgba(34,211,238,.55)!important;
+  border-radius: 14px!important;
+  background: rgba(8,6,20,.7);
+  color: #c4b5fd;
+}
+
+#bannerFile::file-selector-button {
+  margin-right: 10px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#6d28d9,#31205c);
+  color: #fff;
+  font-weight: 900;
+}
+
+/* PREVIEW AREA */
+#view-bannerstudio #bannerPreview {
+  border: 1px solid rgba(212,175,55,.3);
+  background: linear-gradient(145deg,#17112e,#0b0918);
+  color: #f5f3ff;
+  min-height: 75px;
+  overflow: hidden;
+}
+
+#view-bannerstudio #bannerLivePreview {
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,.22);
+}
+
+/* MOBILE FINAL OPTIMIZATION */
+@media(max-width:480px) {
+  #view-bannerstudio {
+    gap: 12px;
+  }
+
+  #view-bannerstudio > .panel {
+    padding: 12px;
+  }
+
+  #bannerForm button {
+    min-height: 44px;
+  }
+
+  #banners > .item {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  #banners > .item button {
+    min-height: 38px;
+  }
+}
+
 </style>
 </head>
 <body>
