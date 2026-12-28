@@ -1829,6 +1829,80 @@ html, body {
   }
 }
 
+/* SAFEZONE PREMIUM TOPBAR POLISH */
+.topbar {
+  background: rgba(9,7,19,.96);
+  border-bottom: 1px solid rgba(212,175,55,.22);
+  box-shadow: 0 8px 28px rgba(0,0,0,.35);
+}
+
+.topbar-inner {
+  min-height: 72px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.logo-shield {
+  border: 1.5px solid rgba(245,215,123,.65);
+  box-shadow:
+    0 0 0 3px rgba(139,92,246,.12),
+    0 5px 18px rgba(99,102,241,.3);
+}
+
+.brand-name {
+  color: #fff4d6;
+  letter-spacing: .08em;
+}
+
+.brand-name span {
+  color: #f5d77b;
+}
+
+.brand-sub {
+  color: #aaa1c9;
+}
+
+.header-actions .btn {
+  min-height: 38px;
+  border-radius: 11px;
+}
+
+@media(max-width:480px) {
+  .topbar-inner {
+    min-height: 62px;
+    gap: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .brand-lockup {
+    gap: 8px;
+  }
+
+  .logo-shield {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .brand-sub {
+    font-size: 8px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-actions .btn {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+}
+
 </style>
 </head>
 <body>
