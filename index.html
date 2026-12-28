@@ -448,6 +448,34 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   color: #fff;
   font-weight: 900;
 }
+  /* BANNER FIELD LABEL PREMIUM */
+
+#bannerForm > label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d8c8ff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+#bannerForm input::placeholder {
+  color: #81769f;
+  opacity: 1;
+}
+
+#bannerForm input:not([type="checkbox"]):not([type="file"]),
+#bannerForm select {
+  color: #f5f3ff;
+  background-color: rgba(10,7,25,.85);
+}
+
+#bannerForm input:disabled,
+#bannerForm select:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
 </style>
 </head>
 <body>
