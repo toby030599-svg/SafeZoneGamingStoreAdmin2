@@ -385,6 +385,43 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
     min-width: 75px;
   }
 }
+  /* ADVANCED SETTINGS PREMIUM */
+
+#bannerForm details {
+  border: 1px solid rgba(212,175,55,.38);
+  background:
+    linear-gradient(145deg,rgba(49,32,83,.65),rgba(12,9,27,.95));
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+#bannerForm details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px;
+  color: #f5d77b;
+  cursor: pointer;
+  list-style: none;
+}
+
+#bannerForm details summary::-webkit-details-marker {
+  display: none;
+}
+
+#bannerForm details[open] summary {
+  border-bottom: 1px solid rgba(212,175,55,.2);
+}
+
+#bannerForm details > div {
+  padding: 14px;
+  gap: 10px;
+}
+
+#bannerForm details label {
+  color: #c4b5fd;
+  font-weight: 800;
+}
 </style>
 </head>
 <body>
