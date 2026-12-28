@@ -1597,7 +1597,7 @@ notificationReads:()=>sb.from('notification_reads').select('notification_id').eq
 }
 
 const realtimeChannelStates={};
-const realtimeChannelCount=14;
+const realtimeChannelCount=15;
 function subscribe(){
   if(channels.length)return;
 
@@ -1613,6 +1613,7 @@ function subscribe(){
     'payment_methods',
     'out_of_stock_packages',
       'store_config',
+        'store_rules',
     'notifications',
     'support_tickets',
     'support_ticket_messages'
