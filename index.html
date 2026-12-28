@@ -15,15 +15,28 @@ body :not(input):not(textarea):not(select){-webkit-user-select:none;-moz-user-se
 input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
 img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 html,body{max-width:100%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 0%,#1c1338 0%,#090713 68%);color:var(--text);font-family:"Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif;font-size:13px;line-height:1.55;-webkit-text-size-adjust:100%;-webkit-overflow-scrolling:touch}
+
 body{
   background-image:
-    linear-gradient(rgba(9,7,19,.82),rgba(9,7,19,.88)),
+    linear-gradient(
+      rgba(9,7,19,.90),
+      rgba(9,7,19,.92)
+    ),
     url("https://raw.githubusercontent.com/toby030599-svg/SafeZoneGamingStoreAdmin2/main/SZam2.png") !important;
-  background-size:cover !important;
-  background-position:center center !important;
-  background-attachment:fixed !important;
-  background-repeat:no-repeat !important;
+
+  background-size:
+    auto,
+    min(78vw,360px) auto !important;
+
+  background-position:
+    center,
+    center 38% !important;
+
+  background-attachment:scroll,scroll !important;
+  background-repeat:no-repeat,no-repeat !important;
+  background-color:#090713 !important;
 }
+
   .panel,.item{background:linear-gradient(155deg,rgba(24,17,46,.97),rgba(14,10,29,.99));border:1px solid rgba(129,140,248,.25);box-shadow:0 12px 26px -14px rgba(79,70,229,.36)}
 .panel{border-radius:18px;padding:16px}
 .item{border-radius:16px;padding:14px;transition:border-color .15s,transform .15s}
