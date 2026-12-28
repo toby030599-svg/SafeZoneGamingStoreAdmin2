@@ -2105,6 +2105,29 @@ $('banners').innerHTML = [...S.banners]
         <button class="btn red" data-promo-del="${esc(p.id)}">${t('deleteBtn')}</button>
       </div>
     </div>`).join('')||`<p class="muted text-xs">${t('noPosts')}</p>`
+    $('storeRulesList').innerHTML=S.storeRules.map(r=>`
+    <div class="item space-y-2 text-xs">
+      <div class="flex justify-between items-start gap-2">
+        <div class="min-w-0">
+          <b>${esc(r.title)}</b>
+          <p class="muted mt-1 whitespace-pre-wrap">${esc(r.description)}</p>
+        </div>
+        <span class="pill ${r.active?'status-active':'status-paused'}">
+          ${r.active?t('active'):t('paused')}
+        </span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button class="btn soft" data-rule-edit="${esc(r.id)}">✏️ Edit</button>
+        <button class="btn ${r.active?'amber':'green'}"
+          data-rule-toggle="${esc(r.id)}">
+          ${r.active?t('paused'):t('active')}
+        </button>
+        <button class="btn red" data-rule-del="${esc(r.id)}">
+          ${t('deleteBtn')}
+        </button>
+      </div>
+    </div>
+  `).join('') || '<p class="muted text-xs">စည်းကမ်း မရှိသေးပါ။</p>';
 }
 
 function renderAlerts(){
