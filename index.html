@@ -476,6 +476,39 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   opacity: .55;
   cursor: not-allowed;
 }
+  /* BANNER PREVIEW HEADER PREMIUM */
+
+#view-bannerstudio #bannerPreview {
+  border: 1px solid rgba(212,175,55,.3);
+  background:
+    radial-gradient(circle at top right,rgba(212,175,55,.09),transparent 55%),
+    linear-gradient(145deg,#17112e,#0b0918);
+  color: #f5f3ff;
+  min-height: 75px;
+  overflow: hidden;
+}
+
+#view-bannerstudio #bannerPreview img {
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+#view-bannerstudio #bannerLivePreview {
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,.22);
+}
+
+#view-bannerstudio #bannerLivePreview:empty::before {
+  content: "✨ Banner Preview";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  color: #a99acb;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
 </style>
 </head>
 <body>
