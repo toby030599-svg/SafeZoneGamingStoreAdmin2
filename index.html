@@ -1595,6 +1595,8 @@ document.addEventListener('click',async e=>{
   if(!x)return;
 
   editingBannerId=x.id;
+      $('bannerSubmitBtn').textContent='ပြင်ဆင်မှု သိမ်းမည်';
+$('bannerCancelBtn').classList.remove('hide');
   $('bannerTitle').value=x.title||'';
   $('bannerSubtitle').value=x.subtitle||'';
   $('bannerHighlight').value=x.highlight_label||'';
