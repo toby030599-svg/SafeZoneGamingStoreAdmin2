@@ -1613,7 +1613,7 @@ function renderBannerLivePreview(){
   const subtitle=$('bannerSubtitle').value.trim();
   const highlight=$('bannerHighlight').value.trim();
   const preset=$('bannerPreset').value;
-
+const ctaText=$('bannerCtaText').value.trim();
   const themes={
     gold:['#3b2600','#f5c451'],
     neon:['#160b3b','#00eaff'],
@@ -1656,6 +1656,18 @@ function renderBannerLivePreview(){
         <div style="font-size:13px;margin-top:6px">
           ${esc(subtitle||'Banner Subtitle')}
         </div>
+                ${ctaText?`
+          <div style="
+            display:inline-block;
+            margin-top:14px;
+            padding:9px 16px;
+            border-radius:9px;
+            background:${color[1]};
+            color:#111;
+            font-size:12px;
+            font-weight:900;
+          ">${esc(ctaText)}</div>
+        `:''}
       </div>
     </div>
     <p class="muted text-xs mt-2">Customer Banner Preview</p>
