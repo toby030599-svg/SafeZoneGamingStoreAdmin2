@@ -3004,7 +3004,8 @@ $('promoForm').onsubmit=async e=>{
 
     const wasEditing=!!editingPromoId;
     editingPromoId=null;
-
+$('promoSubmitBtn').textContent='Giveaway တင်မည်';
+$('promoCancelBtn').classList.add('hide');
     e.target.reset();
 
     promoPreviewFile=null;
