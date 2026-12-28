@@ -410,7 +410,14 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
          
           <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> <span data-i18n="cleanImg">ပုံသီးသန့် (စာသားမပါ)</span></label>
           <div id="bannerPreview" class="preview-box sm:col-span-2 hide"></div>
-          <button class="btn primary sm:col-span-2" data-i18n="addBanner">Banner အသစ်ထည့်မည်</button>
+          <div class="sm:col-span-2 grid grid-cols-2 gap-2">
+  <button type="submit" id="bannerSubmitBtn" class="btn primary">
+    Banner အသစ်ထည့်မည်
+  </button>
+  <button type="button" id="bannerCancelBtn" class="btn soft hide">
+    ✖ Cancel Edit
+  </button>
+          </div>
         </form>
         <div id="banners" class="grid gap-2 sm:grid-cols-2"></div>
       </div>
