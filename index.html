@@ -2029,7 +2029,7 @@ function renderContent(){
   const c=Object.fromEntries(S.config.map(x=>[x.key,x.value]));
   const m=c.marquee||{};$('marqueeActive').checked=m.active!==false;$('marqueeText').value=m.text||'';
   $('marqueeSavedPreview').textContent=t('savedCurrent')+(m.text||'—');
-  const r=c.rules||{};$('rulesActive').checked=r.active!==false;$('rulesTitle').value=r.title||'';$('rulesDesc').value=r.description||'';
+  
 $('banners').innerHTML = [...S.banners]
 .sort((a,b)=>(Number(b.priority)||0)-(Number(a.priority)||0))
 .map(b => {
