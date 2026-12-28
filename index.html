@@ -2123,6 +2123,10 @@ const upcomingPromos=activePromos.filter(p=>
 const currentPromos=activePromos.filter(p=>
   !p.starts_at || new Date(p.starts_at).getTime()<=now
 );
+  const inactivePromos=S.promos.filter(p=>
+  !p.active &&
+  !(p.ends_at && new Date(p.ends_at).getTime()<=now)
+);
 
 const promoCard=p=>`
   <div class="item space-y-2 text-xs">
