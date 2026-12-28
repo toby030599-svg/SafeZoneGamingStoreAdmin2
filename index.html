@@ -2812,8 +2812,71 @@ $('bannerDraftBtn').onclick=()=>{
 
     
 
-  $('promoForm').onsubmit=async e=>{e.preventDefault();try{const image_url=$('promoImage').value.trim();if(image_url&&!/^https:\/\//i.test(image_url))throw Error(t('httpsErr'));const {error}=await sb.from('giveaway_posts').insert({title:$('promoTitle').value.trim(),image_url:image_url||null,description:$('promoDesc').value.trim(),active:$('promoActive').checked,pinned:$('promoPinned').checked,created_by:user.id});if(error)throw error;e.target.reset();updPromoPrev();addLog('Promo add',$('promoTitle').value.trim());toast(t('promoAdded'));await load()}catch(err){toast(err.message)}};
-$('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();addLog('Alert send',$('alertTitle').value.trim());toast(t('alertSent'));await load()}catch(err){toast(err.message)}};
+  
+$('promoForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  try{
+    const title=$('promoTitle').value.trim();
+    const description=$('promoDesc').value.trim();
+    const file=$('promoImageFile').files?.[0]||null;
+
+    let image_url=$('promoImage').value.trim();
+
+    if(!title)throw Error('Giveaway ခေါင်းစဉ် ဖြည့်ပါ။');
+
+    if(file){
+      image_url=await uploadImage(file,'giveaways');
+    }
+
+    if(image_url&&!/^https:\/\//i.test(image_url)){
+      throw Error(t('httpsErr'));
+    }
+
+    const startsValue=$('promoStartsAt').value;
+    const endsValue=$('promoEndsAt').value;
+
+    if(startsValue && endsValue &&
+       new Date(endsValue)<=new Date(startsValue)){
+      throw Error('ပြီးဆုံးချိန်သည် စတင်ချိန်ထက် နောက်ကျရပါမည်။');
+    }
+
+    const data={
+      title,
+      image_url:image_url||null,
+      description,
+      starts_at:startsValue
+        ? new Date(startsValue).toISOString()
+        : null,
+      ends_at:endsValue
+        ? new Date(endsValue).toISOString()
+        : null,
+      active:$('promoActive').checked,
+      pinned:$('promoPinned').checked,
+      created_by:user.id
+    };
+
+    const {error}=await sb.from('giveaway_posts').insert(data);
+    if(error)throw error;
+
+    e.target.reset();
+    promoPreviewFile=null;
+    if(promoPreviewObjectUrl){
+      URL.revokeObjectURL(promoPreviewObjectUrl);
+      promoPreviewObjectUrl='';
+    }
+    updPromoPrev();
+
+    addLog('Promo add',title);
+    toast('Giveaway သိမ်းပြီးပါပြီ။');
+    await load();
+
+  }catch(err){
+    toast(err.message||String(err));
+  }
+};
+
+  $('alertForm').onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)throw error;e.target.reset();addLog('Alert send',$('alertTitle').value.trim());toast(t('alertSent'));await load()}catch(err){toast(err.message)}};
 $('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});addLog('Maintenance save');toast(t('maintSaved'));await load()}catch(e){toast(e.message)}};
 $('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error(t('httpsErr'));await saveConfig('contacts',value);addLog('Contacts save');toast(t('contactsSaved'));await load()}catch(e){toast(e.message)}};
 
