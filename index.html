@@ -2590,8 +2590,111 @@ toast('Reply ပို့ပြီးပါပြီ။');
 };
 
   $('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee save');toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
-$('saveRules').onclick=async()=>{try{await saveConfig('rules',{active:$('rulesActive').checked,title:$('rulesTitle').value.trim(),description:$('rulesDesc').value.trim()});addLog('Rules save');toast(t('rulesSaved'));await load()}catch(e){toast(e.message)}};
+$('saveRules').onclick=async()=>{
+  try{
+    const id=$('rulesEditingId').value;
+    const title=$('rulesTitle').value.trim();
+    const description=$('rulesDesc').value.trim();
 
+    if(!title || !description)
+      throw Error('ခေါင်းစဉ်နဲ့ စည်းကမ်းအသေးစိတ် ဖြည့်ပါ။');
+
+    const data={
+      title,
+      description,
+      active:$('rulesActive').checked,
+      updated_at:new Date().toISOString()
+    };
+
+    const result=id
+      ? await sb.from('store_rules').update(data).eq('id',id)
+      : await sb.from('store_rules').insert({
+          ...data,
+          created_by:user.id
+        });
+
+    if(result.error)throw result.error;
+
+    $('rulesEditingId').value='';
+    $('rulesTitle').value='';
+    $('rulesDesc').value='';
+    $('rulesActive').checked=true;
+    $('cancelRulesEdit').classList.add('hide');
+
+    addLog(id?'Rules edit':'Rules add',title);
+    toast('Store Rules သိမ်းပြီးပါပြီ။');
+    await load();
+  }catch(e){
+    toast(e.message);
+  }
+};
+
+$('cancelRulesEdit').onclick=()=>{
+  $('rulesEditingId').value='';
+  $('rulesTitle').value='';
+  $('rulesDesc').value='';
+  $('rulesActive').checked=true;
+  $('cancelRulesEdit').classList.add('hide');
+};
+  $('storeRulesList').onclick=async e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+
+  try{
+    if(b.dataset.ruleEdit){
+      const r=S.storeRules.find(x=>x.id===b.dataset.ruleEdit);
+      if(!r)return;
+
+      $('rulesEditingId').value=r.id;
+      $('rulesTitle').value=r.title||'';
+      $('rulesDesc').value=r.description||'';
+      $('rulesActive').checked=!!r.active;
+      $('cancelRulesEdit').classList.remove('hide');
+
+      $('rulesTitle').scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+      });
+    }
+
+    else if(b.dataset.ruleToggle){
+      const r=S.storeRules.find(x=>x.id===b.dataset.ruleToggle);
+      if(!r)return;
+
+      const {error}=await sb.from('store_rules')
+        .update({
+          active:!r.active,
+          updated_at:new Date().toISOString()
+        })
+        .eq('id',r.id);
+
+      if(error)throw error;
+
+      addLog('Rules toggle',r.title);
+      await load();
+    }
+
+    else if(b.dataset.ruleDel){
+      const r=S.storeRules.find(x=>x.id===b.dataset.ruleDel);
+      if(!r)return;
+
+      if(!confirm('ဒီစည်းကမ်းကို ဖျက်မှာ သေချာပါသလား။'))
+        return;
+
+      const {error}=await sb.from('store_rules')
+        .delete()
+        .eq('id',r.id);
+
+      if(error)throw error;
+
+      addLog('Rules delete',r.title);
+      toast('စည်းကမ်း ဖျက်ပြီးပါပြီ။');
+      await load();
+    }
+  }catch(err){
+    toast(err.message||String(err));
+  }
+};
 async function saveBanner(active){
   try{
     const title=$('bannerTitle').value.trim();
