@@ -2170,6 +2170,13 @@ $('promos').innerHTML=`
   <div style="opacity:.5">
     ${archivedPromos.map(promoCard).join('')||'<p class="muted text-xs">Archive မရှိသေးပါ။</p>'}
   </div>
+  <h3 class="font-bold mt-4 mb-2 opacity-60">
+  ⏸ ပိတ်ထားသော Giveaway
+</h3>
+<div style="opacity:.65">
+  ${inactivePromos.map(promoCard).join('')||
+    '<p class="muted text-xs">ပိတ်ထားသော Giveaway မရှိသေးပါ။</p>'}
+</div>
 `;
 
     $('storeRulesList').innerHTML=S.storeRules.map(r=>`
