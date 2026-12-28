@@ -336,6 +336,55 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   display: inline-flex;
   align-items: center;
 }
+  /* BANNER CARD MOBILE OPTIMIZATION */
+
+#banners > .item {
+  align-items: flex-start;
+  gap: 13px;
+  transition: border-color .2s, transform .2s;
+}
+
+#banners > .item:hover {
+  border-color: rgba(34,211,238,.55);
+  transform: translateY(-1px);
+}
+
+#banners > .item > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+#banners > .item b {
+  color: #f5f3ff;
+  overflow-wrap: anywhere;
+}
+
+#banners > .item .muted {
+  color: #aaa1c9;
+  line-height: 1.65;
+}
+
+#banners > .item button {
+  flex: 0 0 auto;
+}
+
+@media(max-width:480px) {
+  #banners > .item {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  #banners > .item > div:first-child img,
+  #banners > .item > div:first-child .preview-box {
+    width: 76px !important;
+    height: 60px !important;
+  }
+
+  #banners > .item button {
+    flex: 1 1 auto;
+    min-width: 75px;
+  }
+}
 </style>
 </head>
 <body>
