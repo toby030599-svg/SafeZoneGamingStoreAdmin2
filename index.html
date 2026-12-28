@@ -928,6 +928,76 @@ body:has(#app:not(.hide)) .dashboard-main{
   }
 }
 
+/* SAFEZONE PACKAGE CARD PRICE & ACTION LAYOUT */
+#packages > .item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px !important;
+  padding: 15px;
+  min-width: 0;
+  background:
+    radial-gradient(circle at top right,rgba(34,211,238,.06),transparent 45%),
+    linear-gradient(150deg,#19132f,#100c20);
+}
+
+#packages > .item > div:first-child {
+  align-items: flex-start;
+  min-width: 0;
+}
+
+#packages > .item > div:first-child b {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #f5f3ff;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+#packages > .item > div:nth-child(2) {
+  padding: 10px 12px;
+  border: 1px solid rgba(34,211,238,.2);
+  border-radius: 12px;
+  background: rgba(8,145,178,.08);
+  color: #67e8f9;
+}
+
+#packages > .item > div:nth-child(2) .muted {
+  color: #aaa1c9;
+}
+
+#packages > .item > div:nth-child(3) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.4fr);
+  gap: 9px;
+  align-items: center;
+}
+
+#packages > .item > div:nth-child(3) button {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 12px;
+}
+
+#packages > .item > div:nth-child(3) input[type="file"] {
+  grid-column: 1 / -1;
+  width: 100% !important;
+  min-height: 42px;
+  font-size: 10px !important;
+  border: 1px dashed rgba(139,92,246,.4) !important;
+  background: rgba(8,6,20,.55) !important;
+}
+
+@media(max-width:480px) {
+  #packages > .item {
+    padding: 12px;
+  }
+
+  #packages > .item > div:nth-child(3) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
