@@ -1738,6 +1738,15 @@ else if(b.dataset.ticketSave!==undefined){
         if(error)throw error;addLog('Game logo',g.title);toast(t('gameUploaded'));await load()
       }finally{b.disabled=false;b.textContent=oldTxt}
     }
+      else if(b.dataset.bannerPublish){
+  const x=S.banners.find(i=>i.id===b.dataset.bannerPublish);
+  const {error}=await sb.from('banners')
+    .update({active:true,is_draft:false}).eq('id',x.id);
+  if(error)throw error;
+  addLog('Banner publish',x.title||x.id);
+  toast('Banner Publish ပြီးပါပြီ');
+  await load();
+      }
     else if(b.dataset.banner){const x=S.banners.find(i=>i.id===b.dataset.banner);const {error}=await sb.from('banners').update({active:!x.active}).eq('id',x.id);if(error)throw error;addLog('Banner toggle',x.title||x.id);await load()}
     else if(b.dataset.bannerDel){if(!confirm(t('confirmDel')))return;const {error}=await sb.from('banners').delete().eq('id',b.dataset.bannerDel);if(error)throw error;addLog('Banner delete',b.dataset.bannerDel);toast(t('bannerDeleted'));await load()}
     else if(b.dataset.promo){const x=S.promos.find(i=>i.id===b.dataset.promo);const {error}=await sb.from('giveaway_posts').update({active:!x.active}).eq('id',x.id);if(error)throw error;addLog('Promo toggle',x.title);await load()}
