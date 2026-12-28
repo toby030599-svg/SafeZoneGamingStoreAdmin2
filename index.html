@@ -1234,6 +1234,532 @@ body:has(#app:not(.hide)) .dashboard-main{
   }
 }
 
+/* =========================================
+   SAFEZONE ADMIN 2 — COMPLETE DESIGN FINISH
+   Hybrid Gaming + Business Premium
+   ========================================= */
+
+/* GLOBAL COLOR POLISH */
+:root {
+  --sz-gold: #f5d77b;
+  --sz-gold-dark: #d6a642;
+  --sz-purple: #8b5cf6;
+  --sz-cyan: #22d3ee;
+  --sz-green: #34d399;
+  --sz-bg: #0b0818;
+  --sz-card: #17112c;
+  --sz-muted: #aaa1c9;
+}
+
+html, body {
+  background:
+    radial-gradient(ellipse at 50% -10%, #291849 0%, transparent 48%),
+    linear-gradient(145deg,#090713,#100b20 55%,#090713);
+}
+
+#app {
+  padding-bottom: 18px;
+}
+
+#app .view {
+  animation: szViewIn .22s ease both;
+}
+
+@keyframes szViewIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ALL ADMIN PANELS */
+#app .view > .panel,
+#app .view .panel {
+  position: relative;
+  min-width: 0;
+  border: 1px solid rgba(167,139,250,.24);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at top right,rgba(139,92,246,.09),transparent 48%),
+    linear-gradient(145deg,#1b1432,#100c20 75%);
+  box-shadow: 0 12px 28px rgba(0,0,0,.24);
+}
+
+#app .view > .panel {
+  padding: 16px;
+}
+
+#app .view .panel:hover {
+  border-color: rgba(167,139,250,.38);
+}
+
+/* SECTION HEADINGS */
+#app .section-heading {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(167,139,250,.14);
+  margin-bottom: 9px;
+}
+
+#app .section-heading > span {
+  background: linear-gradient(145deg,#6d28d9,#24163f);
+  border: 1px solid rgba(212,175,55,.32);
+  color: var(--sz-gold);
+  box-shadow: 0 5px 15px rgba(109,40,217,.2);
+}
+
+#app .section-heading h2,
+#app .section-heading h3 {
+  color: #fff7df;
+  font-weight: 950;
+}
+
+#app .section-heading p {
+  color: var(--sz-muted);
+}
+
+/* INPUTS / SELECTS / TEXTAREA */
+#app input:not([type="checkbox"]):not([type="radio"]),
+#app textarea,
+#app select {
+  min-height: 42px;
+  border: 1px solid rgba(139,92,246,.34)!important;
+  border-radius: 12px!important;
+  background: #0d091b!important;
+  color: #f5f3ff!important;
+  transition: border-color .18s,box-shadow .18s;
+}
+
+#app input:focus,
+#app textarea:focus,
+#app select:focus {
+  border-color: var(--sz-cyan)!important;
+  box-shadow: 0 0 0 3px rgba(34,211,238,.11)!important;
+}
+
+#app input:disabled,
+#app textarea:disabled,
+#app select:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+#app input[type="checkbox"] {
+  accent-color: #a78bfa;
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+
+#app input[type="file"] {
+  border: 1px dashed rgba(34,211,238,.4)!important;
+  background: rgba(9,7,20,.8)!important;
+  padding: 9px!important;
+}
+
+#app input[type="file"]::file-selector-button {
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-right: 9px;
+  background: linear-gradient(135deg,#6d28d9,#3b2466);
+  color: white;
+  font-weight: 850;
+}
+
+/* BUTTONS */
+#app button,
+#app .btn {
+  transition:
+    transform .16s ease,
+    filter .16s ease,
+    border-color .16s ease;
+}
+
+#app button:active,
+#app .btn:active {
+  transform: scale(.97);
+}
+
+#app button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#app .primary {
+  background: linear-gradient(135deg,#8b5cf6,#5b21b6);
+  border: 1px solid #a78bfa;
+  color: white;
+  box-shadow: 0 5px 13px rgba(109,40,217,.2);
+}
+
+#app .soft {
+  background: linear-gradient(145deg,#292044,#19132d);
+  border: 1px solid rgba(167,139,250,.3);
+  color: #e9ddff;
+}
+
+#app .green {
+  background: linear-gradient(135deg,#059669,#065f46);
+  border: 1px solid rgba(52,211,153,.4);
+  color: white;
+}
+
+#app .amber {
+  background: linear-gradient(135deg,#d6a642,#a66b16);
+  color: #1b1020;
+}
+
+#app .red {
+  background: linear-gradient(135deg,#be3455,#831b3d);
+  border: 1px solid rgba(251,113,133,.35);
+  color: white;
+}
+
+/* LIST CARDS */
+#app .item {
+  border: 1px solid rgba(139,92,246,.24);
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg,rgba(35,25,61,.95),rgba(15,11,29,.98));
+  box-shadow: 0 7px 18px rgba(0,0,0,.17);
+  overflow-wrap: anywhere;
+}
+
+#app .item:hover {
+  border-color: rgba(34,211,238,.42);
+}
+
+#app .item b,
+#app .item strong {
+  color: #fff4d6;
+}
+
+#app .muted {
+  color: var(--sz-muted);
+}
+
+/* STATUS BADGES */
+#app .pill {
+  border-radius: 999px;
+  font-weight: 850;
+  letter-spacing: .01em;
+}
+
+#app .pill.status-active,
+#app .pill.status-approved {
+  background: rgba(6,78,59,.55)!important;
+  border-color: rgba(52,211,153,.55)!important;
+  color: #a7f3d0!important;
+}
+
+#app .pill.status-pending {
+  background: rgba(120,53,15,.5)!important;
+  border-color: rgba(251,191,36,.55)!important;
+  color: #fde68a!important;
+}
+
+#app .pill.status-banned,
+#app .pill.status-rejected,
+#app .pill.status-paused {
+  background: rgba(127,29,29,.48)!important;
+  border-color: rgba(251,113,133,.5)!important;
+  color: #fecaca!important;
+}
+
+/* CUSTOMER MANAGEMENT */
+#view-customers .item {
+  padding: 14px;
+}
+
+#view-customers button {
+  min-height: 34px;
+}
+
+#view-customers input {
+  min-height: 44px;
+}
+
+/* CHAT CENTER */
+#view-chat .panel {
+  border-color: rgba(139,92,246,.3);
+}
+
+#view-chat .item,
+#view-chat button.item {
+  border-radius: 13px;
+}
+
+#view-chat button.item:hover,
+#view-chat button.item:focus {
+  border-color: var(--sz-cyan);
+  background: rgba(91,33,182,.22);
+}
+
+#view-chat .ticket-chat-message.customer {
+  background: linear-gradient(145deg,#292044,#1a1430);
+  border-color: rgba(167,139,250,.35);
+  color: #f5f3ff;
+}
+
+#view-chat .ticket-chat-message.admin {
+  background: linear-gradient(145deg,#164e63,#123047);
+  border-color: rgba(34,211,238,.38);
+  color: #ecfeff;
+}
+
+/* SUPPORT TICKETS */
+#view-tickets .ticket-panel {
+  background: linear-gradient(145deg,#1b1432,#100c20);
+  border: 1px solid rgba(167,139,250,.28);
+  border-radius: 17px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.2);
+}
+
+#view-tickets .ticket-list-card {
+  background: #100c20;
+  border: 1px solid rgba(139,92,246,.28);
+  border-radius: 13px;
+  color: #f5f3ff;
+}
+
+#view-tickets .ticket-list-card.selected {
+  background: linear-gradient(145deg,#38245e,#211638);
+  border-color: var(--sz-gold);
+  box-shadow: 0 0 14px rgba(212,175,55,.1);
+}
+
+#view-tickets .ticket-chat-message {
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* GIVEAWAY + STORE RULES */
+#view-content .panel {
+  border-color: rgba(212,175,55,.22);
+}
+
+#view-content .item {
+  border-left: 3px solid rgba(212,175,55,.65);
+}
+
+#view-content img {
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+#view-content button {
+  min-height: 36px;
+}
+
+/* BANNER STUDIO EXTRA FINISH */
+#view-bannerstudio .panel {
+  border-color: rgba(212,175,55,.26);
+}
+
+#view-bannerstudio .item {
+  border-color: rgba(139,92,246,.32);
+}
+
+#view-bannerstudio img {
+  max-width: 100%;
+  border-radius: 13px;
+}
+
+/* ALERTS */
+#view-alerts .panel {
+  border-color: rgba(212,175,55,.25);
+}
+
+#view-alerts .item {
+  border-left: 3px solid var(--sz-gold-dark);
+}
+
+/* OPERATIONS / OUT OF STOCK */
+#view-ops .panel {
+  border-color: rgba(139,92,246,.28);
+}
+
+#view-ops .item {
+  border-left: 3px solid rgba(34,211,238,.5);
+}
+
+#view-ops button {
+  min-height: 36px;
+}
+
+/* PAYMENT METHODS */
+#view-payments .panel {
+  border-color: rgba(212,175,55,.34);
+}
+
+#view-payments .preview-box {
+  border: 1px dashed rgba(212,175,55,.4);
+  border-radius: 15px;
+  background: #0d091b;
+}
+
+#view-payments img {
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* ACTIVITY LOG */
+#view-logs .item {
+  border-left: 3px solid rgba(34,211,238,.5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* TABLES */
+#app table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+#app th {
+  background: #261a42;
+  color: var(--sz-gold);
+  font-weight: 900;
+  padding: 11px;
+  text-align: left;
+}
+
+#app td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(139,92,246,.16);
+  color: #e9e5ff;
+}
+
+#app tr:last-child td {
+  border-bottom: 0;
+}
+
+/* MODALS */
+#app .modal-backdrop {
+  background: rgba(5,3,12,.82);
+  backdrop-filter: blur(9px);
+}
+
+#app .modal-card {
+  border: 1px solid rgba(212,175,55,.38);
+  border-radius: 21px;
+  background:
+    radial-gradient(circle at top right,rgba(139,92,246,.16),transparent 48%),
+    linear-gradient(145deg,#211638,#0e0a1c);
+  box-shadow: 0 24px 65px rgba(0,0,0,.55);
+  padding: 17px;
+}
+
+/* TOAST */
+#toast {
+  border: 1px solid rgba(212,175,55,.4)!important;
+  border-radius: 13px!important;
+  background: linear-gradient(145deg,#30204b,#171027)!important;
+  color: #fff4d6!important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+
+/* SCROLLBARS */
+#app * {
+  scrollbar-width: thin;
+  scrollbar-color: #59417e #100c20;
+}
+
+#app *::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+#app *::-webkit-scrollbar-thumb {
+  background: #59417e;
+  border-radius: 99px;
+}
+
+/* MOBILE LAYOUT */
+@media(max-width:760px) {
+  #app .view > .panel {
+    padding: 13px;
+    border-radius: 16px;
+  }
+
+  #app .section-heading > span {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+
+  #app .section-heading h2 {
+    font-size: 14px;
+  }
+
+  #app .item {
+    padding: 11px;
+  }
+
+  #app .view button {
+    max-width: 100%;
+  }
+
+  #view-chat .panel {
+    min-height: 0;
+  }
+
+  #view-tickets .ticket-chat-message {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  #app table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* SMALL PHONE */
+@media(max-width:420px) {
+  #app .view > .panel {
+    padding: 11px;
+  }
+
+  #app .section-heading {
+    gap: 8px;
+  }
+
+  #app .section-heading p {
+    font-size: 9px;
+  }
+
+  #app input:not([type="checkbox"]),
+  #app textarea,
+  #app select {
+    font-size: 12px!important;
+  }
+
+  #app .btn,
+  #app button {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce) {
+  #app .view {
+    animation: none;
+  }
+
+  #app *,
+  #app *::before,
+  #app *::after {
+    transition-duration: .01ms!important;
+  }
+}
+
+/* END SAFEZONE ADMIN 2 DESIGN */
+
 </style>
 </head>
 <body>
