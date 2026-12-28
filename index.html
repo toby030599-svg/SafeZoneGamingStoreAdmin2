@@ -2382,6 +2382,33 @@ const updPromoPrev=()=>{
   $(id).addEventListener('change',updPromoPrev);
 });
 let editingPromoId=null;
+  
+function resetPromoForm(){
+  editingPromoId=null;
+
+  $('promoForm').reset();
+  $('promoImage').value='';
+  $('promoImageFile').value='';
+  $('promoStartsAt').value='';
+  $('promoEndsAt').value='';
+  $('promoActive').checked=true;
+  $('promoPinned').checked=false;
+
+  promoPreviewFile=null;
+
+  if(promoPreviewObjectUrl){
+    URL.revokeObjectURL(promoPreviewObjectUrl);
+    promoPreviewObjectUrl='';
+  }
+
+  updPromoPrev();
+
+  $('promoSubmitBtn').textContent='Giveaway တင်မည်';
+  $('promoCancelBtn').classList.add('hide');
+}
+
+$('promoCancelBtn').onclick=resetPromoForm;
+
 function toLocalDateTimeInput(value){
   if(!value)return '';
   const d=new Date(value);
