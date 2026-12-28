@@ -409,6 +409,43 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
           <input id="bannerUrl" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (မထည့်လည်းရ)">
          
           <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> <span data-i18n="cleanImg">ပုံသီးသန့် (စာသားမပါ)</span></label>
+      <details class="sm:col-span-2">
+  <summary class="cursor-pointer text-sm font-semibold py-2">
+    ⚙️ Advanced Settings
+  </summary>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2">
+
+    <label class="text-xs muted">CTA Button Text</label>
+    <input id="bannerCtaText"
+      placeholder="ဥပမာ Top Up Now">
+
+    <label class="text-xs muted">CTA Button Link</label>
+    <input id="bannerCtaUrl"
+      type="url"
+      placeholder="https://example.com">
+
+    <label class="text-xs muted">Start Date & Time</label>
+    <input id="bannerStartsAt" type="datetime-local">
+
+    <label class="text-xs muted">End Date & Time</label>
+    <input id="bannerEndsAt" type="datetime-local">
+
+    <label class="text-xs muted">Priority / Display Order</label>
+    <input id="bannerPriority"
+      type="number"
+      value="0"
+      placeholder="0">
+
+    <label class="text-xs muted">Visibility</label>
+    <select id="bannerVisibility">
+      <option value="all">All Customers</option>
+      <option value="logged_in">Logged In Customers</option>
+      <option value="guest">Guest Customers</option>
+    </select>
+
+  </div>
+      </details>
           <div id="bannerPreview" class="preview-box sm:col-span-2 hide"></div>
           <div id="bannerLivePreview" class="sm:col-span-2"></div>
           <div class="sm:col-span-2 grid grid-cols-3 gap-2">
