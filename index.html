@@ -22,7 +22,7 @@ body{
       rgba(9,7,19,.90),
       rgba(9,7,19,.92)
     ),
-    url("https://raw.githubusercontent.com/toby030599-svg/SafeZoneGamingStoreAdmin2/main/SZam2.png") !important;
+    url("https://raw.githubusercontent.com/toby030599-svg/SafeZoneGamingStoreAdmin2/main/SZam2.jpg") !important;
 
   background-size:
     auto,
@@ -39,15 +39,15 @@ body{
 
   .panel,.item{background:linear-gradient(155deg,rgba(24,17,46,.97),rgba(14,10,29,.99));border:1px solid rgba(129,140,248,.25);box-shadow:0 12px 26px -14px rgba(79,70,229,.36)}
 .panel{border-radius:18px;padding:16px}
-.item{border-radius:16px;padding:14px;transition:border-color .15s,transform .15s}
+.item{border-radius:16px;padding:14px;transition:border-color .15s,transform .15s;overflow-wrap:anywhere}
 .item:hover{border-color:rgba(165,180,252,.55)}
 .muted{color:var(--muted)}
 .hide{display:none!important}
 .topbar{background:rgba(12,9,24,.96);backdrop-filter:blur(18px);border-bottom:1px solid rgba(129,140,248,.2);box-shadow:0 8px 28px #0003}
 .topbar-inner{min-height:70px}
 .brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
-.logo-shield{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#4f46e5,#1e1b4b);border:1.5px solid rgba(165,180,252,.55);overflow:hidden;box-shadow:0 5px 16px rgba(99,102,241,.4);font-weight:950;color:#fff}
-.logo-shield img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block}
+.logo-shield{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#4f46e5,#1e1b4b);border:1.5px solid rgba(165,180,252,.55);overflow:hidden;box-shadow:0 5px 16px rgba(99,102,241,.4);font-weight:950;color:#fff}
+.logo-shield img{position:relative;z-index:2;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .logo-fallback{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:15px;letter-spacing:.05em}
 .brand-name{font-weight:950;letter-spacing:.07em;font-size:14px;line-height:1.25}
 .brand-name span{color:#a5b4fc}
@@ -71,10 +71,10 @@ body{
 .section-heading>span{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#30205d,#19112f);border:1px solid rgba(129,140,248,.3);font-size:18px}
 .section-heading h2,.section-heading h3{font-size:15px;font-weight:950;line-height:1.3;margin:0}
 .section-heading p{font-size:10px;color:var(--muted);margin:2px 0 0}
-input,textarea,select{width:100%;min-width:0;max-width:100%;background:#100c20!important;border:1px solid rgba(129,140,248,.3)!important;color:#f5f3ff!important;border-radius:12px!important;padding:10px 12px!important;font:inherit!important;line-height:1.45!important;outline:none}
+input,textarea,select{width:100%;min-width:0;max-width:100%;background:#100c20!important;border:1px solid rgba(129,140,248,.3)!important;color:#f5f3ff!important;border-radius:12px!important;padding:10px 12px!important;font:inherit!important;line-height:1.45!important;outline:none;text-overflow:ellipsis}
 input::placeholder,textarea::placeholder{color:#81799f!important}
 input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shadow:0 0 0 3px rgba(99,102,241,.16)!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 12px;border-radius:11px;font-size:11px;line-height:1.35;font-weight:850;cursor:pointer;border:1px solid transparent;transition:filter .15s,transform .15s,opacity .15s;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 12px;border-radius:11px;font-size:11px;line-height:1.35;font-weight:850;cursor:pointer;border:1px solid transparent;transition:filter .15s,transform .15s,opacity .15s;outline:none;overflow-wrap:anywhere}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .primary{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border-color:#818cf8}
@@ -82,12 +82,12 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
 .green{background:linear-gradient(135deg,#059669,#047857);color:#fff}
 .red{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff}
 .amber{background:linear-gradient(135deg,#d97706,#b45309);color:#fff}
-.pill{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(99,102,241,.2);border:1px solid rgba(129,140,248,.28);color:#c7d2fe;font-weight:800;white-space:nowrap}
+.pill{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(99,102,241,.2);border:1px solid rgba(129,140,248,.28);color:#c7d2fe;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pill.status-active,.pill.status-approved{background:#064e3b!important;border-color:#10b981!important;color:#a7f3d0!important}
 .pill.status-pending{background:#78350f!important;border-color:#f59e0b!important;color:#fde68a!important}
 .pill.status-banned,.pill.status-rejected,.pill.status-paused{background:#7f1d1d!important;border-color:#ef4444!important;color:#fecaca!important}
 .badge-new{font-size:9px;padding:2px 6px;border-radius:999px;background:#e11d48;color:#fff;font-weight:900;white-space:nowrap}
-.chip-btn{font-size:10px;padding:5px 9px;border-radius:999px;background:#1b1433;border:1px solid rgba(129,140,248,.32);color:#ddd6fe;cursor:pointer;font-weight:700}
+.chip-btn{font-size:10px;padding:5px 9px;border-radius:999px;background:#1b1433;border:1px solid rgba(129,140,248,.32);color:#ddd6fe;cursor:pointer;font-weight:700;max-width:100%}
 .chip-btn.active,.chip-btn:hover{background:#4f46e5;color:#fff;border-color:#a5b4fc}
 .preview-box{border:1px dashed rgba(129,140,248,.35);border-radius:12px;padding:10px;background:#0d091d}
 .preview-box img{max-height:140px;width:auto;max-width:100%;object-fit:contain;border-radius:8px;display:block}
@@ -149,10 +149,12 @@ input:focus,textarea:focus,select:focus{border-color:#818cf8!important;box-shado
   text-align:center;
   font-size:19px;
 }
+#app .smart-menu .menu-copy{min-width:0;overflow:hidden}
 #app .smart-menu .menu-copy strong{
   font-size:12px;
   line-height:1.3;
   white-space:normal;
+  overflow-wrap:anywhere;
 }
 #app .smart-menu .badge-new{
   margin-left:auto;
@@ -201,6 +203,10 @@ body:has(#app:not(.hide)) .dashboard-main{
   #app .smart-menu .menu-copy strong{
     font-size:10px;
     white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:100%;
+    display:block;
   }
   #app .smart-menu .badge-new{
     position:absolute;
@@ -2333,7 +2339,7 @@ html, body {
     <div class="brand-lockup">
       <div class="logo-shield">
         <span class="logo-fallback">SZ</span>
-        <img data-logo src="https://raw.githubusercontent.com/toby030599-svg/SafeZoneGamingStoreAdmin2/refs/heads/main/SZam2.png" alt="SafeZone Admin Logo">
+        <img data-logo src="https://raw.githubusercontent.com/toby030599-svg/SafeZoneGamingStoreAdmin2/main/SZam2.jpg" alt="SafeZone Admin Logo">
       </div>
       <div>
         <div class="brand-name">SAFEZONE <span>ADMIN 2</span></div>
@@ -2352,9 +2358,9 @@ html, body {
 <main class="dashboard-main mx-auto max-w-6xl space-y-4 px-3">
   <section id="login" class="panel login-shell mx-auto max-w-sm p-6">
     <div class="text-center mb-5">
-      <div class="logo-shield mx-auto mb-3 !w-24 !h-24 !rounded-2xl">
+      <div class="logo-shield mx-auto mb-3 !w-24 !h-24 !rounded-full">
         <span class="logo-fallback !text-2xl">SZ</span>
-        <img data-logo src="https://raw.githubusercontent.com/toby030599-svg/SafeZoneGamingStoreAdmin2/main/SZam2.png" alt="SafeZone Admin Logo">
+        <img data-logo src="https://raw.githubusercontent.com/toby030599-svg/SafeZoneGamingStoreAdmin2/main/SZam2.jpg" alt="SafeZone Admin Logo">
       </div>
       <div class="text-[10px] font-black tracking-[.2em] text-indigo-300">SAFEZONE GAME STORE</div>
       <h1 id="loginTitle" class="text-xl font-black mt-1" data-i18n="loginTitle">Admin 2 ဝင်ရောက်ရန်</h1>
@@ -2366,37 +2372,37 @@ html, body {
       <button id="loginBtn" class="btn primary w-full !min-h-[44px] !text-sm mt-2" data-i18n="loginBtn">Login ဝင်မည်</button>
       <p id="loginError" class="text-xs text-rose-400 text-center"></p>
       
-<button id="forgotPasswordBtn" class="btn soft w-full" type="button">
+<button id="forgotPasswordBtn" class="btn soft w-full" type="button" data-i18n="forgotPasswordBtn">
   Forgot Password?
 </button>
 
 <div id="resetPanel" class="hide rounded-xl border border-indigo-400/30 p-3 space-y-3">
-  <strong>Admin 2 Password Recovery</strong>
+  <strong data-i18n="recoveryTitle">Admin 2 Password Recovery</strong>
 
   <input id="resetEmail" type="email"
-    placeholder="Admin Gmail" autocomplete="email">
+    data-i18n-ph="recoveryEmailPh" placeholder="Admin Gmail" autocomplete="email">
 
-  <button id="resetSendBtn" class="btn soft w-full" type="button">
+  <button id="resetSendBtn" class="btn soft w-full" type="button" data-i18n="sendOtpBtn">
     Send 6-Digit OTP
   </button>
 
   <input id="resetOtp" type="text" inputmode="numeric"
     maxlength="6" autocomplete="one-time-code"
-    placeholder="6-Digit OTP">
+    data-i18n-ph="otpPh" placeholder="6-Digit OTP">
 
   <input id="resetNewPassword" type="password"
-    autocomplete="new-password" placeholder="New Password">
+    autocomplete="new-password" data-i18n-ph="newPassPh" placeholder="New Password">
 
   <input id="resetConfirmPassword" type="password"
-    autocomplete="new-password" placeholder="Confirm Password">
+    autocomplete="new-password" data-i18n-ph="confirmPassPh" placeholder="Confirm Password">
 
-  <button id="resetVerifyBtn" class="btn primary w-full" type="button">
+  <button id="resetVerifyBtn" class="btn primary w-full" type="button" data-i18n="verifyOtpBtn">
     Verify OTP & Set Password
   </button>
 
   <p id="resetError" class="text-xs text-center text-rose-400"></p>
 
-  <button id="resetCloseBtn" class="btn soft w-full" type="button">
+  <button id="resetCloseBtn" class="btn soft w-full" type="button" data-i18n="backToLoginBtn">
     Back to Login
   </button>
 </div>
@@ -2425,22 +2431,22 @@ html, body {
 
     <div id="globalSearchPanel" class="panel space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-xs font-black text-indigo-200">🔎 Global Search (Admin 2 Scope)</div>
-        <div class="text-[10px] muted">Customers · Chats · Tickets · Packages · Requests · Logs</div>
+        <div class="text-xs font-black text-indigo-200" data-i18n="globalSearchTitle">🔎 Global Search (Admin 2 Scope)</div>
+        <div class="text-[10px] muted" data-i18n="globalSearchSub">Customers · Chats · Tickets · Packages · Requests · Logs</div>
       </div>
       <div class="flex gap-2">
-        <input id="globalSearchInput" type="search" placeholder="Global search (customers, chats, tickets, packages, requests, logs)...">
-        <button id="globalSearchClear" type="button" class="btn soft shrink-0">Clear</button>
+        <input id="globalSearchInput" type="search" data-i18n-ph="globalSearchPh" placeholder="Global search (customers, chats, tickets, packages, requests, logs)...">
+        <button id="globalSearchClear" type="button" class="btn soft shrink-0" data-i18n="clearBtn">Clear</button>
       </div>
       <div id="globalSearchResults" class="hide space-y-1.5 max-h-60 overflow-y-auto pt-1"></div>
       <div id="quickActionsBar" class="flex flex-wrap items-center gap-1.5 pt-1">
-        <span class="text-[10px] muted font-bold">Quick Actions:</span>
-        <button type="button" class="chip-btn" data-qa-view="chat">💬 Chat</button>
-        <button type="button" class="chip-btn" data-qa-view="tickets">🎧 Tickets</button>
-        <button type="button" class="chip-btn" data-qa-view="customers">👥 Users</button>
-        <button type="button" class="chip-btn" data-qa-view="packages">🎮 Packages</button>
-        <button type="button" class="chip-btn" data-qa-view="alerts">🔔 Alerts</button>
-        <button type="button" class="chip-btn" data-qa-view="ops">🛠️ Ops</button>
+        <span class="text-[10px] muted font-bold" data-i18n="quickActionsLabel">Quick Actions:</span>
+        <button type="button" class="chip-btn" data-qa-view="chat">💬 <span data-i18n="tabChat">Chat</span></button>
+        <button type="button" class="chip-btn" data-qa-view="tickets">🎧 <span data-i18n="tabTickets">Tickets</span></button>
+        <button type="button" class="chip-btn" data-qa-view="customers">👥 <span data-i18n="tabUsers">Users</span></button>
+        <button type="button" class="chip-btn" data-qa-view="packages">🎮 <span data-i18n="tabPackages">Packages</span></button>
+        <button type="button" class="chip-btn" data-qa-view="alerts">🔔 <span data-i18n="tabAlerts">Alerts</span></button>
+        <button type="button" class="chip-btn" data-qa-view="ops">🛠️ <span data-i18n="tabOps">Ops</span></button>
       </div>
     </div>
 
@@ -2453,7 +2459,7 @@ html, body {
       </div>
       <div class="panel flex min-h-[480px] flex-col md:col-span-2">
         <div class="border-b border-indigo-400/20 pb-3 flex items-center justify-between gap-2">
-          <div><b id="chatTitle" class="text-sm" data-i18n="selectCustomer">Customer ကိုရွေးပါ</b><div id="chatUid" class="text-[10px] muted"></div></div>
+          <div class="min-w-0"><b id="chatTitle" class="text-sm block truncate" data-i18n="selectCustomer">Customer ကိုရွေးပါ</b><div id="chatUid" class="text-[10px] muted break-all"></div></div>
         </div>
         <div id="chatMessages" class="flex-1 space-y-2 overflow-y-auto py-3 max-h-[52vh]"></div>
         <div id="quickReplies" class="flex flex-wrap gap-1.5 py-2 border-t border-indigo-400/10"></div>
@@ -2470,14 +2476,14 @@ html, body {
   <div class="section-heading">
     <span>🎧</span>
     <div>
-      <h2>Support Center</h2>
-      <p class="muted text-xs">Customer Support Tickets များကို စီမံရန်</p>
+      <h2 data-i18n="ticketsTitle">Support Center</h2>
+      <p class="muted text-xs" data-i18n="ticketsHint">Customer Support Tickets များကို စီမံရန်</p>
     </div>
   </div>
 
   <div class="ticket-layout">
     <div class="ticket-panel space-y-3">
-      <h3 class="font-black text-violet-200 text-base">
+      <h3 class="font-black text-violet-200 text-base" data-i18n="ticketListHead">
         📋 Ticket List
       </h3>
       <div id="ticketList"
@@ -2486,7 +2492,7 @@ html, body {
 
     <div class="ticket-panel space-y-4">
       <div>
-        <b id="ticketTitle" class="text-base text-white">
+        <b id="ticketTitle" class="text-base text-white break-words" data-i18n="selectTicket">
           Ticket ကိုရွေးပါ
         </b>
         <p id="ticketInfo"
@@ -2498,7 +2504,7 @@ html, body {
 
       <div class="border-t border-violet-400/30 pt-4 space-y-3">
         <div>
-          <label for="ticketStatus">Ticket Status</label>
+          <label for="ticketStatus" data-i18n="ticketStatusLabel">Ticket Status</label>
           <div class="flex gap-2">
             <select id="ticketStatus" class="flex-1">
               <option value="open">Open</option>
@@ -2507,16 +2513,16 @@ html, body {
               <option value="resolved">Resolved</option>
               <option value="closed">Closed</option>
             </select>
-            <button type="button" class="btn amber"
-              data-ticket-save>Save</button>
+            <button type="button" class="btn amber shrink-0"
+              data-ticket-save data-i18n="saveBtn">Save</button>
           </div>
         </div>
 
         <form id="ticketReplyForm" class="space-y-2">
-          <label for="ticketReply">Reply to Customer</label>
+          <label for="ticketReply" data-i18n="ticketReplyLabel">Reply to Customer</label>
           <input id="ticketReply"
-            placeholder="Customer ထံ Reply ပြန်ရန်...">
-          <button class="btn primary w-full min-h-[44px]">
+            data-i18n-ph="ticketReplyPh" placeholder="Customer ထံ Reply ပြန်ရန်...">
+          <button class="btn primary w-full min-h-[44px]" data-i18n="sendReplyBtn">
             Send Reply
           </button>
         </form>
@@ -2575,15 +2581,15 @@ html, body {
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
   <input id="pkgSearch" type="search"
-    placeholder="Package နာမည် ရှာရန်..."
+    data-i18n-ph="pkgSearchPh" placeholder="Package နာမည် ရှာရန်..."
     class="w-full">
   <select id="pkgServerFilter" class="w-full">
-    <option value="ALL">Server အားလုံး</option>
+    <option value="ALL" data-i18n-opt="allServers">Server အားလုံး</option>
   </select>
   <select id="pkgStatusFilter" class="w-full sm:col-span-2">
-    <option value="ALL">Status အားလုံး</option>
-    <option value="ACTIVE">Active သာ</option>
-    <option value="PAUSED">Paused သာ</option>
+    <option value="ALL" data-i18n-opt="allStatuses">Status အားလုံး</option>
+    <option value="ACTIVE" data-i18n-opt="activeOnly">Active သာ</option>
+    <option value="PAUSED" data-i18n-opt="pausedOnly">Paused သာ</option>
   </select>
 </div>
 <div id="pkgCount" class="text-xs muted"></div>
@@ -2609,48 +2615,48 @@ html, body {
   <div class="section-heading">
     <span>🎁</span>
     <div>
-      <h2>Giveaway / Promotion</h2>
-      <p>ပို့စ်၊ ပုံ၊ စတင်ချိန်နှင့် ပြီးဆုံးချိန် စီမံရန်</p>
+      <h2 data-i18n="giveawayTitle">Giveaway / Promotion</h2>
+      <p data-i18n="giveawayHint">ပို့စ်၊ ပုံ၊ စတင်ချိန်နှင့် ပြီးဆုံးချိန် စီမံရန်</p>
     </div>
   </div>
 
   <form id="promoForm" class="space-y-2">
-    <input id="promoTitle" placeholder="ပို့စ်ခေါင်းစဉ်" required>
+    <input id="promoTitle" data-i18n-ph="promoTitlePh" placeholder="ပို့စ်ခေါင်းစဉ်" required>
 
-    <input id="promoImage" placeholder="HTTPS Image URL (Optional)">
+    <input id="promoImage" data-i18n-ph="promoImgUrlPh" placeholder="HTTPS Image URL (Optional)">
 
-    <label class="text-xs muted">သို့မဟုတ် ပုံ Upload လုပ်ပါ</label>
+    <label class="text-xs muted" data-i18n="promoUploadLabel">သို့မဟုတ် ပုံ Upload လုပ်ပါ</label>
     <input id="promoImageFile" type="file"
       accept="image/png,image/jpeg,image/webp">
 
     <div id="promoPreview" class="preview-box hide"></div>
 
     <textarea id="promoDesc" rows="2"
-      placeholder="အကြောင်းအရာ"></textarea>
+      data-i18n-ph="promoDescPh" placeholder="အကြောင်းအရာ"></textarea>
 
-    <label class="text-xs muted">စတင်မည့် ရက်စွဲ / အချိန်</label>
+    <label class="text-xs muted" data-i18n="promoStartsLabel">စတင်မည့် ရက်စွဲ / အချိန်</label>
     <input id="promoStartsAt" type="datetime-local">
 
-    <label class="text-xs muted">ပြီးဆုံးမည့် ရက်စွဲ / အချိန်</label>
+    <label class="text-xs muted" data-i18n="promoEndsLabel">ပြီးဆုံးမည့် ရက်စွဲ / အချိန်</label>
     <input id="promoEndsAt" type="datetime-local">
 
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex gap-4">
         <label class="flex items-center gap-2 text-xs">
           <input id="promoActive" type="checkbox" checked class="!w-auto">
-          ဖွင့်ထားမည်
+          <span data-i18n="activeLabel">ဖွင့်ထားမည်</span>
         </label>
         <label class="flex items-center gap-2 text-xs">
           <input id="promoPinned" type="checkbox" class="!w-auto">
-          Pin
+          <span data-i18n="promoPinLabel">Pin</span>
         </label>
       </div>
       
 <div class="flex gap-2">
-  <button id="promoSubmitBtn" type="submit" class="btn primary">
+  <button id="promoSubmitBtn" type="submit" class="btn primary" data-i18n="promoSubmitAdd">
     Giveaway တင်မည်
   </button>
-  <button id="promoCancelBtn" type="button" class="btn soft hide">
+  <button id="promoCancelBtn" type="button" class="btn soft hide" data-i18n="cancelEditBtn">
     မပြင်တော့ပါ
   </button>
 </div>
@@ -2665,28 +2671,28 @@ html, body {
   <div class="section-heading">
     <span>📜</span>
     <div>
-      <h2>Store Rules</h2>
-      <p>စည်းကမ်းချက်များ အများအပြား ထည့်သွင်းစီမံရန်</p>
+      <h2 data-i18n="rulesTitle">Store Rules</h2>
+      <p data-i18n="rulesHint">စည်းကမ်းချက်များ အများအပြား ထည့်သွင်းစီမံရန်</p>
     </div>
   </div>
 
   <input id="rulesEditingId" type="hidden">
 
-  <input id="rulesTitle" placeholder="စည်းကမ်းခေါင်းစဉ်">
+  <input id="rulesTitle" data-i18n-ph="rulesTitlePh" placeholder="စည်းကမ်းခေါင်းစဉ်">
 
   <textarea id="rulesDesc" rows="3"
-    placeholder="စည်းကမ်း အသေးစိတ်"></textarea>
+    data-i18n-ph="rulesDescPh" placeholder="စည်းကမ်း အသေးစိတ်"></textarea>
 
   <label class="flex items-center gap-2 text-xs">
     <input id="rulesActive" type="checkbox" checked class="!w-auto">
-    ဖွင့်ထားမည်
+    <span data-i18n="activeLabel">ဖွင့်ထားမည်</span>
   </label>
 
   <div class="flex gap-2">
-    <button id="saveRules" type="button" class="btn primary">
+    <button id="saveRules" type="button" class="btn primary" data-i18n="saveRulesBtn">
       စည်းကမ်း သိမ်းမည်
     </button>
-    <button id="cancelRulesEdit" type="button" class="btn soft hide">
+    <button id="cancelRulesEdit" type="button" class="btn soft hide" data-i18n="cancelEditBtn">
       မပြင်တော့ပါ
     </button>
   </div>
@@ -2701,8 +2707,8 @@ html, body {
     <div class="section-heading">
       <span>🎨</span>
       <div>
-        <h2>Banner Studio</h2>
-        <p>Premium Gaming Banner Management</p>
+        <h2 data-i18n="bannerStudioTitle">Banner Studio</h2>
+        <p data-i18n="bannerStudioSub">Premium Gaming Banner Management</p>
       </div>
     </div>
       <div class="panel space-y-3">
@@ -2711,54 +2717,54 @@ html, body {
           <input id="bannerTitle" data-i18n-ph="bannerTitlePh" placeholder="Banner ခေါင်းစဉ်">
           <input id="bannerSubtitle" data-i18n-ph="bannerSubPh" placeholder="ခေါင်းစဉ်ခွဲ">
          <input id="bannerHighlight"
-  placeholder="Highlight Label (ဥပမာ SPECIAL PROMOTION)">
+  data-i18n-ph="bannerHighlightPh" placeholder="Highlight Label (ဥပမာ SPECIAL PROMOTION)">
 
 <select id="bannerPreset">
-  <option value="gold">Gold Design</option>
-  <option value="neon">Neon Design</option>
-  <option value="elite">Elite Design</option>
-  <option value="emerald">Emerald Design</option>
+  <option value="gold" data-i18n-opt="presetGold">Gold Design</option>
+  <option value="neon" data-i18n-opt="presetNeon">Neon Design</option>
+  <option value="elite" data-i18n-opt="presetElite">Elite Design</option>
+  <option value="emerald" data-i18n-opt="presetEmerald">Emerald Design</option>
 </select>
 
-<label class="text-xs muted">Banner Image Upload</label>
+<label class="text-xs muted" data-i18n="bannerUploadLabel">Banner Image Upload</label>
 <input id="bannerFile" type="file"
   accept="image/jpeg,image/png,image/webp">
           <input id="bannerUrl" data-i18n-ph="httpsUrlPh" placeholder="HTTPS Image URL (မထည့်လည်းရ)">
          
           <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="bannerClean" type="checkbox" class="!w-auto"> <span data-i18n="cleanImg">ပုံသီးသန့် (စာသားမပါ)</span></label>
       <details class="sm:col-span-2">
-  <summary class="cursor-pointer text-sm font-semibold py-2">
+  <summary class="cursor-pointer text-sm font-semibold py-2" data-i18n="advSettings">
     ⚙️ Advanced Settings
   </summary>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2">
 
-    <label class="text-xs muted">CTA Button Text</label>
+    <label class="text-xs muted" data-i18n="ctaTextPh">CTA Button Text</label>
     <input id="bannerCtaText"
-      placeholder="ဥပမာ Top Up Now">
+      data-i18n-ph="ctaTextPh" placeholder="ဥပမာ Top Up Now">
 
-    <label class="text-xs muted">CTA Button Link</label>
+    <label class="text-xs muted" data-i18n="ctaUrlPh">CTA Button Link</label>
     <input id="bannerCtaUrl"
       type="url"
       placeholder="https://example.com">
 
-    <label class="text-xs muted">Start Date & Time</label>
+    <label class="text-xs muted" data-i18n="startDtLabel">Start Date & Time</label>
     <input id="bannerStartsAt" type="datetime-local">
 
-    <label class="text-xs muted">End Date & Time</label>
+    <label class="text-xs muted" data-i18n="endDtLabel">End Date & Time</label>
     <input id="bannerEndsAt" type="datetime-local">
 
-    <label class="text-xs muted">Priority / Display Order</label>
+    <label class="text-xs muted" data-i18n="priorityLabel">Priority / Display Order</label>
     <input id="bannerPriority"
       type="number"
       value="0"
       placeholder="0">
 
-    <label class="text-xs muted">Visibility</label>
+    <label class="text-xs muted" data-i18n="visLabel">Visibility</label>
     <select id="bannerVisibility">
-      <option value="all">All Customers</option>
-      <option value="logged_in">Logged In Customers</option>
-      <option value="guest">Guest Customers</option>
+      <option value="all" data-i18n-opt="visAll">All Customers</option>
+      <option value="logged_in" data-i18n-opt="visLoggedIn">Logged In Customers</option>
+      <option value="guest" data-i18n-opt="visGuest">Guest Customers</option>
     </select>
 
   </div>
@@ -2766,13 +2772,13 @@ html, body {
           <div id="bannerPreview" class="preview-box sm:col-span-2 hide"></div>
           <div id="bannerLivePreview" class="sm:col-span-2"></div>
           <div class="sm:col-span-2 grid grid-cols-3 gap-2">
-  <button type="submit" id="bannerSubmitBtn" class="btn primary">
+  <button type="submit" id="bannerSubmitBtn" class="btn primary" data-i18n="publishBtn">
     Publish
   </button>
-  <button type="button" id="bannerDraftBtn" class="btn soft">
+  <button type="button" id="bannerDraftBtn" class="btn soft" data-i18n="saveDraftBtn">
     Save Draft
   </button>
-  <button type="button" id="bannerCancelBtn" class="btn soft hide">
+  <button type="button" id="bannerCancelBtn" class="btn soft hide" data-i18n="cancelBtnShort">
     ✖ Cancel
   </button>
                     </div>
@@ -2820,7 +2826,7 @@ html, body {
 </select>
 
 <select id="oosServer" required>
-  <option value="">Server ရွေးပါ</option>
+  <option value="" data-i18n-opt="selectServerOpt">Server ရွေးပါ</option>
 </select>
 
 <input id="oosName" list="pkgNameList"
@@ -2833,7 +2839,7 @@ html, body {
   <button id="oosSubmitBtn" type="submit" class="btn red" data-i18n="markOos">
     ပစ္စည်းပြတ် သတ်မှတ်
   </button>
-  <p id="oosServerWarning" class="hide sm:col-span-4 text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-xl px-3 py-2">
+  <p id="oosServerWarning" class="hide sm:col-span-4 text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-xl px-3 py-2" data-i18n="oosServerWarning">
     Valid server keys မရှိပါ။ Empty သို့မဟုတ် whitespace server keys များကို ပယ်ဖျက်ထားပါသည်။
   </p>
         </form>
@@ -2889,7 +2895,7 @@ html, body {
   <span class="menu-icon">
     <span style="font-size:20px">📊</span>
   </span>
-  <span class="menu-copy"><strong>Dashboard</strong></span>
+  <span class="menu-copy"><strong data-i18n="tabDashboard">Dashboard</strong></span>
       </button>
       <button class="menu-card" data-view="chat">
   <span class="menu-icon">💬</span>
@@ -2899,7 +2905,7 @@ html, body {
 
 <button class="menu-card" data-view="tickets">
   <span class="menu-icon">🎧</span>
-  <span class="menu-copy"><strong>Tickets</strong></span>
+  <span class="menu-copy"><strong data-i18n="tabTickets">Tickets</strong></span>
   <span id="ticketUnreadBadge" class="badge-new hide">0</span>
 </button>
       
@@ -2909,7 +2915,7 @@ html, body {
     
 <button class="menu-card" data-view="bannerstudio">
   <span class="menu-icon">🎨</span>
-  <span class="menu-copy"><strong>Banner Studio</strong></span>
+  <span class="menu-copy"><strong data-i18n="tabBannerStudio">Banner Studio</strong></span>
 </button>
       
       <button class="menu-card" data-view="alerts"><span class="menu-icon">🔔</span><span class="menu-copy"><strong data-i18n="tabAlerts">Alerts</strong></span></button>
@@ -2918,7 +2924,7 @@ html, body {
       <button class="menu-card" data-view="logs"><span class="menu-icon">🧾</span><span class="menu-copy"><strong data-i18n="tabLogs">Logs</strong></span></button>
    <button id="mobileMoreBtn" type="button" class="mobile-more-btn">
   <span class="menu-icon">☰</span>
-  <span class="menu-copy"><strong>More</strong></span>
+  <span class="menu-copy"><strong data-i18n="tabMore">More</strong></span>
    </button>
     </nav>
   </section>
@@ -2931,7 +2937,7 @@ html, body {
       <b id="modalTitle" class="text-sm"></b>
       <button id="modalClose" type="button" class="btn soft !min-h-[28px] !py-1 !px-2">✕</button>
     </div>
-    <div id="modalBody" class="text-xs space-y-2"></div>
+    <div id="modalBody" class="text-xs space-y-2 break-words"></div>
     <div id="modalNoteWrap" class="hide space-y-1">
       <label class="block text-[10px] muted" data-i18n="noteLabel">မှတ်ချက် / အကြောင်းပြချက် (Note)</label>
       <input id="modalNote" data-i18n-ph="notePh" placeholder="ဥပမာ - Rule ချိုးဖောက်ခြင်း">
@@ -2986,14 +2992,25 @@ const I18N={
     brandSub:'ဖောက်သည် · ဆိုင် · အကူအညီ',
     loginTitle:'Admin 2 ဝင်ရောက်ရန်',loginDesc:'Admin 2 သို့မဟုတ် Super Admin အကောင့်ဖြင့် ဝင်ပါ',
     emailLabel:'အီးမေးလ် (Email)',passwordLabel:'စကားဝှက် (Password)',loginBtn:'Login ဝင်မည်',
+    forgotPasswordBtn:'စကားဝှက်မေ့နေပါသလား?',recoveryTitle:'Admin 2 Password Recovery',
+    recoveryEmailPh:'Admin Gmail',sendOtpBtn:'6-Digit OTP ပို့မည်',otpPh:'6-Digit OTP',
+    newPassPh:'စကားဝှက်အသစ်',confirmPassPh:'စကားဝှက်အသစ် ပြန်ရိုက်ပါ',
+    verifyOtpBtn:'OTP စစ်ဆေးပြီး စကားဝှက်ပြောင်းမည်',backToLoginBtn:'Login သို့ပြန်သွားမည်',
     welcomeKicker:'ဆိုင်လုပ်ငန်းနှင့် အကူအညီ',
     dashTitle:'SafeZone Admin 2 ဒိုင်ခွက်',dashDesc:'Customer စီမံခြင်း · Chat · အကြောင်းအရာ · ပြသမှုဆက်တင်များ',
     live:'LIVE',reconnecting:'RECONNECT',
     statUsers:'Customers',statActive:'Active',statBanned:'Banned',statRequests:'Requests',statChats:'Chat များ',statStore:'ဆိုင်အခြေအနေ',
     open:'ဖွင့်ထား',closed:'ပိတ်ထား',
+    globalSearchTitle:'🔎 Global Search (Admin 2 Scope)',globalSearchSub:'Customers · Chats · Tickets · Packages · Requests · Logs',
+    globalSearchPh:'Global search (customers, chats, tickets, packages, requests, logs)...',clearBtn:'ရှင်းလင်း',quickActionsLabel:'အမြန်လုပ်ဆောင်ချက်များ:',
     navChat:'Customer စကားပြောခန်း',chatHint:'Customer တစ်ဦးချင်းစီ ရွေးချယ်ပါ',chatSearchPh:'Customer / စာသား ရှာရန်...',
     selectCustomer:'Customer ကိုရွေးပါ',chatReplyPh:'Customer ထံ စာပြန်ရန်...',sendBtn:'ပို့မည်',noMessages:'စာတိုမရှိသေးပါ။',
     copyBtn:'Copy',copied:'Copy ကူးပြီးပါပြီ',
+    ticketsTitle:'Support Center',ticketsHint:'Customer Support Tickets များကို စီမံရန်',ticketListHead:'📋 Ticket List',
+    selectTicket:'Ticket ကိုရွေးပါ',ticketStatusLabel:'Ticket Status',saveBtn:'သိမ်းမည်',savingBtn:'သိမ်းနေသည်...',
+    ticketReplyLabel:'Customer ထံ Reply',ticketReplyPh:'Customer ထံ Reply ပြန်ရန်...',sendReplyBtn:'Reply ပို့မည်',
+    noTickets:'Ticket မရှိသေးပါ။',customerDescLabel:'Customer Description',customerAttachLabel:'📷 Customer Attachment',
+    clickToZoom:'ပုံကိုနှိပ်ပြီး အကြီးကြည့်နိုင်သည်။',attachErr:'ပုံဖတ်မရပါ။ Permission သို့မဟုတ် Storage Path စစ်ဆေးပါ။',
     navUsers:'Customer စီမံခန့်ခွဲမှု',usersHint:'Account စာရင်း၊ Status စစ်ဆေးခြင်း၊ Approve/Reject/Ban/Unban',
     userSearchPh:'Name / Email / UID ရှာရန်',noCustomers:'Customer မတွေ့ပါ။',filterAll:'All',exportCsv:'CSV',
     detailBtn:'အသေးစိတ်',
@@ -3003,13 +3020,29 @@ const I18N={
     syncWaiting:'Google Sheet ဈေးနှုန်းစစ်ဆေးခြင်း: စောင့်ဆိုင်းနေသည်',syncLast:'နောက်ဆုံး Google Sheet Sync: ',
     priceNote:'Selling Price ကို Google Sheet မှသာ ပြင်ဆင်နိုင်ပါသည်။ Admin 2 မှ ဈေးနှုန်း တိုက်ရိုက်ပြောင်းလဲ၍ မရပါ။ Package ပုံနှင့် Active/Pause ကိုသာ ပြင်ဆင်နိုင်ပါသည်။',
     gamesHeading:'Games (MLBB / PUBG)',pkgHeading:'Package စာရင်း (ဈေးနှုန်းပြင်မရ)',noPackages:'Package မရှိပါ။',
+    pkgSearchPh:'Package နာမည် ရှာရန်...',allServers:'Server အားလုံး',allStatuses:'Status အားလုံး',
+    activeOnly:'Active သာ',pausedOnly:'Paused သာ',noValidServers:'Valid Server မရှိပါ',
+    oosServerWarning:'Valid server keys မရှိပါ။ Empty သို့မဟုတ် whitespace server keys များကို ပယ်ဖျက်ထားပါသည်။',
     active:'Active',paused:'Paused',sellingPrice:'ရောင်းဈေး: ',readOnly:'(Google Sheet · ပြင်မရ)',
     uploadImage:'ပုံတင်မည်',uploading:'တင်နေသည်...',logoBtn:'Logo',
     marqueeTitle:'ပင်မစာမျက်နှာ ပြေးစာတန်း',marqueeHint:'ပြေးစာတန်း စာသားပြင်ဆင်ရန်',activeLabel:'ဖွင့်ထားမည်',marqueePh:'ပြေးစာတန်း စာသား',saveMarquee:'ပြေးစာတန်း သိမ်းမည်',
     savedCurrent:'လက်ရှိ သိမ်းထားသော စာသား: ',
+    giveawayTitle:'Giveaway / Promotion',giveawayHint:'ပို့စ်၊ ပုံ၊ စတင်ချိန်နှင့် ပြီးဆုံးချိန် စီမံရန်',
+    promoTitlePh:'ပို့စ်ခေါင်းစဉ်',promoImgUrlPh:'HTTPS Image URL (Optional)',promoUploadLabel:'သို့မဟုတ် ပုံ Upload လုပ်ပါ',
+    promoDescPh:'အကြောင်းအရာ',promoStartsLabel:'စတင်မည့် ရက်စွဲ / အချိန်',promoEndsLabel:'ပြီးဆုံးမည့် ရက်စွဲ / အချိန်',
+    promoPinLabel:'Pin',promoSubmitAdd:'Giveaway တင်မည်',promoSubmitEdit:'Giveaway ပြင်ဆင်မည်',cancelEditBtn:'မပြင်တော့ပါ',
+    rulesTitle:'Store Rules',rulesHint:'စည်းကမ်းချက်များ အများအပြား ထည့်သွင်းစီမံရန်',rulesTitlePh:'စည်းကမ်းခေါင်းစဉ်',
+    rulesDescPh:'စည်းကမ်း အသေးစိတ်',saveRulesBtn:'စည်းကမ်း သိမ်းမည်',
+    bannerStudioTitle:'Banner Studio',bannerStudioSub:'Premium Gaming Banner Management',
     bannerTitleHead:'Banner Slides',bannerHint:'Banner အသစ်တင်ခြင်း၊ ဖွင့်/ပိတ်ခြင်း၊ ဖျက်ခြင်း',
-    bannerTitlePh:'Banner ခေါင်းစဉ်',bannerSubPh:'ခေါင်းစဉ်ခွဲ',httpsUrlPh:'HTTPS Image URL (မထည့်လည်းရ)',
-    cleanImg:'ပုံသီးသန့် (စာသားမပါ)',addBanner:'Banner အသစ်ထည့်မည်',noBanners:'Banner မရှိပါ။',showBtn:'ပြမည်',deleteBtn:'ဖျက်မည်',
+    bannerTitlePh:'Banner ခေါင်းစဉ်',bannerSubPh:'ခေါင်းစဉ်ခွဲ',bannerHighlightPh:'Highlight Label (ဥပမာ SPECIAL PROMOTION)',
+    presetGold:'Gold Design',presetNeon:'Neon Design',presetElite:'Elite Design',presetEmerald:'Emerald Design',
+    bannerUploadLabel:'Banner Image Upload',httpsUrlPh:'HTTPS Image URL (မထည့်လည်းရ)',
+    cleanImg:'ပုံသီးသန့် (စာသားမပါ)',advSettings:'⚙️ Advanced Settings',ctaTextPh:'ဥပမာ Top Up Now',
+    ctaUrlPh:'https://example.com',startDtLabel:'Start Date & Time',endDtLabel:'End Date & Time',
+    priorityLabel:'Priority / Display Order',visLabel:'Visibility',visAll:'All Customers',
+    visLoggedIn:'Logged In Customers',visGuest:'Guest Customers',publishBtn:'Publish',saveDraftBtn:'Save Draft',
+    cancelBtnShort:'✖ Cancel',addBanner:'Banner အသစ်ထည့်မည်',noBanners:'Banner မရှိပါ။',showBtn:'ပြမည်',deleteBtn:'ဖျက်မည်',
     promoTitleHead:'Giveaway / Promotion ပို့စ်များ',promoHint:'Post တင်ခြင်း၊ Pin လုပ်ခြင်း၊ ဖျက်ခြင်း',
     postTitlePh:'ပို့စ်ခေါင်းစဉ်',descPh:'အကြောင်းအရာ',runNow:'ချက်ချင်းပြမည်',pinPost:'ထိပ်ဆုံးတင် (Pin)',addPost:'ပို့စ်တင်မည်',noPosts:'ပို့စ်မရှိပါ။',pinBtn:'Pin',unpinBtn:'Unpin',
     rulesTitleHead:'ဆိုင်စည်းကမ်းနှင့် အချက်အလက်',rulesHint:'ဆိုင်စည်းကမ်းနှင့် အချက်အလက်များ',rulesTitlePh:'စည်းကမ်းခေါင်းစဉ်',rulesDescPh:'ဆိုင်စည်းကမ်း အသေးစိတ်',saveRules:'စည်းကမ်း သိမ်းမည်',
@@ -3020,15 +3053,18 @@ const I18N={
     maintTitle:'ဆိုင်ဖွင့်/ပိတ်နှင့် ပြုပြင်ထိန်းသိမ်းမှု',maintHint:'Maintenance Mode ဖွင့်/ပိတ်ရန်',
     closeStore:'ဆိုင်ပိတ်ထားမည် (အရောင်းရပ်မည်)',maintPh:'Maintenance စာသား (ဥပမာ - ခေတ္တပြုပြင်နေပါသည်)',saveMaint:'ဆိုင်အခြေအနေ သိမ်းမည်',
     oosTitle:'ပစ္စည်းပြတ် (Out of Stock) Packages',oosHint:'MLBB / PUBG Package များ Out of Stock သတ်မှတ်ရန်',
-    oosPh:'Package အမည် (ရွေးရန် သို့မဟုတ် ရိုက်ထည့်ရန်)',markOos:'ပစ္စည်းပြတ် သတ်မှတ်',noOos:'Out of Stock မရှိပါ။',restockBtn:'ပြန်တင်မည်',
+    selectServerOpt:'Server ရွေးပါ',oosPh:'Package အမည် (ရွေးရန် သို့မဟုတ် ရိုက်ထည့်ရန်)',markOos:'ပစ္စည်းပြတ် သတ်မှတ်',noOos:'Out of Stock မရှိပါ။',restockBtn:'ပြန်တင်မည်',
     contactsTitle:'Customer Support လင့်ခ်များ',contactsHint:'Telegram, Viber, Facebook, TikTok လင့်ခ်များ',viberPh:'Viber နံပါတ်',saveContacts:'Support လင့်ခ်များ သိမ်းမည်',
     payTitle:'ငွေပေးချေမှု ပြသမှု (Display)',payHint:'KPay / WavePay ပြသ/ဖျောက်ခြင်း၊ QR နှင့် Logo တင်ခြင်း',
     payNote:'ဤအပိုင်းသည် Customer App တွင် ပြသရန် Display အတွက်သာ ဖြစ်သည်။ ငွေလွှဲစစ်ဆေးခြင်း၊ Wallet Balance ပြင်ခြင်း၊ ငွေထုတ်ခြင်း မပါဝင်ပါ။',
     payNamePh:'အကောင့်အမည်',payNumPh:'အကောင့်နံပါတ်',qrUrlPh:'QR Image URL (မထည့်လည်းရ)',logoUrlPh:'Logo Image URL (မထည့်လည်းရ)',
     showInApp:'Customer App တွင် ပြသမည်',uploadQr:'QR ပုံတင်ရန်',uploadLogo:'Payment Logo ပုံတင်ရန်',
     savePay:'Payment Display သိမ်းမည်',noPayments:'Payment method မရှိပါ။',editBtn:'ပြင်မည်',qrLabel:'QR Preview',logoLabel:'Logo Preview',
+    noQrYet:'QR ပုံမရှိသေးပါ',noLogoYet:'Logo ပုံမရှိသေးပါ',
     logsTitle:'Local Session Activity Log',logsHint:'ဒီ Session အတွင်း လုပ်ဆောင်ခဲ့သော Admin 2 လုပ်ဆောင်ချက်များ',noLogs:'လုပ်ဆောင်ချက် မှတ်တမ်းမရှိသေးပါ။',
-    tabChat:'Chat',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',tabLogs:'Logs',
+    sessionLocalNote:'ယခု Session အတွက်သာ သိမ်းသော Local Log (DB တွင် မသိမ်းပါ)။',
+    tabDashboard:'Dashboard',tabChat:'Chat',tabTickets:'Tickets',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',
+    tabBannerStudio:'Banner Studio',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',tabLogs:'Logs',tabMore:'More',
     noteLabel:'မှတ်ချက် / အကြောင်းပြချက် (Note)',notePh:'ဥပမာ - Rule ချိုးဖောက်ခြင်း',cancelBtn:'မလုပ်တော့ပါ',confirmBtn:'အတည်ပြုမည်',
     backToast:'ထွက်ရန် Back ခလုတ်ကို နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ',
     permErr:'Admin 2 ခွင့်ပြုချက်မရှိပါ',refreshed:'အသစ်ပြန်လည်ရယူပြီးပါပြီ',
@@ -3041,21 +3077,39 @@ const I18N={
     bannerAdded:'Banner အသစ်ထည့်ပြီးပါပြီ',promoAdded:'Post တင်ပြီးပါပြီ',alertSent:'Notification ပို့ပြီးပါပြီ',
     maintSaved:'ဆိုင်အခြေအနေ သိမ်းပြီးပါပြီ',contactsSaved:'Support လင့်ခ်များ သိမ်းပြီးပါပြီ',oosMarked:'Out of Stock သတ်မှတ်ပြီးပါပြီ',
     paySaved:'Payment Display သိမ်းပြီးပါပြီ',httpsErr:'HTTPS URL ထည့်ပါ',fileErr:'PNG/JPG/WEBP 10MB အောက်သာ တင်နိုင်ပါသည်',
-    confirmDel:'ဒီအချက်ကို ဖျက်မှာ သေချာလား?',confirmStatusTitle:'Customer Status ပြောင်းလဲရန်',confirmRejectTitle:'Request ငြင်းပယ်ရန်',customerDetailTitle:'Customer အသေးစိတ်'
+    confirmDel:'ဒီအချက်ကို ဖျက်မှာ သေချာလား?',confirmRuleDel:'ဒီစည်းကမ်းကို ဖျက်မှာ သေချာပါသလား။',
+    confirmStatusTitle:'Customer Status ပြောင်းလဲရန်',confirmRejectTitle:'Request ငြင်းပယ်ရန်',customerDetailTitle:'Customer အသေးစိတ်',
+    ticketSavedToast:'Ticket Status သိမ်းပြီးပါပြီ။',ticketReplySentToast:'Reply ပို့ပြီးပါပြီ။',
+    bannerPublishedToast:'Banner Publish ပြီးပါပြီ',bannerDraftSavedToast:'Draft သိမ်းပြီးပါပြီ',bannerEditToast:'Banner ကို ပြင်ဆင်နိုင်ပါပြီ',
+    promoEditToast:'Giveaway ကို ပြင်ဆင်နိုင်ပါပြီ။',promoSavedToast:'Giveaway သိမ်းပြီးပါပြီ။',promoUpdatedToast:'Giveaway ပြင်ဆင်ပြီးပါပြီ။',
+    rulesSavedToast:'Store Rules သိမ်းပြီးပါပြီ။',rulesDeletedToast:'စည်းကမ်း ဖျက်ပြီးပါပြီ။',
+    oosInvalidServer:'Valid Server ရွေးချယ်ပါ (Empty / Whitespace မရပါ)။',oosInvalidPkg:'Package အမည် ရွေးချယ်ပါ။',
+    oosPausedPkg:'ဒီ Package က လက်ရှိ Paused ဖြစ်နေပါတယ်။',oosDuplicatePkg:'ဒီ Package က Out of Stock သတ်မှတ်ပြီးသားပါ။'
   },
   en:{
     toggle:'MYN',refresh:'Refresh',logout:'Logout',
     brandSub:'CUSTOMERS · STORE · SUPPORT',
     loginTitle:'Admin 2 Login',loginDesc:'Sign in with an Admin 2 or Super Admin account',
     emailLabel:'Email',passwordLabel:'Password',loginBtn:'Sign In',
+    forgotPasswordBtn:'Forgot Password?',recoveryTitle:'Admin 2 Password Recovery',
+    recoveryEmailPh:'Admin Gmail',sendOtpBtn:'Send 6-Digit OTP',otpPh:'6-Digit OTP',
+    newPassPh:'New Password',confirmPassPh:'Confirm Password',
+    verifyOtpBtn:'Verify OTP & Set Password',backToLoginBtn:'Back to Login',
     welcomeKicker:'STORE OPERATIONS & SUPPORT',
     dashTitle:'SafeZone Admin 2 Dashboard',dashDesc:'Customer Management · Chat Support · Content · Display Settings',
     live:'LIVE',reconnecting:'RECONNECT',
     statUsers:'Customers',statActive:'Active',statBanned:'Banned',statRequests:'Requests',statChats:'Threads',statStore:'Store',
     open:'OPEN',closed:'CLOSED',
+    globalSearchTitle:'🔎 Global Search (Admin 2 Scope)',globalSearchSub:'Customers · Chats · Tickets · Packages · Requests · Logs',
+    globalSearchPh:'Global search (customers, chats, tickets, packages, requests, logs)...',clearBtn:'Clear',quickActionsLabel:'Quick Actions:',
     navChat:'Customer Chat',chatHint:'Select a customer to view messages',chatSearchPh:'Search customer / message...',
     selectCustomer:'Select a customer',chatReplyPh:'Reply to customer...',sendBtn:'Send',noMessages:'No messages yet.',
     copyBtn:'Copy',copied:'Copied',
+    ticketsTitle:'Support Center',ticketsHint:'Manage customer support tickets',ticketListHead:'📋 Ticket List',
+    selectTicket:'Select a ticket',ticketStatusLabel:'Ticket Status',saveBtn:'Save',savingBtn:'Saving...',
+    ticketReplyLabel:'Reply to Customer',ticketReplyPh:'Reply to customer...',sendReplyBtn:'Send Reply',
+    noTickets:'No tickets yet.',customerDescLabel:'Customer Description',customerAttachLabel:'📷 Customer Attachment',
+    clickToZoom:'Click image to view full size.',attachErr:'Unable to load image. Check permissions or storage path.',
     navUsers:'Customer Management',usersHint:'Account list, status check, approve/reject/ban/unban',
     userSearchPh:'Search Name / Email / UID',noCustomers:'No customers found.',filterAll:'All',exportCsv:'CSV',
     detailBtn:'Details',
@@ -3065,13 +3119,29 @@ const I18N={
     syncWaiting:'Google Sheet price sync: waiting',syncLast:'Last Google Sheet sync: ',
     priceNote:'Selling Price can only be edited from Google Sheet. Admin 2 cannot edit prices directly; only package images and Active/Pause.',
     gamesHeading:'Games (MLBB / PUBG)',pkgHeading:'Package List (Price Read-only)',noPackages:'No packages.',
+    pkgSearchPh:'Search package name...',allServers:'All Servers',allStatuses:'All Statuses',
+    activeOnly:'Active only',pausedOnly:'Paused only',noValidServers:'No valid servers',
+    oosServerWarning:'No valid server keys found. Empty or whitespace-only server keys are excluded.',
     active:'Active',paused:'Paused',sellingPrice:'Selling Price: ',readOnly:'(Google Sheet · Read-only)',
     uploadImage:'Upload Image',uploading:'Uploading...',logoBtn:'Logo',
     marqueeTitle:'Home Page Marquee',marqueeHint:'Edit scrolling announcement text',activeLabel:'Active',marqueePh:'Marquee text',saveMarquee:'Save Marquee',
     savedCurrent:'Current saved text: ',
+    giveawayTitle:'Giveaway / Promotion',giveawayHint:'Manage posts, images, start and end times',
+    promoTitlePh:'Post title',promoImgUrlPh:'HTTPS Image URL (Optional)',promoUploadLabel:'Or upload an image',
+    promoDescPh:'Description',promoStartsLabel:'Start Date / Time',promoEndsLabel:'End Date / Time',
+    promoPinLabel:'Pin',promoSubmitAdd:'Publish Giveaway',promoSubmitEdit:'Update Giveaway',cancelEditBtn:'Cancel Edit',
+    rulesTitle:'Store Rules',rulesHint:'Add and manage multiple store rules',rulesTitlePh:'Rule title',
+    rulesDescPh:'Rule details',saveRulesBtn:'Save Rule',
+    bannerStudioTitle:'Banner Studio',bannerStudioSub:'Premium Gaming Banner Management',
     bannerTitleHead:'Banner Slides',bannerHint:'Add, toggle, or delete banners',
-    bannerTitlePh:'Banner Title',bannerSubPh:'Subtitle',httpsUrlPh:'HTTPS Image URL (optional)',
-    cleanImg:'Clean image (no text overlay)',addBanner:'Add Banner',noBanners:'No banners.',showBtn:'Show',deleteBtn:'Delete',
+    bannerTitlePh:'Banner Title',bannerSubPh:'Subtitle',bannerHighlightPh:'Highlight Label (e.g. SPECIAL PROMOTION)',
+    presetGold:'Gold Design',presetNeon:'Neon Design',presetElite:'Elite Design',presetEmerald:'Emerald Design',
+    bannerUploadLabel:'Banner Image Upload',httpsUrlPh:'HTTPS Image URL (optional)',
+    cleanImg:'Clean image (no text overlay)',advSettings:'⚙️ Advanced Settings',ctaTextPh:'e.g. Top Up Now',
+    ctaUrlPh:'https://example.com',startDtLabel:'Start Date & Time',endDtLabel:'End Date & Time',
+    priorityLabel:'Priority / Display Order',visLabel:'Visibility',visAll:'All Customers',
+    visLoggedIn:'Logged In Customers',visGuest:'Guest Customers',publishBtn:'Publish',saveDraftBtn:'Save Draft',
+    cancelBtnShort:'✖ Cancel',addBanner:'Add Banner',noBanners:'No banners.',showBtn:'Show',deleteBtn:'Delete',
     promoTitleHead:'Giveaway / Promotion Posts',promoHint:'Create, pin, toggle, or delete posts',
     postTitlePh:'Post title',descPh:'Description',runNow:'Run now',pinPost:'Pin post',addPost:'Add Post',noPosts:'No posts.',pinBtn:'Pin',unpinBtn:'Unpin',
     rulesTitleHead:'Store Rules & Information',rulesHint:'Store rules and info',rulesTitlePh:'Rules title',rulesDescPh:'Rules / Store info',saveRules:'Save Rules',
@@ -3082,15 +3152,18 @@ const I18N={
     maintTitle:'Store Open / Close & Maintenance',maintHint:'Toggle maintenance mode',
     closeStore:'Close Store (Stop Sales)',maintPh:'Maintenance message (e.g. Under maintenance)',saveMaint:'Save Store Status',
     oosTitle:'Out of Stock Packages',oosHint:'Mark MLBB / PUBG packages out of stock',
-    oosPh:'Package name (select or type)',markOos:'Mark Out of Stock',noOos:'No out-of-stock items.',restockBtn:'Restock',
+    selectServerOpt:'Select Server',oosPh:'Package name (select or type)',markOos:'Mark Out of Stock',noOos:'No out-of-stock items.',restockBtn:'Restock',
     contactsTitle:'Customer Support Links',contactsHint:'Telegram, Viber, Facebook, TikTok links',viberPh:'Viber number',saveContacts:'Save Support Links',
     payTitle:'Payment Method Display',payHint:'Show/hide KPay / WavePay, QR & logo',
     payNote:'Display only for Customer App. No payment verification, wallet balance edits, or withdrawals.',
     payNamePh:'Display Account name',payNumPh:'Display Account number',qrUrlPh:'QR Image URL (optional)',logoUrlPh:'Logo Image URL (optional)',
     showInApp:'Show / Active in Customer App',uploadQr:'Upload QR image',uploadLogo:'Upload payment logo',
     savePay:'Save Payment Display',noPayments:'No payment methods.',editBtn:'Edit',qrLabel:'QR Preview',logoLabel:'Logo Preview',
+    noQrYet:'No QR image yet',noLogoYet:'No logo image yet',
     logsTitle:'Local Session Activity Log',logsHint:'Actions performed by Admin 2 in this session',noLogs:'No activity logs yet.',
-    tabChat:'Chat',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',tabLogs:'Logs',
+    sessionLocalNote:'Session-only local log (not persisted to DB).',
+    tabDashboard:'Dashboard',tabChat:'Chat',tabTickets:'Tickets',tabUsers:'Users',tabPackages:'Packages',tabContent:'Content',
+    tabBannerStudio:'Banner Studio',tabAlerts:'Alerts',tabOps:'Ops',tabPay:'Pay',tabLogs:'Logs',tabMore:'More',
     noteLabel:'Reason / Note',notePh:'e.g. Policy violation',cancelBtn:'Cancel',confirmBtn:'Confirm',
     backToast:'Press Back again to exit',
     permErr:'Admin 2 permission required',refreshed:'Refreshed',
@@ -3103,7 +3176,14 @@ const I18N={
     bannerAdded:'Banner added',promoAdded:'Post added',alertSent:'Notification sent',
     maintSaved:'Store status saved',contactsSaved:'Support links saved',oosMarked:'Marked out of stock',
     paySaved:'Payment display saved',httpsErr:'Use HTTPS URL',fileErr:'PNG/JPG/WEBP under 10MB only',
-    confirmDel:'Delete this item?',confirmStatusTitle:'Update Customer Status',confirmRejectTitle:'Reject Request',customerDetailTitle:'Customer Details'
+    confirmDel:'Delete this item?',confirmRuleDel:'Delete this rule?',
+    confirmStatusTitle:'Update Customer Status',confirmRejectTitle:'Reject Request',customerDetailTitle:'Customer Details',
+    ticketSavedToast:'Ticket status saved.',ticketReplySentToast:'Reply sent.',
+    bannerPublishedToast:'Banner published',bannerDraftSavedToast:'Draft saved',bannerEditToast:'Banner loaded for editing',
+    promoEditToast:'Giveaway loaded for editing.',promoSavedToast:'Giveaway saved.',promoUpdatedToast:'Giveaway updated.',
+    rulesSavedToast:'Store rules saved.',rulesDeletedToast:'Rule deleted.',
+    oosInvalidServer:'Select a valid server (empty/whitespace not allowed).',oosInvalidPkg:'Select a package name.',
+    oosPausedPkg:'This package is currently paused.',oosDuplicatePkg:'This package is already marked out of stock.'
   }
 };
 const t=k=>(I18N[lang]||I18N.my)[k]??k;
@@ -3142,6 +3222,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
   document.querySelectorAll('[data-i18n-opt]').forEach(el=>{el.textContent=t(el.dataset.i18nOpt)});
+  if(editingPromoId&&$('promoSubmitBtn'))$('promoSubmitBtn').textContent=t('promoSubmitEdit');
   syncInfoText();
   renderQuickReplies();
   setLiveStatus(!$('liveChip').classList.contains('reconnecting'));
@@ -3251,7 +3332,7 @@ $('modalConfirm').onclick=async()=>{
 
 function sanitizeCsvCell(v){
   const raw=String(v??'');
-  const stripped=raw.replace(/^[\u0000-\u0020\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+/,'');
+  const stripped=raw.replace(/^[\u0000-\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+/,'');
   const safe=/^[=+\-@]/.test(stripped)?("'"+raw):raw;
   return `"${safe.replace(/"/g,'""')}"`;
 }
@@ -3548,7 +3629,7 @@ function renderCustomers(){
   });
   $('users').innerHTML=filtered.map(u=>`
     <div class="item space-y-2">
-      <div class="flex justify-between items-start gap-2"><b>${esc(u.display_name||u.email||u.id)}</b><span class="pill status-${esc(u.status)}">${esc(statusLabel(u.status))}</span></div>
+      <div class="flex justify-between items-start gap-2"><b class="min-w-0 break-words">${esc(u.display_name||u.email||u.id)}</b><span class="pill status-${esc(u.status)} shrink-0">${esc(statusLabel(u.status))}</span></div>
       <div class="space-y-0.5 text-[10px] muted">
         <div class="break-all"><span class="text-indigo-300 font-bold">Email:</span> ${esc(u.email||'—')}</div>
         <div class="break-all font-mono"><span class="text-indigo-300 font-bold font-sans">UID:</span> ${esc(u.id||'—')}</div>
@@ -3561,7 +3642,7 @@ function renderCustomers(){
     </div>`).join('')||`<p class="muted">${t('noCustomers')}</p>`;
   $('requests').innerHTML=S.requests.map(r=>`
     <div class="item text-xs space-y-1.5">
-      <div class="flex justify-between gap-2"><b>${esc(r.type)} · ${esc(r.user_name)}</b><span class="pill status-${esc(r.status)}">${esc(statusLabel(r.status))}</span></div>
+      <div class="flex justify-between gap-2"><b class="min-w-0 break-words">${esc(r.type)} · ${esc(r.user_name)}</b><span class="pill status-${esc(r.status)} shrink-0">${esc(statusLabel(r.status))}</span></div>
       <p class="muted">${esc(r.detail)}</p>
       ${r.status==='pending'?`<div class="flex gap-2 pt-1"><button class="btn green" data-request="approved" data-id="${esc(r.id)}">${t('approve')}</button><button class="btn red" data-request="rejected" data-id="${esc(r.id)}">${t('reject')}</button></div>`:''}
     </div>`).join('')||`<p class="muted">${t('noRequests')}</p>`
@@ -3645,23 +3726,23 @@ async function renderTickets() {
     selectedTicket = tickets[0].id;
   }
 
-  list.innerHTML = tickets.map(t => `
+  list.innerHTML = tickets.map(tk => `
     <button type="button"
-      class="item w-full text-left space-y-1 ${selectedTicket===t.id?'border-indigo-400 bg-indigo-950/50':''}"
-      data-ticket="${esc(t.id)}">
+      class="item w-full text-left space-y-1 ${selectedTicket===tk.id?'border-indigo-400 bg-indigo-950/50':''}"
+      data-ticket="${esc(tk.id)}">
       <div class="flex justify-between gap-2">
-        <b>#${esc(t.ticket_number)}</b>
-        <span class="pill">${esc(t.status)}</span>
+        <b>#${esc(tk.ticket_number)}</b>
+        <span class="pill">${esc(tk.status)}</span>
       </div>
-      <div class="text-xs">${esc(t.subject)}</div>
-      <div class="muted text-[10px]">${esc(t.category)} · ${fmt(t.created_at)}</div>
+      <div class="text-xs break-words">${esc(tk.subject)}</div>
+      <div class="muted text-[10px] break-words">${esc(tk.category)} · ${fmt(tk.created_at)}</div>
     </button>
-  `).join('') || '<p class="muted text-xs">Ticket မရှိသေးပါ။</p>';
+  `).join('') || `<p class="muted text-xs">${esc(t('noTickets'))}</p>`;
 
   const ticket = tickets.find(x => x.id === selectedTicket);
 
   if (!ticket) {
-    $('ticketTitle').textContent = 'Ticket ကိုရွေးပါ';
+    $('ticketTitle').textContent = t('selectTicket');
     $('ticketInfo').textContent = '';
     $('ticketMessages').innerHTML = '';
     return;
@@ -3691,12 +3772,12 @@ async function renderTickets() {
 
   $('ticketMessages').innerHTML = `
     <div class="item text-xs space-y-2">
-      <b>Customer Description</b>
+      <b>${esc(t('customerDescLabel'))}</b>
       <p class="whitespace-pre-wrap break-words">${esc(ticket.description)}</p>
 
       ${ticket.screenshot_path ? `
         <div class="mt-3 space-y-2">
-          <b>📷 Customer Attachment</b>
+          <b>${esc(t('customerAttachLabel'))}</b>
           ${imageUrl ? `
             <a href="${esc(imageUrl)}"
                target="_blank"
@@ -3706,10 +3787,10 @@ async function renderTickets() {
                    alt="Customer Support Attachment"
                    style="width:100%;max-width:420px;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid #7165b8;display:block;">
             </a>
-            <small class="muted">ပုံကိုနှိပ်ပြီး အကြီးကြည့်နိုင်သည်။</small>
+            <small class="muted">${esc(t('clickToZoom'))}</small>
           ` : `
             <p class="text-amber-300 text-xs">
-              ပုံဖတ်မရပါ။ Permission သို့မဟုတ် Storage Path စစ်ဆေးပါ။
+              ${esc(t('attachErr'))}
             </p>
           `}
         </div>
@@ -3744,7 +3825,7 @@ function renderPackages(){
   )].sort((a,b) => a.localeCompare(b));
 
   serverSelect.innerHTML =
-    '<option value="ALL">Server အားလုံး</option>' +
+    `<option value="ALL">${esc(t('allServers'))}</option>` +
     pkgServers.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
   serverSelect.value = pkgServers.includes(previousPkgServer)
@@ -3783,7 +3864,7 @@ function renderPackages(){
   const oosWarningEl = $('oosServerWarning');
 
   oosServerEl.innerHTML =
-    '<option value="">' + (hasValidServers ? 'Server ရွေးပါ' : 'Valid Server မရှိပါ') + '</option>' +
+    '<option value="">' + esc(hasValidServers ? t('selectServerOpt') : t('noValidServers')) + '</option>' +
     servers.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
   if(previousServer && servers.includes(previousServer)){
@@ -3908,7 +3989,7 @@ $('banners').innerHTML = [...S.banners]
       '<div class="flex flex-wrap items-center gap-1">' +
         '<b>' + esc(b.title || 'Banner') + '</b>' +
         '<span class="pill ' + (b.is_draft ? 'status-paused' : b.active ? 'status-active' : 'status-paused') + '">' +
-  (b.is_draft ? 'Draft' : b.active ? 'Published' : 'Paused') +
+  (b.is_draft ? 'Draft' : b.active ? esc(t('publishBtn')) : esc(t('paused'))) +
 '</span>' +
       
       '</div>' +
@@ -3924,11 +4005,11 @@ $('banners').innerHTML = [...S.banners]
         '<div>Schedule: ' +
           (b.starts_at
             ? esc(new Date(b.starts_at).toLocaleString())
-            : 'အခုမှစ') +
+            : esc(t('runNow'))) +
           ' → ' +
           (b.ends_at
             ? esc(new Date(b.ends_at).toLocaleString())
-            : 'သတ်မှတ်ရက်မရှိ') +
+            : '—') +
         '</div>' +
         (b.cta_text
           ? '<div>CTA: ' + esc(b.cta_text) + '</div>'
@@ -3939,11 +4020,11 @@ $('banners').innerHTML = [...S.banners]
       '</div>' +
       '<div class="flex flex-wrap gap-1.5 pt-1">' +
         (b.is_draft
-  ? '<button class="btn primary" data-banner-publish="' + esc(b.id) + '">🚀 Publish</button>'
+  ? '<button class="btn primary" data-banner-publish="' + esc(b.id) + '">🚀 ' + esc(t('publishBtn')) + '</button>'
   : '<button class="btn soft" data-banner="' + esc(b.id) + '">' +
       (b.active ? t('paused') : t('showBtn')) +
     '</button>') +
-        '<button class="btn soft" data-banner-edit="' + esc(b.id) + '">✏️ Edit</button>' +
+        '<button class="btn soft" data-banner-edit="' + esc(b.id) + '">✏️ ' + esc(t('editBtn')) + '</button>' +
         '<button class="btn red" data-banner-del="' + esc(b.id) + '">' +
           t('deleteBtn') +
         '</button>' +
@@ -3988,15 +4069,15 @@ const promoCard=p=>`
     </div>
     <p class="muted whitespace-pre-wrap">${esc(p.description||'')}</p>
     <p class="muted">
-      စတင်ချိန်: ${p.starts_at?fmt(p.starts_at):'မသတ်မှတ်ထား'}
+      ${esc(t('promoStartsLabel'))}: ${p.starts_at?fmt(p.starts_at):'—'}
       <br>
-      ပြီးဆုံးချိန်: ${p.ends_at?fmt(p.ends_at):'မသတ်မှတ်ထား'}
+      ${esc(t('promoEndsLabel'))}: ${p.ends_at?fmt(p.ends_at):'—'}
     </p>
     <div class="flex flex-wrap gap-1.5">
       <button class="btn soft" data-promo-pin="${esc(p.id)}">
         ${p.pinned?t('unpinBtn'):t('pinBtn')}
       </button>
-      <button class="btn soft" data-promo-edit="${esc(p.id)}">✏️ Edit</button>
+      <button class="btn soft" data-promo-edit="${esc(p.id)}">✏️ ${esc(t('editBtn'))}</button>
       <button class="btn ${p.active?'amber':'green'}" data-promo="${esc(p.id)}">
         ${p.active?t('paused'):t('active')}
       </button>
@@ -4006,22 +4087,22 @@ const promoCard=p=>`
 `;
 
 $('promos').innerHTML=`
-  <h3 class="font-bold mb-2">လက်ရှိ Giveaway</h3>
-  ${currentPromos.map(promoCard).join('')||'<p class="muted text-xs">လက်ရှိ Giveaway မရှိသေးပါ။</p>'}
+  <h3 class="font-bold mb-2">${esc(t('giveawayTitle'))}</h3>
+  ${currentPromos.map(promoCard).join('')||`<p class="muted text-xs">${esc(t('noPosts'))}</p>`}
 
-  <h3 class="font-bold mt-4 mb-2">စတင်ရန် စောင့်နေသော Giveaway</h3>
-  ${upcomingPromos.map(promoCard).join('')||'<p class="muted text-xs">မရှိသေးပါ။</p>'}
+  <h3 class="font-bold mt-4 mb-2">${esc(t('promoStartsLabel'))}</h3>
+  ${upcomingPromos.map(promoCard).join('')||`<p class="muted text-xs">${esc(t('noPosts'))}</p>`}
 
-  <h3 class="font-bold mt-4 mb-2 opacity-60">📦 Expired Giveaway Archive</h3>
+  <h3 class="font-bold mt-4 mb-2 opacity-60">📦 Archive</h3>
   <div style="opacity:.5">
-    ${archivedPromos.map(promoCard).join('')||'<p class="muted text-xs">Archive မရှိသေးပါ။</p>'}
+    ${archivedPromos.map(promoCard).join('')||`<p class="muted text-xs">${esc(t('noPosts'))}</p>`}
   </div>
   <h3 class="font-bold mt-4 mb-2 opacity-60">
-  ⏸ ပိတ်ထားသော Giveaway
+  ⏸ ${esc(t('paused'))}
 </h3>
 <div style="opacity:.65">
   ${inactivePromos.map(promoCard).join('')||
-    '<p class="muted text-xs">ပိတ်ထားသော Giveaway မရှိသေးပါ။</p>'}
+    `<p class="muted text-xs">${esc(t('noPosts'))}</p>`}
 </div>
 `;
 
@@ -4037,7 +4118,7 @@ $('promos').innerHTML=`
         </span>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        <button class="btn soft" data-rule-edit="${esc(r.id)}">✏️ Edit</button>
+        <button class="btn soft" data-rule-edit="${esc(r.id)}">✏️ ${esc(t('editBtn'))}</button>
         <button class="btn ${r.active?'amber':'green'}"
           data-rule-toggle="${esc(r.id)}">
           ${r.active?t('paused'):t('active')}
@@ -4047,7 +4128,7 @@ $('promos').innerHTML=`
         </button>
       </div>
     </div>
-  `).join('') || '<p class="muted text-xs">စည်းကမ်း မရှိသေးပါ။</p>';
+  `).join('') || `<p class="muted text-xs">${esc(t('noPosts'))}</p>`;
 }
 
 function renderAlerts(){
@@ -4085,7 +4166,7 @@ function renderPayments(){
 }
 
 function renderLogs(){
-  $('activityLogs').innerHTML=`<div class="text-[11px] muted mb-1">${lang==='en'?'Session-only local log (not persisted to DB).':'ယခု Session အတွက်သာ သိမ်းသော Local Log (DB တွင် မသိမ်းပါ)။'}</div>`+S.logs.map(l=>`
+  $('activityLogs').innerHTML=`<div class="text-[11px] muted mb-1">${esc(t('sessionLocalNote'))}</div>`+S.logs.map(l=>`
     <div class="item text-xs flex justify-between items-start gap-2">
       <div><b>${esc(l.action)}</b><div class="muted">${esc(l.detail||'—')}</div></div>
       <small class="muted text-[10px] shrink-0">${fmt(l.at)}</small>
@@ -4259,7 +4340,7 @@ function resetPromoForm(){
   }
 
   updPromoPrev();
-$('promoSubmitBtn').textContent='Giveaway တင်မည်';
+$('promoSubmitBtn').textContent=t('promoSubmitAdd');
 $('promoCancelBtn').classList.add('hide');
   
 }
@@ -4285,7 +4366,7 @@ $('bannerEndsAt').value='';
 $('bannerPriority').value=0;
 $('bannerVisibility').value='all';
   $('bannerFile').value='';
-  $('bannerSubmitBtn').textContent='Banner အသစ်ထည့်မည်';
+  $('bannerSubmitBtn').textContent=t('publishBtn');
   $('bannerCancelBtn').classList.add('hide');
   updBannerPrev();
   updBannerFilePrev();
@@ -4384,7 +4465,7 @@ function renderPayPreview() {
       ${qrSrc
         ? `<img data-pay-img="qr" src="${esc(qrSrc)}"
              style="width:100%;max-height:260px;object-fit:contain;border-radius:12px">`
-        : '<span class="text-xs muted">QR ပုံမရှိသေးပါ</span>'}
+        : `<span class="text-xs muted">${esc(t('noQrYet'))}</span>`}
     </div>
 
     <div class="preview-box">
@@ -4392,7 +4473,7 @@ function renderPayPreview() {
       ${logoSrc
         ? `<img data-pay-img="logo" src="${esc(logoSrc)}"
              style="width:100%;height:180px;object-fit:contain;border-radius:12px">`
-        : '<span class="text-xs muted">Logo ပုံမရှိသေးပါ</span>'}
+        : `<span class="text-xs muted">${esc(t('noLogoYet'))}</span>`}
     </div>`;
 
   bindPayImgCleanup($('payPreview').querySelector('[data-pay-img="qr"]'), qrSync.prevUrl, qrSrc);
@@ -4435,7 +4516,7 @@ document.addEventListener('click',async e=>{
   if(!x)return;
 
   editingBannerId=x.id;
-      $('bannerSubmitBtn').textContent='ပြင်ဆင်မှု သိမ်းမည်';
+      $('bannerSubmitBtn').textContent=t('saveBtn');
 $('bannerCancelBtn').classList.remove('hide');
   $('bannerTitle').value=x.title||'';
   $('bannerSubtitle').value=x.subtitle||'';
@@ -4461,7 +4542,7 @@ $('bannerVisibility').value=x.visibility||'all';
   
 
   $('bannerForm').scrollIntoView({behavior:'smooth',block:'center'});
-  toast('Banner ကို ပြင်ဆင်နိုင်ပါပြီ');
+  toast(t('bannerEditToast'));
   return;
     }
     if(b.dataset.ufilter){
@@ -4558,14 +4639,14 @@ else if(b.dataset.ticket){
   renderTickets();
 }
 else if(b.dataset.ticketSave!==undefined){
-  if(!selectedTicket)throw Error('Ticket ရွေးချယ်ပါ။');
+  if(!selectedTicket)throw Error(t('selectTicket'));
 
   const id=selectedTicket;
   const status=$('ticketStatus').value;
   const oldText=b.textContent;
 
   b.disabled=true;
-  b.textContent='Saving...';
+  b.textContent=t('savingBtn');
 
   try{
     const {data,error}=await sb.from('support_tickets')
@@ -4585,7 +4666,7 @@ else if(b.dataset.ticketSave!==undefined){
     renderTickets();
     $('ticketStatus').value=status;
 
-    toast('Ticket Status သိမ်းပြီးပါပြီ။');
+    toast(t('ticketSavedToast'));
     addLog('Ticket status',id+' → '+status);
   }finally{
     b.disabled=false;
@@ -4638,7 +4719,7 @@ else if(b.dataset.ticketSave!==undefined){
     .update({active:true,is_draft:false}).eq('id',x.id);
   if(error)throw error;
   addLog('Banner publish',x.title||x.id);
-  toast('Banner Publish ပြီးပါပြီ');
+  toast(t('bannerPublishedToast'));
   await load();
       }
     else if(b.dataset.banner){const x=S.banners.find(i=>i.id===b.dataset.banner);const {error}=await sb.from('banners').update({active:!x.active}).eq('id',x.id);if(error)throw error;addLog('Banner toggle',x.title||x.id);await load()}
@@ -4666,14 +4747,14 @@ else if(b.dataset.ticketSave!==undefined){
   $('promoPinned').checked=!!p.pinned;
 
   updPromoPrev();
-$('promoSubmitBtn').textContent='Giveaway ပြင်ဆင်မည်';
+$('promoSubmitBtn').textContent=t('promoSubmitEdit');
 $('promoCancelBtn').classList.remove('hide');
   $('promoForm').scrollIntoView({
     behavior:'smooth',
     block:'center'
   });
 
-  toast('Giveaway ကို ပြင်ဆင်နိုင်ပါပြီ။');
+  toast(t('promoEditToast'));
    }
     else if(b.dataset.promo){const x=S.promos.find(i=>i.id===b.dataset.promo);const {error}=await sb.from('giveaway_posts').update({active:!x.active}).eq('id',x.id);if(error)throw error;addLog('Promo toggle',x.title);await load()}
     else if(b.dataset.promoPin){const x=S.promos.find(i=>i.id===b.dataset.promoPin);const {error}=await sb.from('giveaway_posts').update({pinned:!x.pinned}).eq('id',x.id);if(error)throw error;addLog('Promo pin',x.title);toast(x.pinned?t('promoUnpinned'):t('promoPinned'));await load()}
@@ -4951,13 +5032,13 @@ $('ticketReplyForm').onsubmit=async e=>{
   const btn=e.currentTarget.querySelector('button[type="submit"],button:not([type])');
   const oldTxt=btn?btn.textContent:'';
   isSendingTicketReply=true;
-  if(btn){btn.disabled=true;btn.textContent='Sending...';}
+  if(btn){btn.disabled=true;btn.textContent=t('savingBtn');}
 
   try{
     const ticket=S.tickets.find(x=>x.id===selectedTicket);
     const message=$('ticketReply').value.trim();
 
-    if(!ticket)return toast('Ticket ရွေးချယ်ပါ။');
+    if(!ticket)return toast(t('selectTicket'));
     if(!message)return;
 
     const {data,error}=await sb.from('support_ticket_messages')
@@ -4981,7 +5062,7 @@ if(!S.ticketMessages.some(x=>x.id===data.id)){
 
 renderTickets();
 addLog('Ticket reply','#'+ticket.ticket_number);
-toast('Reply ပို့ပြီးပါပြီ။');
+toast(t('ticketReplySentToast'));
   }catch(err){
     toast(err.message||String(err));
   }finally{
@@ -4991,577 +5072,383 @@ toast('Reply ပို့ပြီးပါပြီ။');
 };
 
   $('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee save');toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
-let isSavingRules=false;
-$('saveRules').onclick=async()=>{
-  if(isSavingRules)return;
-  isSavingRules=true;
-  const btn=$('saveRules');
-  const oldTxt=btn?btn.textContent:'';
-  if(btn){btn.disabled=true;btn.textContent=lang==='en'?'Saving...':'သိမ်းနေသည်...';}
-  try{
-    const id=$('rulesEditingId').value;
-    const title=$('rulesTitle').value.trim();
-    const description=$('rulesDesc').value.trim();
-
-    if(!title || !description)
-      throw Error('ခေါင်းစဉ်နဲ့ စည်းကမ်းအသေးစိတ် ဖြည့်ပါ။');
-
-    const data={
-      title,
-      description,
-      active:$('rulesActive').checked,
-      updated_at:new Date().toISOString()
-    };
-
-    const result=id
-      ? await sb.from('store_rules').update(data).eq('id',id)
-      : await sb.from('store_rules').insert({
-          ...data,
-          created_by:user.id
-        });
-
-    if(result.error) throw result.error;
-
-    $('rulesEditingId').value='';
-    $('rulesTitle').value='';
-    $('rulesDesc').value='';
-    $('rulesActive').checked=true;
-    $('cancelRulesEdit').classList.add('hide');
-
-    addLog(id?'Rules edit':'Rules add',title);
-    toast('Store Rules သိမ်းပြီးပါပြီ။');
-    await load();
-  }catch(e){
-    toast(e.message);
-  }finally{
-    isSavingRules=false;
-    if(btn){btn.disabled=false;btn.textContent=oldTxt;}
-  }
-};
-
-$('cancelRulesEdit').onclick=()=>{
+  
+function resetRulesForm(){
   $('rulesEditingId').value='';
   $('rulesTitle').value='';
   $('rulesDesc').value='';
   $('rulesActive').checked=true;
+  $('saveRules').textContent=t('saveRulesBtn');
   $('cancelRulesEdit').classList.add('hide');
-};
-  $('storeRulesList').onclick=async e=>{
-  const b=e.target.closest('button');
-  if(!b)return;
+}
 
+$('cancelRulesEdit').onclick=resetRulesForm;
+
+$('saveRules').onclick=async()=>{
   try{
-    if(b.dataset.ruleEdit){
-      const r=S.storeRules.find(x=>x.id===b.dataset.ruleEdit);
-      if(!r)return;
+    const id=$('rulesEditingId').value.trim();
+    const title=$('rulesTitle').value.trim();
+    const description=$('rulesDesc').value.trim();
+    const active=$('rulesActive').checked;
 
-      $('rulesEditingId').value=r.id;
-      $('rulesTitle').value=r.title||'';
-      $('rulesDesc').value=r.description||'';
-      $('rulesActive').checked=!!r.active;
-      $('cancelRulesEdit').classList.remove('hide');
+    if(!title||!description)throw Error(t('rulesTitlePh'));
 
-      $('rulesTitle').scrollIntoView({
-        behavior:'smooth',
-        block:'center'
-      });
-    }
-
-    else if(b.dataset.ruleToggle){
-      const r=S.storeRules.find(x=>x.id===b.dataset.ruleToggle);
-      if(!r)return;
-
+    if(id){
       const {error}=await sb.from('store_rules')
-        .update({
-          active:!r.active,
-          updated_at:new Date().toISOString()
-        })
-        .eq('id',r.id);
-
+        .update({title,description,active,updated_at:new Date().toISOString()})
+        .eq('id',id);
       if(error)throw error;
-
-      addLog('Rules toggle',r.title);
-      await load();
-    }
-
-    else if(b.dataset.ruleDel){
-      const r=S.storeRules.find(x=>x.id===b.dataset.ruleDel);
-      if(!r)return;
-
-      if(!confirm('ဒီစည်းကမ်းကို ဖျက်မှာ သေချာပါသလား။'))
-        return;
-
+    }else{
       const {error}=await sb.from('store_rules')
-        .delete()
-        .eq('id',r.id);
-
+        .insert({title,description,active,sort_order:S.storeRules.length});
       if(error)throw error;
-
-      addLog('Rules delete',r.title);
-      toast('စည်းကမ်း ဖျက်ပြီးပါပြီ။');
-      await load();
     }
-  }catch(err){
-    toast(err.message||String(err));
-  }
+
+    resetRulesForm();
+    addLog('Store rule save',title);
+    toast(t('rulesSavedToast'));
+    await load();
+  }catch(e){toast(e.message)}
 };
-async function saveBanner(active){
+
+document.addEventListener('click',async e=>{
+  const rEdit=e.target.closest('[data-rule-edit]');
+  if(rEdit){
+    const row=S.storeRules.find(x=>x.id===rEdit.dataset.ruleEdit);
+    if(!row)return;
+    $('rulesEditingId').value=row.id;
+    $('rulesTitle').value=row.title;
+    $('rulesDesc').value=row.description;
+    $('rulesActive').checked=row.active!==false;
+    $('saveRules').textContent=t('saveBtn');
+    $('cancelRulesEdit').classList.remove('hide');
+    $('rulesTitle').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  const rToggle=e.target.closest('[data-rule-toggle]');
+  if(rToggle){
+    const row=S.storeRules.find(x=>x.id===rToggle.dataset.ruleToggle);
+    if(!row)return;
+    try{
+      const {error}=await sb.from('store_rules')
+        .update({active:!row.active,updated_at:new Date().toISOString()})
+        .eq('id',row.id);
+      if(error)throw error;
+      addLog('Store rule toggle',row.title);
+      await load();
+    }catch(err){toast(err.message)}
+    return;
+  }
+
+  const rDel=e.target.closest('[data-rule-del]');
+  if(rDel){
+    if(!confirm(t('confirmRuleDel')))return;
+    try{
+      const {error}=await sb.from('store_rules').delete().eq('id',rDel.dataset.ruleDel);
+      if(error)throw error;
+      if($('rulesEditingId').value===rDel.dataset.ruleDel)resetRulesForm();
+      addLog('Store rule delete',rDel.dataset.ruleDel);
+      toast(t('rulesDeletedToast'));
+      await load();
+    }catch(err){toast(err.message)}
+  }
+});
+
+  let isSavingBanner=false;
+
+async function submitBanner(asDraft=false){
+  if(isSavingBanner)return;
+
+  const submitBtn=$('bannerSubmitBtn');
+  const draftBtn=$('bannerDraftBtn');
+
+  submitBtn.disabled=true;
+  draftBtn.disabled=true;
+  isSavingBanner=true;
+
   let uploadedBanner=null;
-  let bannerSaved=false;
-  let bannerCleaned=false;
-  async function cleanupBanner(){
-    if(bannerSaved||bannerCleaned)return;
-    bannerCleaned=true;
-    if(uploadedBanner?.path){
-      await cleanupStorageUpload(uploadedBanner.path);
-    }
-  }
   try{
-    const title=$('bannerTitle').value.trim();
-    const file=$('bannerFile').files?.[0]||null;
-    let image_url=$('bannerUrl').value.trim();
-
-    if(!title) throw Error('Banner ခေါင်းစဉ် ဖြည့်ပါ။');
-    if(!editingBannerId && !user?.id) throw Error('Admin session not ready.');
+    const file=$('bannerFile').files?.[0];
+    let url=$('bannerUrl').value.trim();
 
     if(file){
       uploadedBanner=await uploadImageTracked(file,'banners');
-      image_url=uploadedBanner.publicUrl;
+      url=uploadedBanner.publicUrl;
     }
 
-    if(image_url&&!/^https:\/\//i.test(image_url))
+    if(url && !/^https:\/\//i.test(url)){
       throw Error(t('httpsErr'));
-const startsValue=$('bannerStartsAt').value;
-const endsValue=$('bannerEndsAt').value;
+    }
 
-if(startsValue && endsValue &&
-   new Date(endsValue)<=new Date(startsValue)){
-  throw Error('End Date သည် Start Date ထက် နောက်ကျရပါမည်');
-}
-
-const ctaUrl=$('bannerCtaUrl').value.trim();
-if(ctaUrl && !/^https:\/\//i.test(ctaUrl)){
-  throw Error('CTA Link သည် HTTPS URL ဖြစ်ရပါမည်');
-}
-
-const data={
-  title,
-  subtitle:$('bannerSubtitle').value.trim(),
-  highlight_label:$('bannerHighlight').value.trim(),
-  design_preset:$('bannerPreset').value,
-  image_url:image_url||null,
-  clean_image:$('bannerClean').checked,
-  cta_text:$('bannerCtaText').value.trim(),
-  cta_url:ctaUrl,
-  starts_at:startsValue
-    ? new Date(startsValue).toISOString()
-    : null,
-  ends_at:endsValue
-    ? new Date(endsValue).toISOString()
-    : null,
-  priority:Number($('bannerPriority').value)||0,
-  visibility:$('bannerVisibility').value,
-  active,
-  is_draft:!active
-};
-    let result;
+    const row={
+      title:$('bannerTitle').value.trim(),
+      subtitle:$('bannerSubtitle').value.trim(),
+      highlight_label:$('bannerHighlight').value.trim(),
+      design_preset:$('bannerPreset').value,
+      cta_text:$('bannerCtaText').value.trim()||null,
+      cta_url:$('bannerCtaUrl').value.trim()||null,
+      starts_at:$('bannerStartsAt').value
+        ? new Date($('bannerStartsAt').value).toISOString():null,
+      ends_at:$('bannerEndsAt').value
+        ? new Date($('bannerEndsAt').value).toISOString():null,
+      priority:Number($('bannerPriority').value)||0,
+      visibility:$('bannerVisibility').value||'all',
+      image_url:url||null,
+      clean_image:$('bannerClean').checked,
+      active:!asDraft,
+      is_draft:asDraft
+    };
 
     if(editingBannerId){
-      result=await sb.from('banners')
-        .update(data).eq('id',editingBannerId);
+      const {error}=await sb.from('banners')
+        .update(row).eq('id',editingBannerId);
+      if(error)throw error;
+      addLog('Banner update',row.title||editingBannerId);
     }else{
-      result=await sb.from('banners').insert({
-        ...data,
-        created_by:user.id
-      });
+      const {error}=await sb.from('banners').insert(row);
+      if(error)throw error;
+      addLog('Banner add',row.title||url);
     }
 
-    if(result.error){
-      throw result.error;
-    }
-
-    bannerSaved=true;
-
-    const wasEditing=!!editingBannerId;
-    editingBannerId=null;
     resetBannerForm();
-
-    addLog(active?'Banner publish':'Banner draft',title);
-    toast(active?'Banner Publish ပြီးပါပြီ':'Draft သိမ်းပြီးပါပြီ');
-    try{
-      await load();
-    }catch(loadErr){
-      console.warn('Banner load after save failed:',loadErr?.message||loadErr);
-    }
+    toast(asDraft?t('bannerDraftSavedToast'):t('bannerPublishedToast'));
+    await load();
   }catch(err){
-    await cleanupBanner();
-    toast(err?.message||String(err));
+    if(uploadedBanner?.path)await cleanupStorageUpload(uploadedBanner.path);
+    toast(err.message);
+  }finally{
+    isSavingBanner=false;
+    submitBtn.disabled=false;
+    draftBtn.disabled=false;
   }
 }
 
-$('bannerForm').onsubmit=async e=>{
+$('bannerForm').onsubmit=e=>{
   e.preventDefault();
-  await saveBanner(true);
+  submitBanner(false);
 };
 
-$('bannerDraftBtn').onclick=()=>{
-  saveBanner(false);
-};
-
-    
-
-  
-
+$('bannerDraftBtn').onclick=()=>submitBanner(true);
+let isSavingPromo=false;
 $('promoForm').onsubmit=async e=>{
   e.preventDefault();
-
+  if(isSavingPromo)return;
+  isSavingPromo=true;
+  const subBtn=$('promoSubmitBtn');
+  if(subBtn)subBtn.disabled=true;
   let uploadedPromo=null;
-  let promoSaved=false;
-  let promoCleaned=false;
-  async function cleanupPromo(){
-    if(promoSaved||promoCleaned)return;
-    promoCleaned=true;
-    if(uploadedPromo?.path){
-      await cleanupStorageUpload(uploadedPromo.path);
-    }
-  }
-
   try{
-    const title=$('promoTitle').value.trim();
-    const description=$('promoDesc').value.trim();
-    const file=$('promoImageFile').files?.[0]||null;
-
-    let image_url=$('promoImage').value.trim();
-
-    if(!title)throw Error('Giveaway ခေါင်းစဉ် ဖြည့်ပါ။');
+    const file=$('promoImageFile').files?.[0];
+    let url=$('promoImage').value.trim();
 
     if(file){
-      uploadedPromo=await uploadImageTracked(file,'giveaways');
-      image_url=uploadedPromo.publicUrl;
+      uploadedPromo=await uploadImageTracked(file,'promos');
+      url=uploadedPromo.publicUrl;
     }
 
-    if(image_url&&!/^https:\/\//i.test(image_url)){
+    if(url && !/^https:\/\//i.test(url)){
       throw Error(t('httpsErr'));
     }
 
-    const startsValue=$('promoStartsAt').value;
-    const endsValue=$('promoEndsAt').value;
-
-    if(startsValue && endsValue &&
-       new Date(endsValue)<=new Date(startsValue)){
-      throw Error('ပြီးဆုံးချိန်သည် စတင်ချိန်ထက် နောက်ကျရပါမည်။');
-    }
-
-    if(!editingPromoId && !user?.id){
-      throw Error('Admin session not ready.');
-    }
-
-    const data={
-      title,
-      image_url:image_url||null,
-      description,
-      starts_at:startsValue
-        ? new Date(startsValue).toISOString()
-        : null,
-      ends_at:endsValue
-        ? new Date(endsValue).toISOString()
-        : null,
+    const row={
+      title:$('promoTitle').value.trim(),
+      image_url:url||null,
+      description:$('promoDesc').value.trim(),
+      starts_at:$('promoStartsAt').value
+        ? new Date($('promoStartsAt').value).toISOString():null,
+      ends_at:$('promoEndsAt').value
+        ? new Date($('promoEndsAt').value).toISOString():null,
       active:$('promoActive').checked,
       pinned:$('promoPinned').checked
     };
 
-    let result;
-
     if(editingPromoId){
-      result=await sb.from('giveaway_posts')
-        .update(data)
-        .eq('id',editingPromoId);
+      const {error}=await sb.from('giveaway_posts')
+        .update(row).eq('id',editingPromoId);
+      if(error)throw error;
+      addLog('Promo update',row.title);
+      toast(t('promoUpdatedToast'));
     }else{
-      result=await sb.from('giveaway_posts')
-        .insert({...data,created_by:user.id});
+      const {error}=await sb.from('giveaway_posts').insert(row);
+      if(error)throw error;
+      addLog('Promo add',row.title);
+      toast(t('promoSavedToast'));
     }
 
-    if(result.error){
-      throw result.error;
-    }
-
-    promoSaved=true;
-
-    const wasEditing=!!editingPromoId;
-    editingPromoId=null;
-$('promoSubmitBtn').textContent='Giveaway တင်မည်';
-$('promoCancelBtn').classList.add('hide');
-    e.target.reset();
-
-    promoPreviewFile=null;
-    if(promoPreviewObjectUrl){
-      URL.revokeObjectURL(promoPreviewObjectUrl);
-      promoPreviewObjectUrl='';
-    }
-
-    updPromoPrev();
-
-    addLog(wasEditing?'Promo edit':'Promo add',title);
-    toast(wasEditing
-      ? 'Giveaway ပြင်ဆင်ပြီးပါပြီ။'
-      : 'Giveaway သိမ်းပြီးပါပြီ။');
-
-    try{
-      await load();
-    }catch(loadErr){
-      console.warn('Promo load after save failed:',loadErr?.message||loadErr);
-    }
-
+    resetPromoForm();
+    await load();
   }catch(err){
-    await cleanupPromo();
-    toast(err.message||String(err));
+    if(uploadedPromo?.path)await cleanupStorageUpload(uploadedPromo.path);
+    toast(err.message);
+  }finally{
+    isSavingPromo=false;
+    if(subBtn)subBtn.disabled=false;
   }
 };
-
-
-  let isSendingAlert=false;
 $('alertForm').onsubmit=async e=>{
   e.preventDefault();
-  if(isSendingAlert)return;
-  isSendingAlert=true;
-  const btn=e.currentTarget.querySelector('button[type="submit"],button:not([type])');
-  const oldTxt=btn?btn.textContent:'';
-  if(btn){btn.disabled=true;btn.textContent=lang==='en'?'Sending...':'ပို့နေသည်...';}
   try{
-    const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});
-    if(error)throw error;
-    e.target.reset();
-    addLog('Alert send',$('alertTitle').value.trim());
-    toast(t('alertSent'));
+    const row={title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true};
+    const {error}=await sb.from('alerts').insert(row);if(error)throw error;
+    e.target.reset();addLog('Alert send',row.title);toast(t('alertSent'));await load()
+  }catch(err){toast(err.message)}
+};
+$('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});addLog('Maintenance save',String($('maintActive').checked));toast(t('maintSaved'));await load()}catch(e){toast(e.message)}};
+let isSavingOos=false;
+$('oosForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(isSavingOos)return;
+  const subBtn=$('oosSubmitBtn');
+  if(subBtn)subBtn.disabled=true;
+  isSavingOos=true;
+  try{
+    const game = normKey($('oosGame').value);
+    const serverKey = String($('oosServer').value ?? '').trim();
+    const pkgName = String($('oosName').value ?? '').trim();
+
+    if(!serverKey){
+      toast(t('oosInvalidServer'));
+      return;
+    }
+
+    if(!pkgName){
+      toast(t('oosInvalidPkg'));
+      return;
+    }
+
+    // Valid Server ထဲက Package အစစ် ဟုတ်မဟုတ် စစ်မည်
+    const matchedPkg = S.packages.find(p =>
+      normKey(p.game_key) === game &&
+      String(p.server_key ?? '').trim() === serverKey &&
+      String(p.name ?? '').trim().toLowerCase() === pkgName.toLowerCase()
+    );
+
+    if(!matchedPkg){
+      toast(t('oosInvalidPkg'));
+      return;
+    }
+
+    if(!matchedPkg.active){
+      toast(t('oosPausedPkg'));
+      return;
+    }
+
+    // Duplicate OOS ရှိမရှိ စစ်မည်
+    const exists = S.oos.some(x =>
+      normKey(x.game) === game &&
+      String(x.server_key ?? '').trim() === serverKey &&
+      String(x.package_name ?? '').trim().toLowerCase() === pkgName.toLowerCase()
+    );
+
+    if(exists){
+      toast(t('oosDuplicatePkg'));
+      return;
+    }
+
+    const {error} = await sb.from('out_of_stock_packages').insert({
+      game,
+      server_key: serverKey,
+      package_name: matchedPkg.name
+    });
+    if(error) throw error;
+
+    $('oosName').value = '';
+    addLog('OOS add', game + ' · ' + serverKey + ' · ' + matchedPkg.name);
+    toast(t('oosMarked'));
     await load();
   }catch(err){
     toast(err.message);
   }finally{
-    isSendingAlert=false;
-    if(btn){btn.disabled=false;btn.textContent=oldTxt;}
+    isSavingOos=false;
+    renderPackages();
   }
 };
-$('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});addLog('Maintenance save');toast(t('maintSaved'));await load()}catch(e){toast(e.message)}};
-$('saveContacts').onclick=async()=>{try{const value={tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()};for(const k of ['tgChannel','tgAccount','fbPage','tiktokLink'])if(value[k]&&!/^https:\/\//i.test(value[k]))throw Error(t('httpsErr'));await saveConfig('contacts',value);addLog('Contacts save');toast(t('contactsSaved'));await load()}catch(e){toast(e.message)}};
-
-let isSubmittingOos=false;
-$('oosForm').onsubmit = async e => {
-  e.preventDefault();
-  if(isSubmittingOos)return;
-  isSubmittingOos=true;
-  const btn=$('oosSubmitBtn');
-  const oldTxt=btn?btn.textContent:'';
-  if(btn){btn.disabled=true;btn.textContent=lang==='en'?'Saving...':'သတ်မှတ်နေသည်...';}
-
-  try {
-    const game = normKey($('oosGame').value);
-    const serverKey = String($('oosServer').value ?? '').trim();
-    const name = $('oosName').value.trim();
-
-    if(!serverKey) throw Error('Valid Server ရွေးချယ်ပါ (Empty / Whitespace မရပါ)။');
-    if(!name) throw Error('Package အမည် ရွေးချယ်ပါ။');
-
-    const pkg = S.packages.find(p =>
-      normKey(p.game_key) === game &&
-      String(p.server_key ?? '').trim() === serverKey &&
-      String(p.name || '').trim() === name
-    );
-
-    if(!pkg){
-      throw Error('ရွေးထားသော Server မှာ ဒီ Package မရှိပါ။');
-    }
-
-    if(!pkg.active){
-      throw Error('ဒီ Package က လက်ရှိ Paused ဖြစ်နေပါတယ်။');
-    }
-
-    const duplicate = S.oos.some(x =>
-      normKey(x.game) === game &&
-      String(x.server_key ?? '').trim() === serverKey &&
-      String(x.package_name || '').trim() === name
-    );
-
-    if(duplicate){
-      throw Error('ဒီ Package က Out of Stock သတ်မှတ်ပြီးသားပါ။');
-    }
-
-    const {error} = await sb
-      .from('out_of_stock_packages')
-      .insert({
-        game,
-        server_key: serverKey,
-        package_name: name
-      });
-
-    if(error) throw error;
-
-    addLog('OOS mark', `${game} · ${serverKey} · ${name}`);
-
-    $('oosName').value = '';
-
-    toast(t('oosMarked'));
-
-    await load();
-
-  } catch(err) {
-    toast(err.message || String(err));
-  } finally {
-    isSubmittingOos=false;
-    if(btn){btn.disabled=false;btn.textContent=oldTxt;}
-  }
-};
-
+$('saveContacts').onclick=async()=>{try{await saveConfig('contacts',{tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()});addLog('Contacts save');toast(t('contactsSaved'));await load()}catch(e){toast(e.message)}};
 let isSavingPayment=false;
 $('paymentForm').onsubmit=async e=>{
   e.preventDefault();
   if(isSavingPayment)return;
+  const saveBtn=$('savePayBtn');
+  if(saveBtn)saveBtn.disabled=true;
   isSavingPayment=true;
-  const btn=$('savePayBtn');btn.disabled=true;const oldTxt=btn.textContent;btn.textContent=t('uploading');
-  let uploadedQr=null,uploadedLogo=null,qrCleaned=false,logoCleaned=false,paymentSaved=false;
-  const cleanupNewQr=async()=>{
-    if(paymentSaved||qrCleaned||!uploadedQr?.path)return;
-    qrCleaned=true;
-    await cleanupStorageUpload(uploadedQr.path);
-  };
-  const cleanupNewLogo=async()=>{
-    if(paymentSaved||logoCleaned||!uploadedLogo?.path)return;
-    logoCleaned=true;
-    await cleanupStorageUpload(uploadedLogo.path);
-  };
-  const cleanupNewlyUploaded=async()=>{
-    await Promise.all([cleanupNewQr(),cleanupNewLogo()]);
-  };
+  const uploadedPaths=[];
   try{
     const method=$('payMethod').value,old=S.payments.find(x=>x.method===method)||{};
-    const manualQr=$('payQr').value.trim(),manualLogo=$('payLogo').value.trim();
-    let qr_url=manualQr||old.qr_url||null,logo_url=manualLogo||old.logo_url||null;
-    const qf=$('payQrFile').files?.[0],lf=$('payLogoFile').files?.[0];
-    if(qf){
-      uploadedQr=await uploadImageTracked(qf,`payments/${method.toLowerCase()}/qr`);
-      qr_url=uploadedQr.publicUrl;
-    }
-    if(lf){
-      try{
-        uploadedLogo=await uploadImageTracked(lf,`payments/${method.toLowerCase()}/logo`);
-        logo_url=uploadedLogo.publicUrl;
-      }catch(logoErr){
-        await cleanupNewQr();
-        throw logoErr;
-      }
-    }
-    for(const u of [qr_url,logo_url]){
-      if(u&&!/^https:\/\//i.test(u)){
-        await cleanupNewlyUploaded();
-        throw Error(t('httpsErr'));
-      }
-    }
-    const {error}=await sb.rpc('admin2_save_payment_method',{
-  p_method:method,
-  p_account_name:$('payName').value.trim(),
-  p_account_number:$('payNumber').value.trim(),
-  p_qr_url:qr_url,
-  p_logo_url:logo_url,
-  p_active:$('payActive').checked
-});
-    if(error){
-      await cleanupNewlyUploaded();
-      throw error;
-    }
-    paymentSaved=true;
-    e.target.reset();revokePayPreviewUrls('all');renderPayPreview();addLog('Payment save',method);toast(t('paySaved'));await load();
+    const qrFile=$('payQrFile').files?.[0],logoFile=$('payLogoFile').files?.[0];
+    let qr_url=$('payQr').value.trim()||old.qr_url||'';
+    let logo_url=$('payLogo').value.trim()||old.logo_url||'';
+    if(qrFile){const up=await uploadImageTracked(qrFile,`payments/${method.toLowerCase()}/qr`);uploadedPaths.push(up.path);qr_url=up.publicUrl;}
+    if(logoFile){const up=await uploadImageTracked(logoFile,`payments/${method.toLowerCase()}/logo`);uploadedPaths.push(up.path);logo_url=up.publicUrl;}
+    if(qr_url&&!/^https:\/\//i.test(qr_url))throw Error(t('httpsErr'));
+    if(logo_url&&!/^https:\/\//i.test(logo_url))throw Error(t('httpsErr'));
+    const {error}=await sb.from('payment_methods').upsert({method,account_name:$('payName').value.trim(),account_number:$('payNumber').value.trim(),qr_url,logo_url,active:$('payActive').checked,updated_at:new Date().toISOString()},{onConflict:'method'});
+    if(error)throw error;
+    $('payQrFile').value='';$('payLogoFile').value='';revokePayPreviewUrls('all');
+    addLog('Payment save',method);toast(t('paySaved'));await load();renderPayPreview();
   }catch(err){
-    await cleanupNewlyUploaded();
+    for(const p of uploadedPaths)await cleanupStorageUpload(p);
     toast(err.message);
   }finally{
     isSavingPayment=false;
-    btn.disabled=false;
-    btn.textContent=oldTxt;
+    if(saveBtn)saveBtn.disabled=false;
   }
 };
-sb.auth.onAuthStateChange(e=>{
-  if(e==='SIGNED_OUT'){
-    cleanupSessionState('auth_signed_out');
-    show(false);
-  }
-});
-window.addEventListener('offline',()=>{
-  clearReconnectTimer();
-  setLiveStatus(false);
-});
-window.addEventListener('online',()=>{
-  if(!user||!profile)return;
-  setLiveStatus(false);
-  const allReady=Object.keys(realtimeChannelStates).length===realtimeChannelCount&&Object.values(realtimeChannelStates).every(s=>s==='SUBSCRIBED');
-  if(!channels.length||!allReady){
-    scheduleRealtimeReconnect('browser_online');
-  }else{
-    setLiveStatus(true);
-    load().catch(e=>console.warn('Online load error:',e?.message||e));
-  }
-});
 
 function renderGlobalSearch(){
-  const box=$('globalSearchResults');
   const inp=$('globalSearchInput');
-  if(!box||!inp)return;
+  const box=$('globalSearchResults');
+  if(!inp||!box)return;
   const q=inp.value.trim().toLowerCase();
-  if(!q){box.innerHTML='';box.classList.add('hide');return;}
+  if(!q){box.classList.add('hide');box.innerHTML='';return;}
   const hits=[];
-  for(const u of S.customers){
-    const s=[u.display_name,u.email,u.id,u.status].join(' ').toLowerCase();
-    if(s.includes(q))hits.push({cat:'Customer',title:u.display_name||u.email||u.id,sub:u.status||'',view:'customers',id:u.id});
-  }
-  for(const m of S.chats){
-    if(String(m.message||'').toLowerCase().includes(q))hits.push({cat:'Chat',title:m.user_id,sub:String(m.message||'').slice(0,80),view:'chat',id:m.user_id});
-  }
-  for(const tk of S.tickets){
-    const s=[tk.ticket_number,tk.subject,tk.category,tk.status].join(' ').toLowerCase();
-    if(s.includes(q))hits.push({cat:'Ticket',title:'#'+tk.ticket_number+' '+tk.subject,sub:tk.status||'',view:'tickets',id:tk.id});
-  }
-  for(const p of S.packages){
-    const s=[p.game_key,p.server_key,p.name].join(' ').toLowerCase();
-    if(s.includes(q))hits.push({cat:'Package',title:p.game_key+' · '+p.name,sub:p.server_key||'global',view:'packages',id:p.id});
-  }
-  for(const r of S.requests){
-    const s=[r.type,r.user_name,r.detail,r.status].join(' ').toLowerCase();
-    if(s.includes(q))hits.push({cat:'Request',title:r.type+' · '+r.user_name,sub:r.status||'',view:'customers',id:r.id});
-  }
-  for(const l of S.logs){
-    const s=[l.action,l.detail].join(' ').toLowerCase();
-    if(s.includes(q))hits.push({cat:'Log',title:l.action,sub:l.detail||'',view:'logs',id:l.at});
-  }
+  S.customers.forEach(u=>{
+    if([u.id,u.email,u.display_name,u.status].join(' ').toLowerCase().includes(q))
+      hits.push({view:'customers',badge:'User',title:u.display_name||u.email||u.id,sub:u.status||''});
+  });
+  S.chats.slice(-300).forEach(m=>{
+    if((m.message||'').toLowerCase().includes(q))
+      hits.push({view:'chat',badge:'Chat',title:m.user_id,sub:(m.message||'').slice(0,80)});
+  });
+  S.tickets.forEach(tk=>{
+    if([tk.ticket_number,tk.subject,tk.status,tk.category].join(' ').toLowerCase().includes(q))
+      hits.push({view:'tickets',badge:'Ticket',title:'#'+tk.ticket_number+' '+tk.subject,sub:tk.status});
+  });
+  S.packages.forEach(p=>{
+    if([p.game_key,p.server_key,p.name].join(' ').toLowerCase().includes(q))
+      hits.push({view:'packages',badge:'Pkg',title:p.game_key+' · '+p.name,sub:p.server_key||''});
+  });
+  S.requests.forEach(r=>{
+    if([r.type,r.user_name,r.detail,r.status].join(' ').toLowerCase().includes(q))
+      hits.push({view:'customers',badge:'Req',title:r.user_name||r.type,sub:r.status});
+  });
+  S.logs.forEach(l=>{
+    if([l.action,l.detail].join(' ').toLowerCase().includes(q))
+      hits.push({view:'logs',badge:'Log',title:l.action,sub:l.detail||''});
+  });
   const top=hits.slice(0,20);
+  box.innerHTML=top.length?top.map(h=>`<button type="button" class="item w-full text-left text-xs flex items-center justify-between gap-2" data-gs-view="${esc(h.view)}"><span class="min-w-0 truncate"><b>[${esc(h.badge)}]</b> ${esc(h.title)} <span class="muted">${esc(h.sub)}</span></span><span class="pill shrink-0">→</span></button>`).join(''):`<div class="muted text-xs px-1">No matches.</div>`;
   box.classList.remove('hide');
-  box.innerHTML=top.map(h=>`<button type="button" class="item w-full text-left text-xs flex items-center justify-between gap-2" data-gs-view="${esc(h.view)}" data-gs-id="${esc(h.id)}"><div class="min-w-0"><span class="pill mr-1.5">${esc(h.cat)}</span><b>${esc(h.title)}</b><div class="muted truncate">${esc(h.sub)}</div></div></button>`).join('')||'<p class="muted text-xs">No matching Admin 2 records.</p>';
 }
 function bindGlobalSearch(){
-  if(window.__szGlobalSearchBound)return;
-  window.__szGlobalSearchBound=true;
   const inp=$('globalSearchInput');
   const clr=$('globalSearchClear');
   const box=$('globalSearchResults');
-  if(inp)inp.addEventListener('input',renderGlobalSearch);
-  if(clr)clr.addEventListener('click',()=>{if(inp)inp.value='';renderGlobalSearch();});
-  if(box)box.addEventListener('click',e=>{
+  if(!inp||!clr||!box||inp.dataset.bound)return;
+  inp.dataset.bound='1';
+  inp.addEventListener('input',renderGlobalSearch);
+  clr.addEventListener('click',()=>{inp.value='';renderGlobalSearch();});
+  box.addEventListener('click',e=>{
     const btn=e.target.closest('[data-gs-view]');
-    if(!btn)return;
-    const view=btn.dataset.gsView;
-    const id=btn.dataset.gsId;
-    if(view==='chat'&&id){selectedChat=id;renderChat();}
-    if(view==='tickets'&&id){selectedTicket=id;renderTickets();}
-    switchView(view,true);
+    if(btn)switchView(btn.dataset.gsView,true);
+  });
+  document.querySelectorAll('[data-qa-view]').forEach(btn=>{
+    btn.addEventListener('click',()=>switchView(btn.dataset.qaView,true));
   });
 }
 
-
-document.addEventListener('click',e=>{
-  const qa=e.target.closest('[data-qa-view]');
-  if(!qa)return;
-  switchView(qa.dataset.qaView,true);
-});
-
-boot().catch(e=>{$('loginError').textContent=e.message});
+window.addEventListener('unhandledrejection',e=>{console.error(e.reason);toast(e.reason?.message||'Error')});
+boot().catch(e=>{show(false);toast(e.message)});
 </script>
 </body>
 </html>
-
