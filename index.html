@@ -3005,7 +3005,7 @@ html, body {
 <script>
 const SUPABASE_URL='https://czxrvgeqmrhtvusmqgmd.supabase.co',SUPABASE_ANON_KEY='sb_publishable_h-rq2DAAldgDvjOd4XHnuA_Lppmm6dg';
 const SUPABASE_STORAGE_KEY=(()=>{try{return 'sb-'+new URL(SUPABASE_URL).hostname.split('.')[0]+'-auth-token';}catch(_){return 'sb-auth-token';}})();
-(()=>{try{if(typeof localStorage==='undefined')return;const prefix=SUPABASE_STORAGE_KEY;const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k===prefix||k.startsWith(prefix+'-')))keys.push(k);}keys.forEach(k=>localStorage.removeItem(k));}catch(_){}})();
+(()=>{try{if(typeof localStorage==='undefined')return;const prefix=SUPABASE_STORAGE_KEY;const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k===prefix||k.startsWith(prefix+'-')||k.startsWith(prefix+'.')))keys.push(k);}keys.forEach(k=>localStorage.removeItem(k));}catch(_){}})();
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false,storageKey:SUPABASE_STORAGE_KEY}});
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5122,6 +5122,8 @@ $('loginForm').onsubmit=async e=>{
     subscribe();
     bindGlobalSearch();
     addLog('Login',p.email||p.id);
+    const diag=$('loginDiagBox');
+    if(diag)diag.classList.add('hide');
   }catch(err){
     const msg=err?.message||String(err);
     $('loginError').textContent=msg;
@@ -5132,302 +5134,146 @@ $('loginForm').onsubmit=async e=>{
     btn.textContent=oldTxt;
   }
 };
-window.__szLoginHandlerReady=true;
+window.__szLoginHandlerReady = true;
 
 let isSigningOut=false;
 function cleanupSessionState(reason='logout'){
   clearReconnectTimer();
   reconnectAttempts=0;
-  resetSessionRevalidationGuards();
   if(heartbeat){clearInterval(heartbeat);heartbeat=null;}
   channels.forEach(c=>{try{sb.removeChannel(c);}catch(_){}});
   channels=[];
   for(const k of Object.keys(realtimeChannelStates))delete realtimeChannelStates[k];
-  user=null;profile=null;selectedChat=null;selectedTicket=null;
-  ticketRenderVersion++;
+  selectedChat=null;
+  selectedTicket=null;
+  user=null;
+  profile=null;
+  S.customers=[];S.chats=[];S.requests=[];S.games=[];S.packages=[];
+  S.banners=[];S.promos=[];S.storeRules=[];S.alerts=[];S.payments=[];
+  S.oos=[];S.config=[];S.logs=[];S.tickets=[];S.ticketMessages=[];
+  S.notifications=[];S.notificationReads=[];
   ticketImageCache.clear();
   revokePayPreviewUrls('all');
-  S.customers=[];S.chats=[];S.requests=[];S.games=[];S.packages=[];S.banners=[];
-  S.promos=[];S.storeRules=[];S.alerts=[];S.payments=[];S.oos=[];S.config=[];
-  S.logs=[];S.tickets=[];S.ticketMessages=[];S.notifications=[];S.notificationReads=[];
-  if($('who'))$('who').textContent='';
-  console.info('SafeZone Admin 2 session cleaned up:',reason);
+  if(bannerLiveObjectUrl){URL.revokeObjectURL(bannerLiveObjectUrl);bannerLiveObjectUrl='';}
+  bannerLiveFile=null;
+  if(promoPreviewObjectUrl){URL.revokeObjectURL(promoPreviewObjectUrl);promoPreviewObjectUrl='';}
+  promoPreviewFile=null;
+  $('who').textContent='';
+  $('password').value='';
+  $('loginError').textContent='';
+  const diag=$('loginDiagBox');
+  if(diag){diag.textContent='';diag.classList.add('hide');}
+  closeResetPanel(false);
+  console.info('Admin 2 session cleaned up:',reason);
 }
-$('logout').onclick=async()=>{
+async function performLogout(trigger='button'){
   if(isSigningOut)return;
   isSigningOut=true;
+  resetSessionRevalidationGuards();
   const btn=$('logout');
   if(btn)btn.disabled=true;
+  let signOutError=null;
   try{
-    cleanupSessionState('manual_logout');
-    const {error}=await sb.auth.signOut();
-    if(error)console.warn('Sign out warning:',error.message||error);
+    addLog('Logout',profile?.email||user?.id||trigger);
+    cleanupSessionState(trigger);
     show(false);
-    if($('loginForm'))$('loginForm').reset();
-    if($('loginError'))$('loginError').textContent='';
+    const {error}=await sb.auth.signOut();
+    if(error){signOutError=error;console.warn('Supabase signOut error:',error.message||error);}
   }catch(err){
-    toast(err?.message||String(err));
+    signOutError=err;
+    console.warn('Logout error:',err?.message||err);
   }finally{
-    isSigningOut=false;
     if(btn)btn.disabled=false;
+    isSigningOut=false;
   }
-};
-$('refresh').onclick=async()=>{
-  try{
-    if(user&&profile){
-      const ok=await revalidateActiveAdminSession(sessionEpoch);
-      if(!ok)return;
-    }
-    const err=await load();
-    if(!err)toast(t('refreshed'));
-  }catch(e){toast(e.message)}
-};
-$('userSearch').oninput=renderCustomers;
-$('chatSearch').oninput=renderChat;
-
-$('chatForm').onsubmit=async e=>{
-  e.preventDefault();if(!selectedChat)return toast(t('selectCustToast'));const m=$('chatText').value.trim();if(!m)return;
-  const {error}=await sb.from('chat_messages').insert({user_id:selectedChat,sender:'admin',message:m});if(error)return toast(error.message);
-  $('chatText').value='';addLog('Chat reply',selectedChat);await load()
-};
-
-
-$('ticketReplyForm').onsubmit = async e => {
-  e.preventDefault();
-  if (!selectedTicket) return toast(t('selectTicket'));
-  const m = $('ticketReply').value.trim();
-  if (!m) return;
-
-  const { error } = await sb.from('support_ticket_messages')
-    .insert({
-      ticket_id: selectedTicket,
-      sender_id: user.id,
-      sender_role: 'admin',
-      message: m
-    });
-
-  if (error) return toast(error.message);
-
-  $('ticketReply').value = '';
-  addLog('Ticket reply', selectedTicket);
-  toast(t('ticketReplySentToast'));
-  await load();
-};
-$('saveMarquee').onclick=async()=>{try{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee',$('marqueeText').value.trim());toast(t('marqueeSaved'));await load()}catch(e){toast(e.message)}};
-
-$('bannerForm').onsubmit=async e=>{
-  e.preventDefault();
-
-  let uploadedBanner=null;
-  let url=$('bannerUrl').value.trim()||null;
-  const file=$('bannerFile').files?.[0];
-  if(file){
-    uploadedBanner=await uploadImageTracked(file,'banners');
-    url=uploadedBanner.publicUrl;
-  }
-  if(url&&!/^https:\/\//i.test(url))return toast(t('httpsErr'));
-
-  const ctaUrl=$('bannerCtaUrl').value.trim()||null;
-  if(ctaUrl&&!/^https:\/\//i.test(ctaUrl))return toast(t('httpsErr'));
-
-  const startsAt=$('bannerStartsAt').value
-    ? new Date($('bannerStartsAt').value).toISOString()
-    : null;
-
-  const endsAt=$('bannerEndsAt').value
-    ? new Date($('bannerEndsAt').value).toISOString()
-    : null;
-
-  const payload={
-    title:$('bannerTitle').value.trim()||null,
-    subtitle:$('bannerSubtitle').value.trim()||null,
-    highlight_label:$('bannerHighlight').value.trim()||null,
-    design_preset:$('bannerPreset').value||'gold',
-    image_url:url,
-    clean_image:$('bannerClean').checked,
-    cta_text:$('bannerCtaText').value.trim()||null,
-    cta_url:ctaUrl,
-    starts_at:startsAt,
-    ends_at:endsAt,
-    priority:Number($('bannerPriority').value)||0,
-    visibility:$('bannerVisibility').value||'all',
-    active:true,
-    is_draft:false
-  };
-
-  if(editingBannerId){
-    const {error}=await sb.from('banners')
-      .update(payload).eq('id',editingBannerId);
-    if(error){if(uploadedBanner)await cleanupStorageUpload(uploadedBanner.path);return toast(error.message);}
-    addLog('Banner publish',payload.title||editingBannerId);
-    toast(t('bannerPublishedToast'));
-  }else{
-    const {error}=await sb.from('banners').insert(payload);
-    if(error){if(uploadedBanner)await cleanupStorageUpload(uploadedBanner.path);return toast(error.message);}
-    addLog('Banner publish',payload.title||'Banner');
-    toast(t('bannerPublishedToast'));
-  }
-
-  resetBannerForm();
-  await load();
-};
-$('bannerDraftBtn').onclick=async()=>{
-  let uploadedDraft=null;
-  let url=$('bannerUrl').value.trim()||null;
-  const file=$('bannerFile').files?.[0];
-  if(file){
-    uploadedDraft=await uploadImageTracked(file,'banners');
-    url=uploadedDraft.publicUrl;
-  }
-  if(url&&!/^https:\/\//i.test(url))return toast(t('httpsErr'));
-
-  const ctaUrl=$('bannerCtaUrl').value.trim()||null;
-  if(ctaUrl&&!/^https:\/\//i.test(ctaUrl))return toast(t('httpsErr'));
-
-  const startsAt=$('bannerStartsAt').value
-    ? new Date($('bannerStartsAt').value).toISOString()
-    : null;
-
-  const endsAt=$('bannerEndsAt').value
-    ? new Date($('bannerEndsAt').value).toISOString()
-    : null;
-
-  const payload={
-    title:$('bannerTitle').value.trim()||null,
-    subtitle:$('bannerSubtitle').value.trim()||null,
-    highlight_label:$('bannerHighlight').value.trim()||null,
-    design_preset:$('bannerPreset').value||'gold',
-    image_url:url,
-    clean_image:$('bannerClean').checked,
-    cta_text:$('bannerCtaText').value.trim()||null,
-    cta_url:ctaUrl,
-    starts_at:startsAt,
-    ends_at:endsAt,
-    priority:Number($('bannerPriority').value)||0,
-    visibility:$('bannerVisibility').value||'all',
-    active:false,
-    is_draft:true
-  };
-
-  if(editingBannerId){
-    const {error}=await sb.from('banners')
-      .update(payload).eq('id',editingBannerId);
-    if(error){if(uploadedDraft)await cleanupStorageUpload(uploadedDraft.path);return toast(error.message);}
-    addLog('Banner draft',payload.title||editingBannerId);
-    toast(t('bannerDraftSavedToast'));
-  }else{
-    const {error}=await sb.from('banners').insert(payload);
-    if(error){if(uploadedDraft)await cleanupStorageUpload(uploadedDraft.path);return toast(error.message);}
-    addLog('Banner draft',payload.title||'Draft');
-    toast(t('bannerDraftSavedToast'));
-  }
-
-  resetBannerForm();
-  await load();
-};
-$('promoForm').onsubmit=async e=>{
-  e.preventDefault();
-
-  let uploadedPromo=null;
-  let url=$('promoImage').value.trim()||null;
-  const f=$('promoImageFile').files?.[0];
-  if(f){
-    uploadedPromo=await uploadImageTracked(f,'giveaway');
-    url=uploadedPromo.publicUrl;
-  }
-  if(url&&!/^https:\/\//i.test(url))return toast(t('httpsErr'));
-
-  const startsAt=$('promoStartsAt').value
-    ? new Date($('promoStartsAt').value).toISOString()
-    : null;
-
-  const endsAt=$('promoEndsAt').value
-    ? new Date($('promoEndsAt').value).toISOString()
-    : null;
-
-  const payload={
-    title:$('promoTitle').value.trim(),
-    image_url:url,
-    description:$('promoDesc').value.trim(),
-    starts_at:startsAt,
-    ends_at:endsAt,
-    active:$('promoActive').checked,
-    pinned:$('promoPinned').checked
-  };
-
-  if(editingPromoId){
-    const {error}=await sb.from('giveaway_posts')
-      .update(payload)
-      .eq('id',editingPromoId);
-    if(error){if(uploadedPromo)await cleanupStorageUpload(uploadedPromo.path);return toast(error.message);}
-    addLog('Promo update',payload.title);
-    toast(t('promoUpdatedToast'));
-  }else{
-    const {error}=await sb.from('giveaway_posts').insert(payload);
-    if(error){if(uploadedPromo)await cleanupStorageUpload(uploadedPromo.path);return toast(error.message);}
-    addLog('Promo add',payload.title);
-    toast(t('promoSavedToast'));
-  }
-
-  resetPromoForm();
-  await load();
-};
-function resetRulesForm(){
-  $('rulesEditingId').value='';
-  $('rulesTitle').value='';
-  $('rulesDesc').value='';
-  $('rulesActive').checked=true;
-  $('saveRules').textContent=t('saveRulesBtn');
-  $('cancelRulesEdit').classList.add('hide');
+  if(signOutError){toast(lang==='en'?'Signed out locally; server sign-out failed.':'Local မှ ထွက်ပြီးပါပြီ၊ Server sign-out မအောင်မြင်ပါ။');}
 }
+$('logout').onclick=()=>performLogout('button');
+$('refresh').onclick=async()=>{
+  resetSessionRevalidationGuards();
+  const ok=await revalidateActiveAdminSession(sessionEpoch);
+  if(!ok)return;
+  const err=await load();
+  if(!err)toast(t('refreshed'));
+};
+$('chatSearch').oninput=renderChat;
+$('userSearch').oninput=renderCustomers;
+$('chatForm').onsubmit=async e=>{e.preventDefault();if(!selectedChat)return toast(t('selectCustToast'));const m=$('chatText').value.trim();if(!m)return;const {error}=await sb.from('chat_messages').insert({user_id:selectedChat,sender:'admin',message:m});if(error)return toast(error.message);$('chatText').value='';addLog('Chat reply',selectedChat);await load()};
 
-$('cancelRulesEdit').onclick=resetRulesForm;
+$('ticketReplyForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(!selectedTicket)return toast(t('selectTicket'));
+  const m=$('ticketReply').value.trim();
+  if(!m)return;
+  const {data,error}=await sb.from('support_ticket_messages')
+    .insert({ticket_id:selectedTicket,sender_id:user.id,sender_role:'admin',message:m})
+    .select('*').single();
+  if(error)return toast(error.message);
+  if(data&&!S.ticketMessages.some(x=>x.id===data.id)){
+    S.ticketMessages.push(data);
+    S.ticketMessages.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  }
+  $('ticketReply').value='';
+  renderTickets();
+  toast(t('ticketReplySentToast'));
+  addLog('Ticket reply',selectedTicket);
+};
+$('saveMarquee').onclick=async()=>{await saveConfig('marquee',{active:$('marqueeActive').checked,text:$('marqueeText').value.trim()});addLog('Marquee update',$('marqueeText').value.trim());toast(t('marqueeSaved'));await load()};
 
 $('saveRules').onclick=async()=>{
-  const id=$('rulesEditingId').value;
+  const id=$('rulesEditingId').value.trim();
   const title=$('rulesTitle').value.trim();
   const description=$('rulesDesc').value.trim();
   const active=$('rulesActive').checked;
 
-  if(!title||!description)return toast(t('rulesTitlePh'));
+  if(!title||!description)return;
 
   if(id){
     const {error}=await sb.from('store_rules')
       .update({title,description,active,updated_at:new Date().toISOString()})
       .eq('id',id);
     if(error)return toast(error.message);
-    addLog('Store rules update',title);
     toast(t('rulesSavedToast'));
+    addLog('Store rule update',title);
   }else{
     const {error}=await sb.from('store_rules')
       .insert({title,description,active,sort_order:S.storeRules.length});
     if(error)return toast(error.message);
-    addLog('Store rules add',title);
     toast(t('rulesSavedToast'));
+    addLog('Store rule add',title);
   }
 
-  resetRulesForm();
+  $('rulesEditingId').value='';
+  $('rulesTitle').value='';
+  $('rulesDesc').value='';
+  $('rulesActive').checked=true;
+  $('cancelRulesEdit').classList.add('hide');
   await load();
 };
 
-$('storeRulesList').onclick=async e=>{
-  const editBtn=e.target.closest('[data-rule-edit]');
-  const toggleBtn=e.target.closest('[data-rule-toggle]');
-  const delBtn=e.target.closest('[data-rule-del]');
+$('cancelRulesEdit').onclick=()=>{
+  $('rulesEditingId').value='';
+  $('rulesTitle').value='';
+  $('rulesDesc').value='';
+  $('rulesActive').checked=true;
+  $('cancelRulesEdit').classList.add('hide');
+};
 
+document.addEventListener('click',async e=>{
+  const editBtn=e.target.closest('[data-rule-edit]');
   if(editBtn){
     const r=S.storeRules.find(x=>x.id===editBtn.dataset.ruleEdit);
     if(!r)return;
     $('rulesEditingId').value=r.id;
-    $('rulesTitle').value=r.title||'';
-    $('rulesDesc').value=r.description||'';
+    $('rulesTitle').value=r.title;
+    $('rulesDesc').value=r.description;
     $('rulesActive').checked=!!r.active;
-    $('saveRules').textContent=t('saveBtn');
     $('cancelRulesEdit').classList.remove('hide');
     $('rulesTitle').scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
 
+  const toggleBtn=e.target.closest('[data-rule-toggle]');
   if(toggleBtn){
     const r=S.storeRules.find(x=>x.id===toggleBtn.dataset.ruleToggle);
     if(!r)return;
@@ -5435,206 +5281,336 @@ $('storeRulesList').onclick=async e=>{
       .update({active:!r.active,updated_at:new Date().toISOString()})
       .eq('id',r.id);
     if(error)return toast(error.message);
+    addLog('Store rule toggle',r.title);
     await load();
     return;
   }
 
+  const delBtn=e.target.closest('[data-rule-del]');
   if(delBtn){
     if(!confirm(t('confirmRuleDel')))return;
-    const {error}=await sb.from('store_rules')
-      .delete()
-      .eq('id',delBtn.dataset.ruleDel);
+    const {error}=await sb.from('store_rules').delete().eq('id',delBtn.dataset.ruleDel);
     if(error)return toast(error.message);
-    addLog('Store rules delete',delBtn.dataset.ruleDel);
     toast(t('rulesDeletedToast'));
+    addLog('Store rule delete',delBtn.dataset.ruleDel);
     await load();
   }
-};
-$('alertForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true,created_by:user.id});if(error)return toast(error.message);$('alertForm').reset();addLog('Alert send',$('alertTitle').value.trim());toast(t('alertSent'));await load()};
-$('saveMaint').onclick=async()=>{try{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});addLog('Maintenance',String($('maintActive').checked));toast(t('maintSaved'));await load()}catch(e){toast(e.message)}};
-$('saveContacts').onclick=async()=>{try{await saveConfig('contacts',{tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()});addLog('Contacts');toast(t('contactsSaved'));await load()}catch(e){toast(e.message)}};
-$('oosForm').onsubmit = async e => {
+});
+
+let bannerSaveMode='publish';
+$('bannerDraftBtn').onclick=()=>{bannerSaveMode='draft';$('bannerForm').requestSubmit()};
+$('bannerSubmitBtn').onclick=()=>{bannerSaveMode='publish'};
+$('bannerForm').onsubmit=async e=>{
   e.preventDefault();
 
-  const game = normKey($('oosGame').value);
-  const server_key = String($('oosServer').value ?? '').trim();
-  const package_name = $('oosName').value.trim();
+  const url=$('bannerUrl').value.trim();
+  const file=$('bannerFile').files?.[0];
+  const isDraft=bannerSaveMode==='draft';
+  bannerSaveMode='publish';
 
-  if(!server_key) return toast(t('oosInvalidServer'));
-  if(!package_name) return toast(t('oosInvalidPkg'));
+  if(url&&!/^https:\/\//i.test(url))return toast(t('httpsErr'));
 
-  const pkg = S.packages.find(p =>
-    normKey(p.game_key) === game &&
-    String(p.server_key ?? '').trim() === server_key &&
-    p.name.trim() === package_name
+  let uploadedBanner=null;
+  if(file){
+    uploadedBanner=await uploadImageTracked(file,'banners');
+  }
+  const image_url=uploadedBanner?uploadedBanner.publicUrl:(url||null);
+  const title=$('bannerTitle').value.trim()||null;
+  const subtitle=$('bannerSubtitle').value.trim()||null;
+  const highlight_label=$('bannerHighlight').value.trim()||null;
+  const design_preset=$('bannerPreset').value||'gold';
+  const clean_image=$('bannerClean').checked;
+  const cta_text=$('bannerCtaText').value.trim()||null;
+  const cta_url=$('bannerCtaUrl').value.trim()||null;
+  if(cta_url&&!/^https:\/\//i.test(cta_url))return toast(t('httpsErr'));
+  const starts_at=$('bannerStartsAt').value?new Date($('bannerStartsAt').value).toISOString():null;
+  const ends_at=$('bannerEndsAt').value?new Date($('bannerEndsAt').value).toISOString():null;
+  const priority=Number($('bannerPriority').value)||0;
+  const visibility=$('bannerVisibility').value||'all';
+
+  if(editingBannerId){
+    const current=S.banners.find(x=>x.id===editingBannerId);
+    const {error}=await sb.from('banners').update({
+      title,
+      subtitle,
+      highlight_label,
+      design_preset,
+      image_url:image_url??current?.image_url??null,
+      clean_image,
+      cta_text,
+      cta_url,
+      starts_at,
+      ends_at,
+      priority,
+      visibility,
+      is_draft:isDraft,
+      active:isDraft?false:(current?.active??true)
+    }).eq('id',editingBannerId);
+    if(error){if(uploadedBanner)await cleanupStorageUpload(uploadedBanner.path);return toast(error.message);}
+    addLog('Banner update',title||editingBannerId);
+    toast(isDraft?t('bannerDraftSavedToast'):t('bannerPublishedToast'));
+    resetBannerForm();
+    await load();
+    return;
+  }
+
+  const {error}=await sb.from('banners').insert({
+    title,
+    subtitle,
+    highlight_label,
+    design_preset,
+    image_url,
+    clean_image,
+    cta_text,
+    cta_url,
+    starts_at,
+    ends_at,
+    priority,
+    visibility,
+    is_draft:isDraft,
+    active:!isDraft
+  });
+  if(error){if(uploadedBanner)await cleanupStorageUpload(uploadedBanner.path);return toast(error.message);}
+  addLog('Banner add',title||'banner');
+  toast(isDraft?t('bannerDraftSavedToast'):t('bannerPublishedToast'));
+  resetBannerForm();
+  await load();
+};
+$('promoForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  const url=$('promoImage').value.trim();
+  const file=$('promoImageFile').files?.[0];
+
+  if(url&&!/^https:\/\//i.test(url))return toast(t('httpsErr'));
+
+  let uploadedPromo=null;
+  if(file){
+    uploadedPromo=await uploadImageTracked(file,'giveaways');
+  }
+  const image_url=uploadedPromo?uploadedPromo.publicUrl:(url||null);
+
+  const startsRaw=$('promoStartsAt').value;
+  const endsRaw=$('promoEndsAt').value;
+
+  const payload={
+    title:$('promoTitle').value.trim(),
+    description:$('promoDesc').value.trim(),
+    image_url,
+    starts_at:startsRaw?new Date(startsRaw).toISOString():null,
+    ends_at:endsRaw?new Date(endsRaw).toISOString():null,
+    active:$('promoActive').checked,
+    pinned:$('promoPinned').checked
+  };
+
+  if(editingPromoId){
+    const current=S.promos.find(x=>x.id===editingPromoId);
+    if(!file&&!url&&current?.image_url){
+      payload.image_url=current.image_url;
+    }
+
+    const {error}=await sb.from('giveaway_posts')
+      .update(payload)
+      .eq('id',editingPromoId);
+
+    if(error){if(uploadedPromo)await cleanupStorageUpload(uploadedPromo.path);return toast(error.message);}
+
+    addLog('Promo update',payload.title);
+    toast(t('promoUpdatedToast'));
+    resetPromoForm();
+    await load();
+    return;
+  }
+
+  const {error}=await sb.from('giveaway_posts').insert(payload);
+  if(error){if(uploadedPromo)await cleanupStorageUpload(uploadedPromo.path);return toast(error.message);}
+
+  addLog('Promo add',payload.title);
+  toast(t('promoSavedToast'));
+  resetPromoForm();
+  await load();
+};
+$('alertForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('alerts').insert({title:$('alertTitle').value.trim(),body:$('alertBody').value.trim(),type:$('alertType').value,active:true});if(error)return toast(error.message);$('alertForm').reset();addLog('Alert send',$('alertTitle').value);toast(t('alertSent'));await load()};
+$('saveMaint').onclick=async()=>{await saveConfig('maintenance',{active:$('maintActive').checked,message:$('maintMessage').value.trim()});addLog('Maintenance update',String($('maintActive').checked));toast(t('maintSaved'));await load()};
+$('saveContacts').onclick=async()=>{await saveConfig('contacts',{tgChannel:$('tgChannel').value.trim(),tgAccount:$('tgAdmin').value.trim(),viberNumber:$('viber').value.trim(),fbPage:$('facebook').value.trim(),tiktokLink:$('tiktok').value.trim()});addLog('Contacts update');toast(t('contactsSaved'));await load()};
+$('oosForm').onsubmit=async e=>{
+  e.preventDefault();
+  const game=normKey($('oosGame').value);
+  const server_key=String($('oosServer').value??'').trim();
+  const package_name=String($('oosName').value??'').trim();
+  if(!server_key)return toast(t('oosInvalidServer'));
+  if(!package_name)return toast(t('oosInvalidPkg'));
+
+  const validServers=[...new Set(
+    S.packages
+      .filter(p=>normKey(p.game_key)===game)
+      .map(p=>String(p.server_key??'').trim())
+      .filter(Boolean)
+  )];
+  if(!validServers.includes(server_key))return toast(t('oosInvalidServer'));
+
+  const matchedPkg=S.packages.find(
+    p=>normKey(p.game_key)===game &&
+       String(p.server_key??'').trim()===server_key &&
+       String(p.name??'').trim().toLowerCase()===package_name.toLowerCase()
   );
-  if(pkg && pkg.active === false){
+  if(matchedPkg && !matchedPkg.active){
     return toast(t('oosPausedPkg'));
   }
 
-  const dup = S.oos.some(x =>
-    normKey(x.game) === game &&
-    String(x.server_key ?? '').trim() === server_key &&
-    x.package_name.trim() === package_name
+  const alreadyOos=S.oos.some(
+    x=>normKey(x.game)===game &&
+       String(x.server_key??'').trim()===server_key &&
+       String(x.package_name??'').trim().toLowerCase()===package_name.toLowerCase()
   );
-  if(dup) return toast(t('oosDuplicatePkg'));
+  if(alreadyOos){
+    return toast(t('oosDuplicatePkg'));
+  }
 
-  const {error} = await sb.from('out_of_stock_packages')
-    .insert({game, server_key, package_name});
-
-  if(error) return toast(error.message);
-
-  $('oosName').value = '';
-  addLog('OOS', game + ' · ' + server_key + ' · ' + package_name);
+  const {error}=await sb.from('out_of_stock_packages').insert({
+    game,
+    server_key,
+    package_name
+  });
+  if(error)return toast(error.message);
+  $('oosName').value='';
+  addLog('OOS add',`${game} · ${server_key} · ${package_name}`);
   toast(t('oosMarked'));
   await load();
 };
 $('paymentForm').onsubmit=async e=>{
-  e.preventDefault();const method=$('payMethod').value,old=S.payments.find(x=>x.method===method)||{};
-  let qr=($('payQr').value.trim()||old.qr_url||'').trim()||null,logo=($('payLogo').value.trim()||old.logo_url||'').trim()||null;
+  e.preventDefault();
+  const method=$('payMethod').value,old=S.payments.find(x=>x.method===method)||{};
+  const qrUrl=$('payQr').value.trim(),logoUrl=$('payLogo').value.trim();
+  if(qrUrl&&!/^https:\/\//i.test(qrUrl))return toast(t('httpsErr'));
+  if(logoUrl&&!/^https:\/\//i.test(logoUrl))return toast(t('httpsErr'));
+  const qrFile=$('payQrFile').files?.[0],logoFile=$('payLogoFile').files?.[0];
   let uploadedQr=null,uploadedLogo=null;
-  const qf=$('payQrFile').files?.[0],lf=$('payLogoFile').files?.[0];
-  if(qf){uploadedQr=await uploadImageTracked(qf,`payments/${method.toLowerCase()}/qr`);qr=uploadedQr.publicUrl;}
-  if(lf){uploadedLogo=await uploadImageTracked(lf,`payments/${method.toLowerCase()}/logo`);logo=uploadedLogo.publicUrl;}
-  if(qr&&!/^https:\/\//i.test(qr)){if(uploadedQr)await cleanupStorageUpload(uploadedQr.path);if(uploadedLogo)await cleanupStorageUpload(uploadedLogo.path);return toast(t('httpsErr'));}
-  if(logo&&!/^https:\/\//i.test(logo)){if(uploadedQr)await cleanupStorageUpload(uploadedQr.path);if(uploadedLogo)await cleanupStorageUpload(uploadedLogo.path);return toast(t('httpsErr'));}
-  const {error}=await sb.from('payment_methods').upsert({method,account_name:$('payName').value.trim()||null,account_number:$('payNumber').value.trim()||null,qr_url:qr,logo_url:logo,active:$('payActive').checked,updated_at:new Date().toISOString()},{onConflict:'method'});
-  if(error){if(uploadedQr)await cleanupStorageUpload(uploadedQr.path);if(uploadedLogo)await cleanupStorageUpload(uploadedLogo.path);return toast(error.message);}
-  $('payQrFile').value='';$('payLogoFile').value='';$('payQr').value='';$('payLogo').value='';
+  if(qrFile)uploadedQr=await uploadImageTracked(qrFile,`payments/${method.toLowerCase()}/qr`);
+  if(logoFile)uploadedLogo=await uploadImageTracked(logoFile,`payments/${method.toLowerCase()}/logo`);
+  const {error}=await sb.from('payment_methods').upsert({method,account_name:$('payName').value.trim()||old.account_name||'',account_number:$('payNumber').value.trim()||old.account_number||'',qr_url:uploadedQr?uploadedQr.publicUrl:(qrUrl||old.qr_url||null),logo_url:uploadedLogo?uploadedLogo.publicUrl:(logoUrl||old.logo_url||null),active:$('payActive').checked,updated_at:new Date().toISOString()},{onConflict:'method'});
+  if(error){
+    if(uploadedQr)await cleanupStorageUpload(uploadedQr.path);
+    if(uploadedLogo)await cleanupStorageUpload(uploadedLogo.path);
+    return toast(error.message);
+  }
+  $('payQrFile').value='';$('payLogoFile').value='';
   revokePayPreviewUrls('all');
-  addLog('Payment display',method);toast(t('paySaved'));await load()
+  addLog('Payment display update',method);toast(t('paySaved'));await load();
 };
-
-let globalSearchBound=false;
-function bindGlobalSearch(){
-  if(globalSearchBound)return;
-  globalSearchBound=true;
-  const input=$('globalSearchInput');
-  const clearBtn=$('globalSearchClear');
-  const resultsEl=$('globalSearchResults');
-  if(!input||!clearBtn||!resultsEl)return;
-
-  input.addEventListener('input',renderGlobalSearch);
-  clearBtn.addEventListener('click',()=>{
-    input.value='';
-    resultsEl.classList.add('hide');
-    resultsEl.innerHTML='';
-    input.focus();
-  });
-
-  document.querySelectorAll('[data-qa-view]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const view=btn.dataset.qaView;
-      if(view)switchView(view);
-    });
-  });
-
-  resultsEl.addEventListener('click',e=>{
-    const item=e.target.closest('[data-gs-view]');
-    if(!item)return;
-    const view=item.dataset.gsView;
-    const id=item.dataset.gsId;
-    if(view==='chat'&&id){
-      selectedChat=id;
-      switchView('chat');
-      renderChat();
-    }else if(view==='tickets'&&id){
-      selectedTicket=id;
-      switchView('tickets');
-      renderTickets();
-    }else if(view==='customers'&&id){
-      switchView('customers');
-      $('userSearch').value=id;
-      renderCustomers();
-    }else if(view==='packages'&&id){
-      switchView('packages');
-      $('pkgSearch').value=id;
-      renderPackages();
-    }else if(view){
-      switchView(view);
-    }
-  });
-}
 
 function renderGlobalSearch(){
   const input=$('globalSearchInput');
-  const resultsEl=$('globalSearchResults');
-  if(!input||!resultsEl)return;
+  const box=$('globalSearchResults');
+  if(!input||!box)return;
   const q=input.value.trim().toLowerCase();
-  if(!q){
-    resultsEl.classList.add('hide');
-    resultsEl.innerHTML='';
+  if(!q){box.classList.add('hide');box.innerHTML='';return;}
+
+  const rows=[];
+  S.customers.filter(u=>[u.display_name,u.email,u.id,u.status].join(' ').toLowerCase().includes(q)).slice(0,5)
+    .forEach(u=>rows.push({view:'customers',badge:'Customer',title:u.display_name||u.email||u.id,sub:u.status||'—',action:()=>{selectedChat=u.id;}}));
+  S.chats.filter(m=>[m.message,m.user_id,m.sender].join(' ').toLowerCase().includes(q)).slice(0,5)
+    .forEach(m=>rows.push({view:'chat',badge:'Chat',title:m.message||'(empty)',sub:m.user_id,action:()=>{selectedChat=m.user_id;}}));
+  S.tickets.filter(tk=>[tk.ticket_number,tk.subject,tk.category,tk.status,tk.description].join(' ').toLowerCase().includes(q)).slice(0,5)
+    .forEach(tk=>rows.push({view:'tickets',badge:'Ticket',title:'#'+tk.ticket_number+' · '+(tk.subject||''),sub:tk.status||'—',action:()=>{selectedTicket=tk.id;}}));
+  S.packages.filter(p=>[p.game_key,p.server_key,p.name,p.price].join(' ').toLowerCase().includes(q)).slice(0,5)
+    .forEach(p=>rows.push({view:'packages',badge:'Package',title:(p.game_key||'')+' · '+(p.name||''),sub:(p.server_key||'global')+' · '+(p.active?'ACTIVE':'PAUSED')}));
+  S.requests.filter(r=>[r.type,r.user_name,r.detail,r.status].join(' ').toLowerCase().includes(q)).slice(0,5)
+    .forEach(r=>rows.push({view:'customers',badge:'Request',title:(r.type||'')+' · '+(r.user_name||''),sub:r.status||'—'}));
+  S.logs.filter(l=>[l.action,l.detail].join(' ').toLowerCase().includes(q)).slice(0,4)
+    .forEach(l=>rows.push({view:'logs',badge:'Log',title:l.action,sub:l.detail||'—'}));
+
+  if(!rows.length){
+    box.innerHTML=`<div class="text-xs muted py-1">${lang==='en'?'No matches found.':'ကိုက်ညီသော ရလဒ် မရှိပါ။'}</div>`;
+    box.classList.remove('hide');
     return;
   }
-  const hits=[];
-  S.customers.forEach(c=>{
-    const hay=[c.display_name,c.email,c.id,c.status].join(' ').toLowerCase();
-    if(hay.includes(q))hits.push({view:'customers',id:c.email||c.id,tag:'Customer',title:c.display_name||c.email||c.id,sub:c.status||''});
+  box.innerHTML=rows.slice(0,18).map((r,idx)=>`
+    <button type="button" class="item w-full text-left flex items-center justify-between gap-2 text-xs" data-gs-idx="${idx}">
+      <div class="min-w-0"><span class="pill mr-1.5">${esc(r.badge)}</span><b>${esc(r.title)}</b><div class="muted text-[10px] truncate">${esc(r.sub)}</div></div>
+      <span class="text-indigo-300 shrink-0">→</span>
+    </button>`).join('');
+  box.querySelectorAll('[data-gs-idx]').forEach(btn=>{
+    btn.onclick=()=>{
+      const item=rows[Number(btn.dataset.gsIdx)];
+      if(!item)return;
+      if(item.action)item.action();
+      switchView(item.view);
+      render();
+    };
   });
-  S.tickets.forEach(tk=>{
-    const hay=[tk.ticket_number,tk.subject,tk.category,tk.description,tk.status].join(' ').toLowerCase();
-    if(hay.includes(q))hits.push({view:'tickets',id:tk.id,tag:'Ticket',title:'#'+(tk.ticket_number||'')+' '+(tk.subject||''),sub:tk.status||''});
-  });
-  S.chats.slice(-300).forEach(m=>{
-    const hay=[m.message,m.user_id,m.sender].join(' ').toLowerCase();
-    if(hay.includes(q))hits.push({view:'chat',id:m.user_id,tag:'Chat',title:m.message||'',sub:m.user_id||''});
-  });
-  S.packages.forEach(p=>{
-    const hay=[p.name,p.game_key,p.server_key].join(' ').toLowerCase();
-    if(hay.includes(q))hits.push({view:'packages',id:p.name,tag:'Package',title:(p.game_key||'')+' · '+(p.name||''),sub:p.server_key||''});
-  });
-  S.requests.forEach(r=>{
-    const hay=[r.type,r.user_name,r.detail,r.status].join(' ').toLowerCase();
-    if(hay.includes(q))hits.push({view:'customers',id:r.user_name||r.id,tag:'Request',title:(r.type||'')+' · '+(r.user_name||''),sub:r.detail||''});
-  });
-  S.logs.forEach(l=>{
-    const hay=[l.action,l.detail].join(' ').toLowerCase();
-    if(hay.includes(q))hits.push({view:'logs',id:l.at,tag:'Log',title:l.action||'',sub:l.detail||''});
-  });
-
-  const top=hits.slice(0,25);
-  resultsEl.classList.remove('hide');
-  resultsEl.innerHTML=top.length
-    ? top.map(h=>`<button type="button" class="item w-full text-left text-xs flex items-center justify-between gap-2" data-gs-view="${esc(h.view)}" data-gs-id="${esc(h.id)}"><div class="min-w-0"><span class="pill mr-1.5">${esc(h.tag)}</span><b>${esc(h.title)}</b><div class="muted text-[10px] truncate">${esc(h.sub)}</div></div><span class="text-indigo-300 shrink-0">→</span></button>`).join('')
-    : `<div class="muted text-xs py-2">No matches for "${esc(input.value.trim())}".</div>`;
+  box.classList.remove('hide');
 }
 
-document.querySelectorAll('.menu-card').forEach(btn=>{
-  btn.onclick=()=>switchView(btn.dataset.view);
+function bindGlobalSearch(){
+  const input=$('globalSearchInput');
+  const clearBtn=$('globalSearchClear');
+  if(input&&!input.dataset.bound){input.dataset.bound='1';input.addEventListener('input',renderGlobalSearch);}
+  if(clearBtn&&!clearBtn.dataset.bound){clearBtn.dataset.bound='1';clearBtn.onclick=()=>{if(input)input.value='';renderGlobalSearch();};}
+}
+
+document.querySelectorAll('#quickActionsBar [data-qa-view]').forEach(btn=>{
+  btn.onclick=()=>switchView(btn.dataset.qaView);
 });
 
+document.querySelectorAll('.menu-card').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 $('mobileMoreBtn').onclick=()=>{
   const nav=document.querySelector('#app .smart-menu');
   if(nav)nav.classList.toggle('mobile-more-open');
 };
-document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'&&user){
-    const epoch=sessionEpoch;
-    revalidateActiveAdminSession(epoch).then(ok=>{
-      if(!ok||epoch!==sessionEpoch||!user)return;
-      beat().catch(()=>{});
-      if(Object.keys(realtimeChannelStates).length<realtimeChannelCount||Object.values(realtimeChannelStates).some(s=>s!=='SUBSCRIBED')){
-        scheduleRealtimeReconnect('visibility_resume');
-      }
-    }).catch(()=>{});
+
+let isHandlingAuthEvent=false;
+sb.auth.onAuthStateChange(async(event,session)=>{
+  if(event==='SIGNED_OUT'){
+    if(!isSigningOut)cleanupSessionState('auth_signed_out');
+    show(false);
+    return;
+  }
+  if(event==='PASSWORD_RECOVERY'){return;}
+  if(event==='TOKEN_REFRESHED'){
+    if(user&&profile&&session?.user?.id===user.id){
+      await revalidateActiveAdminSession(sessionEpoch);
+    }
+    return;
+  }
+  if(isHandlingAuthEvent||isLoggingIn||isSigningOut)return;
+  if(session?.user&&!user){
+    isHandlingAuthEvent=true;
+    try{await boot();}
+    catch(e){toast(e.message||String(e));show(false);}
+    finally{isHandlingAuthEvent=false;}
   }
 });
-window.addEventListener('online',()=>{
-  if(user){
+
+document.addEventListener('visibilitychange',async()=>{
+  if(!user||!profile||isSigningOut)return;
+  if(document.visibilityState==='visible'){
     const epoch=sessionEpoch;
-    revalidateActiveAdminSession(epoch).then(ok=>{
-      if(!ok||epoch!==sessionEpoch||!user)return;
-      reconnectAttempts=0;
-      clearReconnectTimer();
-      channels.forEach(c=>{try{sb.removeChannel(c);}catch(_){}});
-      channels=[];
-      for(const k of Object.keys(realtimeChannelStates))delete realtimeChannelStates[k];
-      subscribe();
-      load().catch(()=>{});
-    }).catch(()=>{});
+    const ok=await revalidateActiveAdminSession(epoch);
+    if(!ok||epoch!==sessionEpoch||!user)return;
+    const allRealtimeReady=Object.keys(realtimeChannelStates).length===realtimeChannelCount&&Object.values(realtimeChannelStates).every(s=>s==='SUBSCRIBED');
+    if(!allRealtimeReady)scheduleRealtimeReconnect('visibility');
+    await beat();
+    await load();
   }
 });
-boot().catch(e=>{toast(e.message);show(false)});
+window.addEventListener('online',async()=>{
+  if(!user||!profile||isSigningOut)return;
+  const epoch=sessionEpoch;
+  const ok=await revalidateActiveAdminSession(epoch);
+  if(!ok||epoch!==sessionEpoch||!user)return;
+  clearReconnectTimer();
+  reconnectAttempts=0;
+  channels.forEach(c=>{try{sb.removeChannel(c);}catch(_){}});
+  channels=[];
+  for(const k of Object.keys(realtimeChannelStates))delete realtimeChannelStates[k];
+  subscribe();
+  await beat();
+  await load();
+});
+window.addEventListener('offline',()=>setLiveStatus(false));
+
+boot().catch(e=>{toast(e.message||String(e));show(false)});
 </script>
 </body>
 </html>
